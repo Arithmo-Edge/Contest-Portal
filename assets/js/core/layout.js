@@ -539,10 +539,18 @@
       h2.setAttribute("data-anchor-bound", "true");
       h2.classList.add("ae-h2--anchorable");
 
+      var labelText = (h2.textContent || sec.id).trim();
+      var textSpan = doc.createElement("span");
+      textSpan.className = "ae-h2-text";
+      while (h2.firstChild) {
+        textSpan.appendChild(h2.firstChild);
+      }
+      h2.appendChild(textSpan);
+
       var anchorBtn = doc.createElement("button");
       anchorBtn.type = "button";
       anchorBtn.className = "ae-anchor-btn";
-      anchorBtn.setAttribute("aria-label", "Copy link to " + (h2.textContent || sec.id).trim());
+      anchorBtn.setAttribute("aria-label", "Copy link to " + labelText);
       anchorBtn.setAttribute("title", "Copy section link");
       anchorBtn.textContent = "#";
       (function (sectionId) {
@@ -733,6 +741,74 @@
     );
   }
 
+  function classifyMetricTone(text, el) {
+    var t = String(text || "").trim();
+    if (!t) return null;
+
+    if (
+      /warning|penalt|overtime|strike|deduct|lock|grace|expiry|cooldown|-\d+|\+\d+s\b|max cap|60s/i.test(t)
+    ) {
+      return "amber";
+    }
+    if (
+      /100%\s*free|free|solved|unlimited|clean|passed|eligible|unlocked|certified|\+\d+(?:\.\d+)?\s*(?:pts|points|bonus|elo|credits)|all\s+clashes\s+included/i.test(
+        t
+      )
+    ) {
+      return "emerald";
+    }
+    if (
+      /\bai\b|gemini|sympy|expert|tier\s*0?[1-5]|sovereign|arbiter|vanguard|apex|archon|overlord|sentinel|academy|championship|world\s*cup|35%|50%|0[–-]7|bot/i.test(
+        t
+      ) ||
+      (el && el.classList && el.classList.contains("ae-accent-violet"))
+    ) {
+      return "violet";
+    }
+    if (el && el.classList && el.classList.contains("ae-accent-amber")) {
+      return "amber";
+    }
+    return "cyan";
+  }
+
+  function enhanceMetricPills() {
+    var mainEl = doc.querySelector("main");
+    if (!mainEl) return;
+
+    var cells = mainEl.querySelectorAll("table td.mono");
+    for (var i = 0; i < cells.length; i++) {
+      var td = cells[i];
+      if (td.getAttribute("data-metric-pill") === "true") continue;
+      if (td.children.length > 0) continue;
+      var txt = (td.textContent || "").trim();
+      if (!txt || txt.length > 52) continue;
+
+      td.setAttribute("data-metric-pill", "true");
+      var tone = classifyMetricTone(txt, td);
+      if (!tone) continue;
+
+      var pill = doc.createElement("span");
+      pill.className = "ae-metric-pill ae-metric-pill--" + tone;
+      pill.textContent = txt;
+      td.textContent = "";
+      td.appendChild(pill);
+    }
+
+    var bpVals = mainEl.querySelectorAll(".ae-blueprint-val");
+    for (var j = 0; j < bpVals.length; j++) {
+      var valEl = bpVals[j];
+      if (valEl.getAttribute("data-metric-pill") === "true") continue;
+      var valTxt = (valEl.textContent || "").trim();
+      if (!valTxt || valTxt.length > 48) continue;
+
+      valEl.setAttribute("data-metric-pill", "true");
+      var bpTone = classifyMetricTone(valTxt, valEl);
+      if (bpTone) {
+        valEl.classList.add("ae-metric-pill", "ae-metric-pill--compact", "ae-metric-pill--" + bpTone);
+      }
+    }
+  }
+
   function observeMainDomEnhancements() {
     var mainEl = doc.querySelector("main");
     if (!mainEl) return;
@@ -740,6 +816,7 @@
     function runAll() {
       enhanceSectionAnchors();
       enhanceResponsiveTables();
+      enhanceMetricPills();
       enhanceScrollReveal();
     }
 
