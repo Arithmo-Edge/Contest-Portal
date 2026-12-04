@@ -95,20 +95,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#governance-hq-ladder">Inspect 5-Tier HQ Ladder</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Governance Charter Blueprint">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Institutional Safeguards</div>' +
-      '<h2 class="ae-h3">Charter &amp; Telemetry Summary</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">3-Gate HQ Induction</span><span class="ae-blueprint-val ae-accent-cyan">+200 Contrib · 6 Clean · Sovereign</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">HQ Entry Rating</span><span class="ae-blueprint-val">Starts at 100 HQ ELO (Contrib Stops)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Tier 05 Apex</span><span class="ae-blueprint-val ae-accent-amber">Prime Sovereign (1000+ · Top 3)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Track 16 Formula</span><span class="ae-blueprint-val ae-accent-violet">5 Arenas + 35% Champ + 50% Academy</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Tab-Switch Locks</span><span class="ae-blueprint-val">3-Strike General · 5-Strike Expert</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Watermark Window</span><span class="ae-blueprint-val">Rolling Last 6 Submissions</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "governance.hero",
+        svgType: "governance",
+        accent: "cyan",
+        ariaLabel: "20-ELO Telemetry & Governance Charter Network",
+        alt: "Distributed governance network and 20-ELO telemetry architecture",
+        liveLabel: "ZERO PAY-TO-WIN CHARTER",
+        tag: "20 ELO TRACKS · 5 HQ TIERS",
+        stats: [
+          { label: "Track 16 Formula", value: "5A + 35%C + 50%Ac", accent: "cyan" },
+          { label: "HQ Entry Gate", value: "+200 Contrib + 6", accent: "green" },
+          { label: "Integrity", value: "QPRT-4 + Last-6", accent: "amber" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Governance Key Figures">' +
       '<div class="ae-kpi-cell">' +
@@ -132,19 +132,37 @@
       '<span class="ae-kpi-sub">P4A + Rolling Last-6 Ink Verification</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Institutional Safeguards",
+        title: "Charter &amp; Telemetry Summary",
+        ariaLabel: "Governance Charter Blueprint",
+        badge: "CHARTER",
+        rows: [
+          { label: "3-Gate HQ Induction", value: "+200 Contrib · 6 Clean · Sovereign", accent: "cyan" },
+          { label: "HQ Entry Rating", value: "Starts at 100 HQ ELO (Contrib Stops)" },
+          { label: "Tier 05 Apex", value: "Prime Sovereign (1000+ · Top 3)", accent: "amber" },
+          { label: "Track 16 Formula", value: "5 Arenas + 35% Champ + 50% Academy", accent: "violet" },
+          { label: "Tab-Switch Locks", value: "3-Strike General · 5-Strike Expert" },
+          { label: "Watermark Window", value: "Rolling Last 6 Submissions" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderCharterAndLadderSection(spec) {
+    var chIcons = ["shield", "ladder", "lock", "trophy"];
     var charterCards = spec.charterAndInduction
-      .map(function (c) {
+      .map(function (c, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(c.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: chIcons[idx % chIcons.length],
+            kicker: "Charter Principle 0" + (idx + 1),
+            title: c.label,
+            accent: "cyan"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(c.detail) +
           "</p>" +
@@ -154,17 +172,17 @@
       .join("");
 
     var ladderCards = spec.hqLadder
-      .map(function (t) {
+      .map(function (t, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<div class="ae-finder-result-head">' +
-          '<span class="mono ae-accent-cyan" style="font-size: 0.82rem;">' +
-          global.AE_RENDER.esc(t.thresholdLabel) +
-          "</span>" +
-          '<span class="mono ae-accent-amber" style="font-size: 0.82rem;">' +
-          global.AE_RENDER.esc("Unlocks " + t.reward) +
-          "</span>" +
-          "</div>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "governance.tier." + idx,
+            iconKey: idx === 4 ? "trophy" : "ladder",
+            badge: t.thresholdLabel,
+            tag: "Reward: " + t.reward,
+            alt: t.tier + " merit tier",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(t.tier) +
           "</h3>" +
@@ -235,39 +253,41 @@
   }
 
   function renderTwentyEloAndSecuritySection(spec) {
+    var eloIcons = ["velocity", "proof", "elo", "trophy", "forge", "academy"];
     var eloCards = spec.twentyEloTracks
-      .map(function (e) {
+      .map(function (e, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<div class="ae-finder-result-head">' +
-          '<span class="mono ae-accent-violet" style="font-size: 0.82rem;">' +
-          global.AE_RENDER.esc(e.tracks) +
-          "</span>" +
-          '<span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">' +
-          global.AE_RENDER.esc(e.start) +
-          "</span>" +
-          "</div>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(e.name) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: eloIcons[idx % eloIcons.length],
+            kicker: e.tracks,
+            badge: e.start,
+            title: e.name,
+            accent: idx % 2 === 0 ? "green" : "cyan"
+          }) +
           '<div class="mono ae-accent-cyan" style="font-size: 0.8rem;">' +
           global.AE_RENDER.esc(e.formula) +
           "</div>" +
           '<p class="ae-prose" style="font-size: 0.86rem;">' +
           global.AE_RENDER.esc(e.detail) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram(idx % 2 === 0 ? "elo-bars" : "curve-mini", "green") +
           "</article>"
         );
       })
       .join("");
 
+    var secIcons = ["shield", "lock", "spark", "trophy"];
     var badgeCards = spec.securityAndBadges
-      .map(function (b) {
+      .map(function (b, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(b.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: secIcons[idx % secIcons.length],
+            kicker: "Integrity & Honors 0" + (idx + 1),
+            title: b.label,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(b.detail) +
           "</p>" +
@@ -306,6 +326,11 @@
       .map(function (d, idx) {
         return (
           '<div class="ae-elo-card" style="padding: 12px; gap: 6px;">' +
+          '<div class="ae-card-visual-row">' +
+          '<div class="ae-card-visual-side ae-card-visual-side--cyan" aria-hidden="true">' +
+          global.AE_RENDER.renderSvgIcon(idx === 4 ? "trophy" : "elo", 16) +
+          "</div>" +
+          '<div class="ae-card-visual-body">' +
           '<div class="ae-spec-key" style="color: var(--text-primary); font-weight: 600;">' +
           global.AE_RENDER.esc(d) +
           ' · Arena: <span class="mono ae-accent-cyan" id="ae-gov-arena-' +
@@ -313,6 +338,8 @@
           '">' +
           comp.arenaElos[idx] +
           "</span></div>" +
+          "</div>" +
+          "</div>" +
           '<div class="ae-spec-key">General (200 start): <span id="ae-gov-gen-val-' +
           idx +
           '">' +
@@ -376,11 +403,11 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">4. HQ Ladder &amp; Induction Track</div>' +
-      '<div class="ae-filter-options">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass' +
       (!simState.isHqInducted ? " is-active" : "") +
       '" id="ae-gov-nonhq-btn">Non-HQ Contributor (Track 18)</button>' +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (simState.isHqInducted ? " is-active" : "") +
       '" id="ae-gov-hq-btn">Inducted HQ Officer (Track 19)</button>' +
       "</div>" +
@@ -574,6 +601,118 @@
     return page === "governance/" && Boolean(doc.getElementById("governance-app"));
   }
 
+  function renderGovernanceTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "governance-induction-timeline",
+      kicker: "HQ Officer Progression",
+      heading: "3-Gate HQ Induction & Sovereign Accountability Workflow",
+      intro: "Trace how contributors advance from verified clean play and Portal #10 problem authoring to Tier 1–5 HQ authority.",
+      steps: [
+        {
+          step: "01",
+          phase: "Gate 1 · Contribution",
+          badge: "+200 Contrib ELO",
+          title: "Earn Track 18 Contribution Milestones",
+          detail: "Author verified problems, curate clean test cases, and receive 10% Academy spillover until clearing +200 Contribution ELO.",
+          iconKey: "forge",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Gate 2 · Integrity",
+          badge: "6 Clean Matches",
+          title: "Demonstrate Spotless Competitive Conduct",
+          detail: "Complete 6 consecutive rated rounds with zero anti-cheat flags, zero QPRT-4 ink violations, and zero 3-strike disqualifications.",
+          iconKey: "shield",
+          accent: "green"
+        },
+        {
+          step: "03",
+          phase: "Gate 3 · Ratification",
+          badge: "Sovereign Sign-Off",
+          title: "Prime Sovereign Induction to Track 19",
+          detail: "Inducted officers enter Tier 1 (Core Sentinel) and earn HQ ELO through appeal adjudications, blind audits, and contest oversight.",
+          iconKey: "crown",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "Tiers 1–5 Oversight",
+          badge: "Zero Negligence",
+          title: "Quorum Governance & Appeals Removal",
+          detail: "Tiers 1–4 require multi-officer quorum and remain appealable to Tier 5 Prime Sovereign; verified bias strips HQ status immediately.",
+          iconKey: "scale",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderGovernanceDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "governance-architecture-deep-dive",
+      kicker: "Constitutional Safeguards",
+      heading: "Deep-Dive: QPRT-4 Watermark Telemetry & 20-Track Isolation",
+      cards: [
+        {
+          imageKey: "governance.deep.0",
+          iconKey: "shield",
+          kicker: "Physical Verification",
+          tag: "QPRT-4 Proof",
+          title: "Handwritten Ink @handle & Device Telemetry",
+          detail: "Written proofs require the competitor's exact @handle written physically in ink on every page, paired with QPRT-4 device/session telemetry to eliminate proxy solving.",
+          bullets: [
+            "Missing ink @handle triggers immediate rejection",
+            "2-minute post-clock grace window for upload",
+            "Cross-checked by Gemini ProofGrader + HQ Auditors"
+          ],
+          diagram: "pipeline-steps",
+          accent: "cyan"
+        },
+        {
+          imageKey: "governance.deep.1",
+          iconKey: "elo",
+          kicker: "Composite Integrity",
+          tag: "20 Isolated Tracks",
+          title: "Track 16 Composite Weighting Without Cross-Contamination",
+          detail: "General (1–5) and Expert (6–10) tracks combine into the 5 Core Arenas (11–15), while Championship (35%) and Academy (50%) feed Track 16 without distorting specialist brackets.",
+          bullets: [
+            "Specialist ELOs stay pure inside each Arena",
+            "World Cup Top 128 seeds directly from Track 16",
+            "Academy contribution feeds 10% into Track 18"
+          ],
+          diagram: "elo-bars",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderGovernanceFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "governance-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "HQ Ladder, 20-ELO & Anti-Cheat Edge-Cases",
+      items: [
+        {
+          tag: "50% vs 10%",
+          question: "Why does Member Academy ELO (Track 20) contribute both 50% and 10% weights?",
+          answer: "Member Academy ELO splits cleanly into two non-overlapping weights: 50% feeds your Track 16 Overall All-Rounder ELO for World Cup qualification and Prestige standing, while 10% feeds Track 18 Contribution ELO toward Forge & HQ Tier milestones."
+        },
+        {
+          tag: "Sovereign Appeal",
+          question: "Can a Tier 4 Chief Arbiter ruling still be overturned by the Prime Sovereign?",
+          answer: "Yes. Only Tier 5 (Prime Sovereign) decisions are strictly final. Any ruling from Tiers 1 through 4 remains appealable to the Prime Sovereign during the post-contest review window."
+        },
+        {
+          tag: "Clean Streak",
+          question: "Does a Strike 1 tab-switch warning break my 6-match clean streak for HQ induction?",
+          answer: "Strike 1 issues an official warning and Strike 2 deducts -2 points; any anti-cheat flag, Strike 3 forced termination, or forged QPRT-4 watermark resets the clean-match verification streak to zero."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("governance-app");
@@ -585,7 +724,10 @@
       renderHeroSection() +
       renderCharterAndLadderSection(spec) +
       renderTwentyEloAndSecuritySection(spec) +
-      renderSimulatorSection(spec);
+      renderSimulatorSection(spec) +
+      renderGovernanceTimelineSection() +
+      renderGovernanceDeepDiveSection() +
+      renderGovernanceFaqSection();
 
     bindEvents();
   }

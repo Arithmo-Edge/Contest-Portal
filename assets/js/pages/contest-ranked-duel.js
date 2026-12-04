@@ -77,20 +77,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#ranked-duel-tiers">Compare Tiers &amp; PAYG Packs</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Ranked Arena Duel Summary">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Pool Matchmaking Snapshot</div>' +
-      '<h2 class="ae-h3">Arena Duel Parameters</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Player Capacity</span><span class="ae-blueprint-val ae-accent-cyan">2 to 10 Players</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Selectable Durations</span><span class="ae-blueprint-val">1 · 5 · 15 · 30 · 60 · 120 min</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">1v1 60s No-Match Fallback</span><span class="ae-blueprint-val ae-accent-violet">Stealth ELO-Mirror Cadence</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Scoring &amp; Wrong Penalty</span><span class="ae-blueprint-val">+5 to +50 pts · 0 Negative</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Joining Other Hosts</span><span class="ae-blueprint-val ae-accent-amber">100% Free &amp; Unlimited</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Anti-Farming Rule</span><span class="ae-blueprint-val">Problem ELO &gt;= Host ELO</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "ranked-duel.hero",
+        svgType: "duel",
+        accent: "cyan",
+        ariaLabel: "Ranked Arena Duel Global Pool Telemetry",
+        alt: "Multiplayer geometric arena battle visualization",
+        liveLabel: "2–10 PLAYERS · GLOBAL POOL",
+        tag: "0 NEGATIVE MARKS",
+        stats: [
+          { label: "Durations", value: "1 to 120 Mins", accent: "cyan" },
+          { label: "Scoring", value: "+5 to +50 pts", accent: "green" },
+          { label: "Launch Offer", value: "50 Free/Month", accent: "amber" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Ranked Duel Key Numbers">' +
       '<div class="ae-kpi-cell">' +
@@ -114,19 +114,37 @@
       '<span class="ae-kpi-sub">Free duels until paid tiers activate</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Pool Matchmaking Snapshot",
+        title: "Arena Duel Parameters",
+        ariaLabel: "Ranked Arena Duel Summary",
+        badge: "SPEC 04",
+        rows: [
+          { label: "Player Capacity", value: "2 to 10 Players", accent: "cyan" },
+          { label: "Selectable Durations", value: "1 · 5 · 15 · 30 · 60 · 120 min" },
+          { label: "1v1 60s No-Match Fallback", value: "Stealth ELO-Mirror Cadence", accent: "violet" },
+          { label: "Scoring &amp; Wrong Penalty", value: "+5 to +50 pts · 0 Negative" },
+          { label: "Joining Other Hosts", value: "100% Free &amp; Unlimited", accent: "amber" },
+          { label: "Anti-Farming Rule", value: "Problem ELO &gt;= Host ELO" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderMechanicsSection(spec) {
+    var mechIcons = ["duel", "clock", "elo", "shield"];
     var mechCards = spec.coreMechanics
-      .map(function (m) {
+      .map(function (m, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(m.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: mechIcons[idx % mechIcons.length],
+            kicker: "Duel Mechanism 0" + (idx + 1),
+            title: m.label,
+            accent: "cyan"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(m.detail) +
           "</p>" +
@@ -178,18 +196,26 @@
       .join("");
 
     var paygCards = spec.paygPacks
-      .map(function (p) {
+      .map(function (p, idx) {
+        var accent = idx === 0 ? "green" : idx === 1 ? "cyan" : "amber";
+        var iconKey = idx === 0 ? "coin" : idx === 1 ? "pass" : "clock";
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-amber" style="font-size: 0.85rem;">Arithmo Wallet · ' +
-          global.AE_RENDER.esc(p.price) +
-          "</span>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "ranked-duel.pack." + idx,
+            iconKey: iconKey,
+            badge: "Wallet · " + p.price,
+            tag: idx === 0 ? "5-Pack Tokens" : idx === 1 ? "Single Pass" : "24h 10P Room",
+            alt: p.name + " PAYG pass",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(p.name) +
           "</h3>" +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.rule) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("payg-pass", accent) +
           "</article>"
         );
       })
@@ -329,8 +355,8 @@
       '<div class="ae-filter-group">' +
       '<label class="ae-filter-label" for="ae-rd-tier-select">3. Host Subscription Tier &amp; Launch Offer</label>' +
       tierSelectHtml +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (cfgState.launchOfferActive ? " is-active" : "") +
       '" id="ae-rd-launch-toggle">Pre-Paid Launch Offer (50 Free/Mo)</button>' +
       "</div>" +
@@ -421,6 +447,118 @@
     return page === "contest/ranked-duel/" && Boolean(doc.getElementById("contest-ranked-duel-app"));
   }
 
+  function renderRankedDuelTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "ranked-duel-workflow",
+      kicker: "24/7 Matchmaking Pipeline",
+      heading: "From Lobby Creation to Stealth 60s Mirror Fallback",
+      intro: "Trace how Ranked Duel validates Unseen Pools, enforces Anti-Farming ELO floors, and keeps queue waits under 60 seconds.",
+      steps: [
+        {
+          step: "01",
+          phase: "Host Setup",
+          badge: "1–120 Min · 2–10P",
+          title: "Pick Arena, Duration & Room Capacity",
+          detail: "Hosts spend 1 monthly quota slot (or PAYG pass) to configure 2–10 player lobbies; joining any host's room is always 100% free.",
+          iconKey: "duel",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Shield Checks",
+          badge: "Unseen + Floor",
+          title: "Portal #13 Filter & Anti-Farming Lock",
+          detail: "The engine intersects all players' Portal #13 histories to serve unseen problems and enforces Problem ELO >= Host Live ELO.",
+          iconKey: "shield",
+          accent: "green"
+        },
+        {
+          step: "03",
+          phase: "60s Queue Fallback",
+          badge: "Stealth Mirror",
+          title: "Human Opponent or Stealth Bot Mirror",
+          detail: "If no human opponent enters a 1v1 queue within 60 seconds, a stealth ELO-matched Shadow Bot engages seamlessly without breaking cadence.",
+          iconKey: "bot",
+          accent: "violet"
+        },
+        {
+          step: "04",
+          phase: "Zero-Negative Scoring",
+          badge: "3-Level Tie-Break",
+          title: "Settle Live General ELO (Tracks 1–5)",
+          detail: "Scores settle immediately across +5 to +50 pts with zero negative marks and deterministic 3-level tie-breaking.",
+          iconKey: "elo",
+          accent: "amber"
+        }
+      ]
+    });
+  }
+
+  function renderRankedDuelDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "ranked-duel-deep-dive",
+      kicker: "Economy & Fair Matchmaking",
+      heading: "Deep-Dive: Host-Only Quotas & Anti-Farming Mathematics",
+      cards: [
+        {
+          imageKey: "ranked-duel.deep.0",
+          iconKey: "coin",
+          kicker: "Zero Pay-to-Win",
+          tag: "Joining 100% Free",
+          title: "Why Only Lobby Hosting Uses Quotas or Arithmo Wallet Packs",
+          detail: "Any player on the Free tier can accept and play unlimited Ranked Duels hosted by others, ensuring competitive rating climbing never sits behind a paywall.",
+          bullets: [
+            "Pre-Paid Launch Offer grants 50 Free hosts/month initially",
+            "Duelist 5-Pack ($0.99) extends solo duel hosting cleanly",
+            "24-Hour Room Pass ($1.99) unlocks temporary 10P lobbies"
+          ],
+          diagram: "payg-pass",
+          accent: "green"
+        },
+        {
+          imageKey: "ranked-duel.deep.1",
+          iconKey: "shield",
+          kicker: "Anti-Farming Shield",
+          tag: "Problem >= Live ELO",
+          title: "Unseen-Pool Intersection & Hard Difficulty Floor",
+          detail: "Hosts cannot farm rating against easy archived questions: custom problem ELO must meet or exceed the host's live rating, and seen problems are stripped out.",
+          bullets: [
+            "Excludes problems touched in Portal #13 Virtual Practice",
+            "Protects 1v1 and 10P multiplayer pool lobbies alike",
+            "Settled strictly on General ELO with 0 negative deductions"
+          ],
+          diagram: "pipeline-steps",
+          accent: "cyan"
+        }
+      ]
+    });
+  }
+
+  function renderRankedDuelFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "ranked-duel-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Ranked Duel Matchmaking, PAYG & Tie-Break Edge-Cases",
+      items: [
+        {
+          tag: "Stealth Mirror",
+          question: "How does the 60-second 1v1 Stealth Mirror fallback affect my ELO gain?",
+          answer: "The Stealth Mirror matches your live Arena ELO precisely and settles under standard expectation math so long wait times never block a legitimate ranked test."
+        },
+        {
+          tag: "Pool Exhaustion",
+          question: "What happens if two veterans have practiced almost every problem in a narrow bracket?",
+          answer: "The Unseen Pool Filter dynamically pulls from the 42-Engine AI problem stream and verified unseen vaults matching your rating floor so the duel never serves a repeat question."
+        },
+        {
+          tag: "PAYG Timing",
+          question: "When does the 24-Hour 10-Player Room Pass ($1.99) countdown begin?",
+          answer: "Its 24-hour clock starts at the moment of activation/first room launch, allowing unlimited 10-player lobbies during that entire 24-hour window."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-ranked-duel-app");
@@ -432,7 +570,10 @@
       renderHeroSection(spec) +
       renderMechanicsSection(spec) +
       renderTiersAndPaygSection(spec) +
-      renderConfiguratorSection(spec);
+      renderConfiguratorSection(spec) +
+      renderRankedDuelTimelineSection() +
+      renderRankedDuelDeepDiveSection() +
+      renderRankedDuelFaqSection();
 
     bindEvents();
   }

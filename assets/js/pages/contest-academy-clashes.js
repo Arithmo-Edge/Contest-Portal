@@ -109,20 +109,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#academy-divisions">Inspect 3 Division Caps</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Portal #09 Institutional Summary">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Institutional Architecture</div>' +
-      '<h2 class="ae-h3">Portal #09 · Academy Clash Specs</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Verification Gate</span><span class="ae-blueprint-val ae-accent-cyan">Pop-Up KYB Verification</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Dual-Handle Routing</span><span class="ae-blueprint-val">@username / @username-academyname</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Lockout Engine</span><span class="ae-blueprint-val ae-accent-violet">Fastest 1st-Attempt Claims &amp; Locks</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Member ELO Spillover</span><span class="ae-blueprint-val ae-accent-amber">50% All-Rounder · 10% Contribution</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Custom Host Setting</span><span class="ae-blueprint-val">$2.00 Fee (Saturdays · COI Lock)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Internal Contest Archive</span><span class="ae-blueprint-val">Auto-Feed &rarr; Portal #13 Database</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "academy-clashes.hero",
+        svgType: "citadel",
+        accent: "violet",
+        ariaLabel: "Portal #09 Arithmo Academy Arena Telemetry",
+        alt: "Institutional obsidian citadel architectural visualization",
+        liveLabel: "PORTAL #09 · KYB VERIFIED",
+        tag: "20TH ACADEMY ELO",
+        stats: [
+          { label: "Divisions", value: "3 Upper-Capped", accent: "violet" },
+          { label: "Spillover", value: "50% / 10% ELO", accent: "amber" },
+          { label: "Host Fee", value: "$2.00 Custom", accent: "green" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Inter-Academy Key Figures">' +
       '<div class="ae-kpi-cell">' +
@@ -146,6 +146,20 @@
       '<span class="ae-kpi-sub">$19.99 5-Pack or Supreme/Enterprise Free</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Institutional Architecture",
+        title: "Portal #09 · Academy Clash Specs",
+        ariaLabel: "Portal #09 Institutional Summary",
+        badge: "SPEC 08",
+        rows: [
+          { label: "Verification Gate", value: "Pop-Up KYB Verification", accent: "cyan" },
+          { label: "Dual-Handle Routing", value: "@username / @username-academyname" },
+          { label: "Lockout Engine", value: "Fastest 1st-Attempt Claims &amp; Locks", accent: "violet" },
+          { label: "Member ELO Spillover", value: "50% All-Rounder · 10% Contribution", accent: "amber" },
+          { label: "Custom Host Setting", value: "$2.00 Fee (Saturdays · COI Lock)" },
+          { label: "Internal Contest Archive", value: "Auto-Feed -> Portal #13 Database" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
@@ -158,13 +172,17 @@
       })
     );
 
+    var acIcons = ["shield", "lock", "duel", "velocity"];
     var cardsHtml = items
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(item.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: acIcons[idx % acIcons.length],
+            kicker: "Portal #09 Protocol",
+            title: item.label,
+            accent: "violet"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(item.detail) +
           "</p>" +
@@ -192,23 +210,24 @@
   function renderDivisionsSection(spec) {
     var divCards = spec.divisions
       .map(function (d, idx) {
-        var accent = idx === 0 ? "ae-accent-cyan" : idx === 1 ? "ae-accent-violet" : "ae-accent-amber";
+        var accent = idx === 0 ? "cyan" : idx === 1 ? "violet" : "amber";
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ' +
-          accent +
-          '" style="font-size: 0.84rem;">' +
-          global.AE_RENDER.esc(d.capLabel) +
-          "</span>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "academy-clashes.div." + idx,
+            iconKey: "academy",
+            badge: d.capLabel,
+            tag: d.problems + "P · " + d.durationMinutes + "m",
+            alt: d.name + " banner",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(d.name) +
           "</h3>" +
-          '<div class="mono" style="font-size: 0.84rem; color: var(--text-primary);">' +
-          global.AE_RENDER.esc(d.problems + " Problems · " + d.durationMinutes + " Minutes") +
-          "</div>" +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(d.detail) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("elo-bars", accent) +
           "</article>"
         );
       })
@@ -275,11 +294,15 @@
     var eloCards = spec.eloSystem
       .map(function (e, idx) {
         var accent = idx === 0 ? "ae-accent-cyan" : "ae-accent-amber";
+        var col = idx === 0 ? "cyan" : "amber";
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(e.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: idx === 0 ? "academy" : "elo",
+            kicker: idx === 0 ? "Institutional Layer" : "Individual Spillover Layer",
+            title: e.label,
+            accent: col
+          }) +
           '<div class="mono ' +
           accent +
           '" style="font-size: 0.85rem; padding: 12px; border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); background: rgba(255,255,255,0.02);">' +
@@ -288,18 +311,23 @@
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(e.detail) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("curve-mini", col) +
           "</article>"
         );
       })
       .join("");
 
+    var settingIcons = ["forge", "trophy", "lock", "clock"];
     var settingCards = spec.settingAndTickets
-      .map(function (s) {
+      .map(function (s, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(s.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: settingIcons[idx % settingIcons.length],
+            kicker: "Authoring & Entry",
+            title: s.label,
+            accent: "cyan"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(s.detail) +
           "</p>" +
@@ -309,12 +337,15 @@
       .join("");
 
     var internalCards = spec.internalContestsAndArchive
-      .map(function (c) {
+      .map(function (c, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(c.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: idx === 0 ? "academy" : "archive",
+            kicker: idx === 0 ? "Internal Assessment" : "Portal #13 Database",
+            title: c.label,
+            accent: "green"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(c.detail) +
           "</p>" +
@@ -403,7 +434,7 @@
       '<div class="ae-filter-label">3. Top 3 Members’ All-Rounder ELOs (Sum: <span class="mono ae-accent-amber" id="ae-ac-top3-sum">' +
       m.top3Sum +
       "</span>)</div>" +
-      '<div class="ae-bento-3">' +
+      '<div style="display: grid; grid-template-columns: 1fr; gap: 10px;">' +
       '<div><div class="ae-spec-key">Member #1: <span id="ae-ac-m1-val">' +
       calcState.top1Elo +
       '</span></div><input type="range" id="ae-ac-m1" min="800" max="3400" step="25" value="' +
@@ -432,8 +463,8 @@
       '<div class="ae-filter-group">' +
       '<label class="ae-filter-label" for="ae-ac-tier-select">5. Academy Subscription &amp; Problem Setting Mode</label>' +
       tierSelectHtml +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (calcState.customHostSetting ? " is-active" : "") +
       '" id="ae-ac-host-btn">Custom Host Setting ($2.00 · Saturdays)</button>' +
       "</div>" +
@@ -596,6 +627,118 @@
     return page === "contest/academy-clashes/" && Boolean(doc.getElementById("contest-academy-clashes-app"));
   }
 
+  function renderAcademyTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "academy-clashes-workflow",
+      kicker: "Portal #09 Matchday Protocol",
+      heading: "KYB Onboarding to Saturday Clash Lockout & 20th ELO Settlement",
+      intro: "Institutional teams follow a verified four-stage pipeline separating institutional identities, upper-capped divisions, and member rating spillover.",
+      steps: [
+        {
+          step: "01",
+          phase: "KYB & Dual-Handle",
+          badge: "@user-academy",
+          title: "Institutional Verification & Handle Isolation",
+          detail: "Academies clear KYB verification and bind members to isolated sub-handles (@username-academyname) to keep team play separate from solo profiles.",
+          iconKey: "shield",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Division Routing",
+          badge: "Upper-Capped",
+          title: "Route into Rising, Premier, or Sovereign",
+          detail: "Group Academy ELO places squads into Rising Guild (<=5499), Premier League (<=8999), or Sovereign Citadel (Unlimited) with zero lower floor.",
+          iconKey: "academy",
+          accent: "violet"
+        },
+        {
+          step: "03",
+          phase: "Saturday Showdown",
+          badge: "Lockout / Duel",
+          title: "Direct Duel or Fastest First-Solve Lockout",
+          detail: "Squads clash live in 60–90 minute rooms; custom hosts ($2.00) or HQ official problem sets trigger strict COI locks against setter participation.",
+          iconKey: "duel",
+          accent: "green"
+        },
+        {
+          step: "04",
+          phase: "Spillover & Internal",
+          badge: "50% / 10%",
+          title: "Update 20th Academy ELO & Portal #13 Drills",
+          detail: "Member Academy ELO flows 50% into Track 16 All-Rounder ELO and 10% into Track 18 Contribution ELO; weekdays unlock free internal Portal #13 scrims.",
+          iconKey: "elo",
+          accent: "amber"
+        }
+      ]
+    });
+  }
+
+  function renderAcademyDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "academy-clashes-deep-dive",
+      kicker: "Squad Strategy & Pricing",
+      heading: "Deep-Dive: Fastest First-Solve Lockout & Portal #13 Scrimmages",
+      cards: [
+        {
+          imageKey: "academy-clashes.deep.0",
+          iconKey: "academy",
+          kicker: "Tactical Lockout",
+          tag: "Speed vs Depth",
+          title: "Direct Duel Scoring vs Fastest First-Solve Lockout",
+          detail: "In Fastest First-Solve Lockout, claiming a problem first freezes its point bounty away from the rival academy—forcing squads to split problem assignments dynamically.",
+          bullets: [
+            "Early claims starve rival squads of comeback points",
+            "Direct Duel compares cumulative team accuracy & speed",
+            "3 divisions match team strength via composite caps"
+          ],
+          diagram: "bracket-mini",
+          accent: "cyan"
+        },
+        {
+          imageKey: "academy-clashes.deep.1",
+          iconKey: "coin",
+          kicker: "B2B & Internal Drills",
+          tag: "$4.99 / Free Internal",
+          title: "Saturday B2B Clash Tickets & Weekday Portal #13 Training",
+          detail: "Verified Academies receive unlimited free internal Portal #13 scrimmages for roster selection, while Saturday B2B Clashes run via $4.99 tickets, $19.99 5-Packs, or Supreme/Enterprise tiers.",
+          bullets: [
+            "Custom problem setting ($2.00) unlocks bespoke Saturday sets",
+            "Dual-handles prevent any accidental main-account leaks",
+            "50% + 10% spillover rewards active team contributors"
+          ],
+          diagram: "payg-pass",
+          accent: "green"
+        }
+      ]
+    });
+  }
+
+  function renderAcademyFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "academy-clashes-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Inter-Academy Clashes, Divisions & Dual-Handle Edge-Cases",
+      items: [
+        {
+          tag: "No Lower Floor",
+          question: "Can a newly formed Rising Guild academy choose to challenge higher divisions?",
+          answer: "Yes. Divisions enforce upper caps only (<=5499 Rising Guild, <=8999 Premier League, Unlimited Sovereign Citadel) with zero lower floor, allowing ambitious lower-rated squads to compete upward."
+        },
+        {
+          tag: "Dual-Handle",
+          question: "What happens if an academy member switches academies mid-season?",
+          answer: "Because competition runs through isolated @username-academyname handles, institutional clash logs remain cleanly tied to the academy while individual Member Academy ELO rules stay verifiable."
+        },
+        {
+          tag: "Internal Free",
+          question: "Do internal intra-academy scrimmages hosted inside Portal #13 require B2B tickets?",
+          answer: "No. Intra-academy internal tryouts and drills inside Portal #13 are free for KYB-verified academies and do not consume $4.99 B2B clash tickets."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-academy-clashes-app");
@@ -608,7 +751,10 @@
       renderIdentityAndFormatsSection(spec) +
       renderDivisionsSection(spec) +
       renderEloAndGovernanceSection(spec) +
-      renderRouterCalculatorSection();
+      renderRouterCalculatorSection() +
+      renderAcademyTimelineSection() +
+      renderAcademyDeepDiveSection() +
+      renderAcademyFaqSection();
 
     bindEvents();
   }

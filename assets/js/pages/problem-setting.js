@@ -84,20 +84,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#forge-validation">Inspect 5-Pillar Pipeline</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Arithmo Forge Summary">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Portal #10 Specifications</div>' +
-      '<h2 class="ae-h3">Arithmo Forge Parameters</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Merit Setter Gate</span><span class="ae-blueprint-val ae-accent-cyan">1500+ ELO · 6 Clean Matches</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Custom Contest Host</span><span class="ae-blueprint-val">$2.49 Forge Host Token (or $2.00 Clash)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">PlagioGuard Cutoff</span><span class="ae-blueprint-val ae-accent-amber">&gt;75% Similarity Blocked</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Sunday Mega Audit</span><span class="ae-blueprint-val ae-accent-violet">4-Stage · Total + 1 &amp; Gemini Auto-Fix</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">COI Protection</span><span class="ae-blueprint-val">Cloudflare Worker Token Lock</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Wallet &amp; HQ Thresholds</span><span class="ae-blueprint-val">+50/+100/+250/+500 · HQ T1 at +200</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "problem-setting.hero",
+        svgType: "matrix",
+        accent: "cyan",
+        ariaLabel: "Portal #10 Arithmo Forge Validation Pipeline HUD",
+        alt: "Neon emerald obsidian cryptographic authoring core",
+        liveLabel: "PORTAL #10 · 5 PILLARS",
+        tag: "COI HARDWARE LOCK",
+        stats: [
+          { label: "Merit Gate", value: "1500+ ELO · 6 Clean", accent: "green" },
+          { label: "PlagioGuard", value: "<=75% Cutoff", accent: "amber" },
+          { label: "Mega Buffer", value: "Total + 1 Rule", accent: "violet" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Problem Setting Key Metrics">' +
       '<div class="ae-kpi-cell">' +
@@ -121,21 +121,38 @@
       '<span class="ae-kpi-sub">2–5 max attempts · Checkpoints · +5..+20 Hack</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Portal #10 Specifications",
+        title: "Arithmo Forge Parameters",
+        ariaLabel: "Arithmo Forge Summary",
+        badge: "PORTAL #10",
+        rows: [
+          { label: "Merit Setter Gate", value: "1500+ ELO · 6 Clean Matches", accent: "cyan" },
+          { label: "Custom Contest Host", value: "$2.49 Forge Host Token (or $2.00 Clash)" },
+          { label: "PlagioGuard Cutoff", value: "&gt;75% Similarity Blocked", accent: "amber" },
+          { label: "Sunday Mega Audit", value: "4-Stage · Total + 1 &amp; Gemini Auto-Fix", accent: "violet" },
+          { label: "COI Protection", value: "Cloudflare Worker Token Lock" },
+          { label: "Wallet &amp; HQ Thresholds", value: "+50/+100/+250/+500 · HQ T1 at +200" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderPathwaysAndControlsSection(spec) {
+    var pwIcons = ["forge", "spark", "shield", "academy"];
     var pathwayCards = spec.pathways
-      .map(function (p) {
+      .map(function (p, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<div class="ae-finder-result-head">' +
-          '<span class="mono ae-accent-cyan" style="font-size: 0.82rem;">' +
-          global.AE_RENDER.esc(p.tag) +
-          "</span>" +
-          "</div>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "problem-setting.card." + idx,
+            iconKey: pwIcons[idx % pwIcons.length],
+            badge: p.tag,
+            alt: p.name + " pathway banner",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(p.name) +
           "</h3>" +
@@ -150,13 +167,17 @@
       })
       .join("");
 
+    var ctrlIcons = ["lock", "shield", "elo", "trophy"];
     var controlCards = spec.controlsAndCoi
-      .map(function (c) {
+      .map(function (c, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(c.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: ctrlIcons[idx % ctrlIcons.length],
+            kicker: "Forge Control 0" + (idx + 1),
+            title: c.label,
+            accent: "green"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(c.detail) +
           "</p>" +
@@ -185,36 +206,38 @@
   }
 
   function renderValidationAndAuditSection(spec) {
+    var valIcons = ["shield", "hack", "proof", "elo", "lock"];
     var pillarCards = spec.validationPillars
-      .map(function (v) {
+      .map(function (v, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<div class="ae-finder-result-head">' +
-          '<span class="mono ae-accent-violet" style="font-size: 0.82rem;">' +
-          global.AE_RENDER.esc(v.pillar) +
-          "</span>" +
-          '<span class="mono ae-accent-cyan" style="font-size: 0.76rem;">' +
-          global.AE_RENDER.esc(v.threshold) +
-          "</span>" +
-          "</div>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(v.name) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: valIcons[idx % valIcons.length],
+            kicker: v.pillar,
+            badge: v.threshold,
+            title: v.name,
+            accent: "violet"
+          }) +
           '<p class="ae-prose" style="font-size: 0.86rem;">' +
           global.AE_RENDER.esc(v.detail) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("pipeline-steps", "green") +
           "</article>"
         );
       })
       .join("");
 
+    var stageIcons = ["forge", "spark", "shield", "trophy"];
     var stageCards = spec.auditPipelines.sundayMegaStages
-      .map(function (st) {
+      .map(function (st, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(st.stage) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: stageIcons[idx % stageIcons.length],
+            kicker: "Total + 1 Pipeline",
+            title: st.stage,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(st.detail) +
           "</p>" +
@@ -292,11 +315,11 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">4. Integrity &amp; Author Profile</div>' +
-      '<div class="ae-filter-options">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--crimson' +
       (simState.hasAntiCheatFlag ? " is-active" : "") +
       '" id="ae-ps-flag-btn">Active Anti-Cheat Flag</button>' +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (simState.isHqAuthor ? " is-active" : "") +
       '" id="ae-ps-hq-btn">Internal HQ Officer Author</button>' +
       "</div>" +
@@ -467,6 +490,118 @@
     return page === "problem-setting/" && Boolean(doc.getElementById("problem-setting-app"));
   }
 
+  function renderForgeTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "forge-pipeline-timeline",
+      kicker: "4-Stage Total + 1 Pipeline",
+      heading: "From Merit Gate Unlock to Blind Live Ratification",
+      intro: "Every problem authored in Portal #10 (Arithmo Forge) clears strict automated and human verification gates before reaching live competition.",
+      steps: [
+        {
+          step: "01",
+          phase: "Merit Gate",
+          badge: "1500+ ELO & 6 Clean",
+          title: "Setter Eligibility & COI Token Lock",
+          detail: "Authors qualify via 1500+ Overall All-Rounder ELO and 6 consecutive clean rated matches, locking competing eligibility on authored rounds via Cloudflare Worker.",
+          iconKey: "lock",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Stage 1 · Drafting",
+          badge: "Total + 1 Rule",
+          title: "Author Target Set + Mandatory Backup #B1",
+          detail: "Setters author all planned problems plus 1 full backup problem in LaTeX/SymPy format with rigorous solution proofs.",
+          iconKey: "forge",
+          accent: "green"
+        },
+        {
+          step: "03",
+          phase: "Stage 2 · AI Audit",
+          badge: "Gemini Auto-Fix",
+          title: "Automated Mathematical Verification",
+          detail: "Gemini validates solvability and automatically repairs minor numerical/solution slips with zero setter penalty; fundamental flaws drop the problem cleanly.",
+          iconKey: "bot",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "Stages 3–4 · HQ Sign-Off",
+          badge: "Tier 4/5 Lock",
+          title: "Independent Test-Solve & Live Deployment",
+          detail: "Uninvolved HQ officers test-solve the full set before Tier 4 Chief Arbiter or Tier 5 Prime Sovereign ratification deploys it to the Arena.",
+          iconKey: "shield",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderForgeDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "forge-mechanics-deep-dive",
+      kicker: "Setter Economics & Security",
+      heading: "Deep-Dive: Contribution ELO Milestones & Conflict-of-Interest Lock",
+      cards: [
+        {
+          imageKey: "problem-setting.deep.0",
+          iconKey: "coin",
+          kicker: "Wallet Progression",
+          tag: "+50 to +500 ELO",
+          title: "Contribution ELO & Dual-Track Setter Rewards",
+          detail: "High-quality sets earn Contribution ELO (Track 18) for community authors or HQ ELO (Track 19) for inducted officers, unlocking Arithmo Wallet credits at +50, +100, +250, and +500.",
+          bullets: [
+            "+200 Contribution ELO + 6 clean matches qualifies for HQ Tier 1",
+            "Clean Gemini auto-fixes preserve 100% setter credit",
+            "Stacking credits fund Ranked Duels and Host Tokens"
+          ],
+          diagram: "elo-bars",
+          accent: "green"
+        },
+        {
+          imageKey: "problem-setting.deep.1",
+          iconKey: "lock",
+          kicker: "Edge Isolation",
+          tag: "Zero Self-Play",
+          title: "Cloudflare Worker Conflict-of-Interest (COI) Enforcement",
+          detail: "The moment a problem set enters staging or ratification, the setter's account and linked Academy sub-handles are cryptographically barred from entering that round.",
+          bullets: [
+            "Blocks main handles and Academy dual-handles simultaneously",
+            "Enforced at edge Worker routing before room entry",
+            "Zero bypasses even for Tier 4/5 officers"
+          ],
+          diagram: "pipeline-steps",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderForgeFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "forge-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Problem Setting, Total + 1 & Setter Payout Edge-Cases",
+      items: [
+        {
+          tag: "Backup Used?",
+          question: "What happens to the +1 Backup problem if zero problems fail Stage 2 Gemini or Stage 3 HQ Audit?",
+          answer: "If all authored problems pass cleanly (or only require a minor Gemini auto-fix), the +1 Backup problem remains automatically included in the live Sunday Mega contest rather than going unused."
+        },
+        {
+          tag: "Host Token",
+          question: "Do I still need to pay the $2.49 Host Token if I already cleared the 1500+ All-Rounder ELO Merit Gate?",
+          answer: "Yes for standalone custom-hosted community contests once the Merit Gate unlocks access; official Sunday Mega and HQ Arena rounds authored by inducted officers or selected contributors do not charge the author."
+        },
+        {
+          tag: "Academy $2.00",
+          question: "How is Saturday $2.00 Inter-Academy Custom Setting different from Portal #10 standalone setting?",
+          answer: "Academy Custom Setting ($2.00) lets verified Academy Admins upload or curate problems specifically for Saturday B2B Clashes or Portal #13 internal academy scrimmages, subject to COI locks on their own squad's match."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("problem-setting-app");
@@ -478,7 +613,10 @@
       renderHeroSection() +
       renderPathwaysAndControlsSection(spec) +
       renderValidationAndAuditSection(spec) +
-      renderSimulatorSection();
+      renderSimulatorSection() +
+      renderForgeTimelineSection() +
+      renderForgeDeepDiveSection() +
+      renderForgeFaqSection();
 
     bindEvents();
   }

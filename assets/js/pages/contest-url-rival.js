@@ -76,20 +76,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#url-rival-quotas">View Quotas &amp; PAYG Passes</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="URL Direct Rival Snapshot">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Private Room Blueprint</div>' +
-      '<h2 class="ae-h3">Direct Challenge Rules</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Invite Acceptance Window</span><span class="ae-blueprint-val ae-accent-cyan">15 Minutes (1h w/ PAYG Pass)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Unaccepted Link Expiry</span><span class="ae-blueprint-val ae-accent-amber">0 Quota / 0 Tokens Deducted</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Room Size &amp; Durations</span><span class="ae-blueprint-val">2–10 Friends · 1–120 Mins</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Default Rating State</span><span class="ae-blueprint-val">Unrated (Consent Rated Opt-In)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Free Tier Host Quota</span><span class="ae-blueprint-val ae-accent-violet">5 Direct Challenges / Month</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Joining Invited Friends</span><span class="ae-blueprint-val">100% Free Always</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "url-rival.hero",
+        svgType: "rival",
+        accent: "cyan",
+        ariaLabel: "URL Direct Rival Private Link Room Preview",
+        alt: "Private URL match arena geometry",
+        liveLabel: "15m LINK · 0 QUOTA LOSS",
+        tag: "MUTUAL RATED OPT-IN",
+        stats: [
+          { label: "Room Capacity", value: "2–10 Friends", accent: "cyan" },
+          { label: "Free Quota", value: "5 / Month", accent: "violet" },
+          { label: "Joining", value: "100% Free", accent: "green" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="URL Direct Rival Key Numbers">' +
       '<div class="ae-kpi-cell">' +
@@ -113,19 +113,37 @@
       '<span class="ae-kpi-sub">Plus/Pro/Singularity &amp; PAYG scaling</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Private Room Blueprint",
+        title: "Direct Challenge Rules",
+        ariaLabel: "URL Direct Rival Snapshot",
+        badge: "SPEC 05",
+        rows: [
+          { label: "Invite Acceptance Window", value: "15 Minutes (1h w/ PAYG Pass)", accent: "cyan" },
+          { label: "Unaccepted Link Expiry", value: "0 Quota / 0 Tokens Deducted", accent: "amber" },
+          { label: "Room Size &amp; Durations", value: "2–10 Friends · 1–120 Mins" },
+          { label: "Default Rating State", value: "Unrated (Consent Rated Opt-In)" },
+          { label: "Free Tier Host Quota", value: "5 Direct Challenges / Month", accent: "violet" },
+          { label: "Joining Invited Friends", value: "100% Free Always" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderMechanicsSection(spec) {
+    var rivalIcons = ["link", "clock", "shield", "duel"];
     var cardsHtml = spec.coreMechanics
-      .map(function (m) {
+      .map(function (m, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(m.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: rivalIcons[idx % rivalIcons.length],
+            kicker: "Room Safeguard 0" + (idx + 1),
+            title: m.label,
+            accent: "cyan"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(m.detail) +
           "</p>" +
@@ -176,18 +194,26 @@
       .join("");
 
     var paygCards = spec.paygPacks
-      .map(function (p) {
+      .map(function (p, idx) {
+        var accent = idx === 0 ? "green" : idx === 1 ? "cyan" : "amber";
+        var iconKey = idx === 0 ? "coin" : idx === 1 ? "pass" : "clock";
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-amber" style="font-size: 0.85rem;">Arithmo Wallet · ' +
-          global.AE_RENDER.esc(p.price) +
-          "</span>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "url-rival.pack." + idx,
+            iconKey: iconKey,
+            badge: "Wallet · " + p.price,
+            tag: idx === 0 ? "5-Pack Link" : idx === 1 ? "24h 10P Pass" : "Extended Link",
+            alt: p.name + " pass",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(p.name) +
           "</h3>" +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.rule) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("payg-pass", accent) +
           "</article>"
         );
       })
@@ -329,22 +355,22 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">4. Rating Consent &amp; Invite Lifecycle Simulation</div>' +
-      '<div class="ae-filter-options">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass' +
       (!cfgState.ratedConsent ? " is-active" : "") +
       '" data-ur-consent="false">Unrated (Default Sparring)</button>' +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (cfgState.ratedConsent ? " is-active" : "") +
       '" data-ur-consent="true">Rated (All Rivals Consent)</button>' +
       "</div>" +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass' +
       (cfgState.inviteStatus === "pending" ? " is-active" : "") +
       '" data-ur-invite="pending">Invite Pending</button>' +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (cfgState.inviteStatus === "accepted" ? " is-active" : "") +
       '" data-ur-invite="accepted">Simulate Rival Accept</button>' +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber' +
       (cfgState.inviteStatus === "expired" ? " is-active" : "") +
       '" data-ur-invite="expired">Simulate Expiry (0 Loss)</button>' +
       "</div>" +
@@ -431,6 +457,118 @@
     return page === "contest/url-rival/" && Boolean(doc.getElementById("contest-url-rival-app"));
   }
 
+  function renderUrlRivalTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "url-rival-workflow",
+      kicker: "Private Challenge Protocol",
+      heading: "15-Minute Invite Lifecycle & Mutual-Consent Settlement",
+      intro: "From generating a cryptographic challenge URL to 0-loss invite expiration or rated 2–10 friend matchmaking.",
+      steps: [
+        {
+          step: "01",
+          phase: "URL Minting",
+          badge: "15-Min Expiry",
+          title: "Generate Shareable Private Room Link",
+          detail: "Hosts select duration (1–120m), friend capacity (2–10P), and Unrated vs Mutual-Consent Rated toggle without deducting quota upfront.",
+          iconKey: "link",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Consent & Floor",
+          badge: "Problem >= Host",
+          title: "All Rivals Accept & Verify ELO Floor",
+          detail: "Every joining friend sees the Rated vs Unrated lock upfront; Rated challenges enforce Problem ELO >= Host Live ELO.",
+          iconKey: "shield",
+          accent: "green"
+        },
+        {
+          step: "03",
+          phase: "Quota Commit",
+          badge: "0 Loss on Expiry",
+          title: "Quota Consumed Only When Rivals Join",
+          detail: "If the 15-minute (or 1-hour Extended Pass) link expires unaccepted, zero monthly quota or PAYG tokens are consumed.",
+          iconKey: "coin",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "Telemetry & Verdict",
+          badge: "Anti-Collusion",
+          title: "Settle Unrated Sparring or Rated General ELO",
+          detail: "Rated matches run anti-collusion monitoring and update General ELO (Tracks 1–5); Unrated rooms log personal practice stats only.",
+          iconKey: "elo",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderUrlRivalDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "url-rival-deep-dive",
+      kicker: "Private Match Integrity",
+      heading: "Deep-Dive: Mutual Consent vs Anti-Collusion Safeguards",
+      cards: [
+        {
+          imageKey: "url-rival.deep.0",
+          iconKey: "pass",
+          kicker: "Zero-Risk Invites",
+          tag: "15-Min Window",
+          title: "Refund-Protected Invite Windows & Extended Link Passes",
+          detail: "Monthly challenge quotas and Duelist 5-Packs only deduct once at least one invited rival enters the live room—expired links automatically preserve your balance.",
+          bullets: [
+            "Invited friends join 100% free with zero quota required",
+            "Extended Link Pass extends acceptance window to 60 minutes",
+            "Supports 2 to 10 friends in private group showdowns"
+          ],
+          diagram: "payg-pass",
+          accent: "cyan"
+        },
+        {
+          imageKey: "url-rival.deep.1",
+          iconKey: "shield",
+          kicker: "Anti-Collusion Shield",
+          tag: "Rated Opt-In",
+          title: "Why Rated Friend Matches Require Unanimous Consent",
+          detail: "By default, private URL rooms launch Unrated so study partners can experiment freely; switching to Rated requires unanimous opt-in plus strict solve-timing telemetry.",
+          bullets: [
+            "Blocks low-ELO farming via Problem >= Host ELO floor",
+            "Tracks solve timing & submission correlation anomalies",
+            "0 negative deductions and 3-level tie-breaking"
+          ],
+          diagram: "pipeline-steps",
+          accent: "green"
+        }
+      ]
+    });
+  }
+
+  function renderUrlRivalFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "url-rival-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Direct Rival Challenge URL Edge-Cases",
+      items: [
+        {
+          tag: "Quota Refund",
+          question: "If my friend clicks the link after 16 minutes and it expired, do I lose a monthly invite?",
+          answer: "No. Challenge quotas only deduct when an invited rival actually accepts and launches the room inside the active window (15 minutes standard, 60 minutes with Extended Link Pass)."
+        },
+        {
+          tag: "Partial Consent",
+          question: "In a 4-friend room, what happens if 3 want Rated and 1 clicks Unrated?",
+          answer: "Mutual-Consent Rated requires unanimous acceptance from all participating players; if any rival declines Rated status, the lobby settles as Mandatory Unrated sparring."
+        },
+        {
+          tag: "PAYG Room",
+          question: "Can a Free-tier host invite 10 friends using the $1.99 24-Hour Room Pass?",
+          answer: "Yes. Activating a 24-Hour Room Pass temporarily lifts your room cap to 10 players regardless of your underlying subscription tier."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-url-rival-app");
@@ -444,7 +582,10 @@
       renderHeroSection() +
       renderMechanicsSection(spec) +
       renderQuotasAndPaygSection(spec, duelSpec) +
-      renderConfiguratorSection(spec, duelSpec);
+      renderConfiguratorSection(spec, duelSpec) +
+      renderUrlRivalTimelineSection() +
+      renderUrlRivalDeepDiveSection() +
+      renderUrlRivalFaqSection();
 
     bindEvents();
   }

@@ -105,20 +105,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#inaugural-gauntlet">Inspect Feb 2027 Edition Rules</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Sunday Mega Snapshot">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Flagship Architecture</div>' +
-      '<h2 class="ae-h3">Sunday Mega #01 Blueprint</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Inaugural Launch</span><span class="ae-blueprint-val ae-accent-amber">February 2027 Full Launch</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Gauntlet Clock &amp; UI</span><span class="ae-blueprint-val">60m · Zero-Dashboard Stream</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">AI Authoring Stress-Test</span><span class="ae-blueprint-val ae-accent-cyan">42-Engine Unlimited Stream</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Attempt &amp; Skip Rule</span><span class="ae-blueprint-val">Max 3 Tries · Point-of-No-Return</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Audit Buffer Rule</span><span class="ae-blueprint-val ae-accent-violet">Total + 1 Backup + Gemini Auto-Fix</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Legacy Achievement</span><span class="ae-blueprint-val">Gauntlet Pioneer Badge</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "sunday-mega.hero",
+        svgType: "matrix",
+        accent: "amber",
+        ariaLabel: "Sunday Mega Flagship Infinite Gauntlet Visual",
+        alt: "Championship emerald and gold obsidian geometric trophy core",
+        liveLabel: "FEB 2027 LAUNCH · 42-ENGINE",
+        tag: "TOTAL + 1 AUDIT",
+        stats: [
+          { label: "Stream Clock", value: "60:00 Speed-Run", accent: "amber" },
+          { label: "Attempts", value: "Max 3 · No Return", accent: "cyan" },
+          { label: "All-Rounder", value: "+35% Champ Bonus", accent: "green" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Sunday Mega Key Numbers">' +
       '<div class="ae-kpi-cell">' +
@@ -142,16 +142,38 @@
       '<span class="ae-kpi-sub">Fed from Championship ELO + ×N Medals</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Flagship Architecture",
+        title: "Sunday Mega #01 Blueprint",
+        ariaLabel: "Sunday Mega Snapshot",
+        badge: "SPEC 03",
+        rows: [
+          { label: "Inaugural Launch", value: "February 2027 Full Launch", accent: "amber" },
+          { label: "Gauntlet Clock &amp; UI", value: "60m · Zero-Dashboard Stream" },
+          { label: "AI Authoring Stress-Test", value: "42-Engine Unlimited Stream", accent: "cyan" },
+          { label: "Attempt &amp; Skip Rule", value: "Max 3 Tries · Point-of-No-Return" },
+          { label: "Audit Buffer Rule", value: "Total + 1 Backup + Gemini Auto-Fix", accent: "violet" },
+          { label: "Legacy Achievement", value: "Gauntlet Pioneer Badge" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderInauguralSection(spec) {
+    var ruleIcons = ["gauntlet", "clock", "lock", "trophy"];
     var rulesHtml = spec.inauguralEdition.rules
-      .map(function (r) {
+      .map(function (r, idx) {
         return (
           '<article class="ae-elo-card">' +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "sunday-mega.card." + idx,
+            iconKey: ruleIcons[idx % ruleIcons.length],
+            badge: "Gauntlet Directive 0" + (idx + 1),
+            alt: r.label,
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(r.label) +
           "</h3>" +
@@ -182,13 +204,17 @@
   }
 
   function renderCustomRulesAndAuditSection(spec) {
+    var customIcons = ["spark", "shield", "hack", "elo"];
     var customHtml = spec.customRulesAndSafeguards
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(item.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: customIcons[idx % customIcons.length],
+            kicker: "Safeguard Rule",
+            title: item.label,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(item.detail) +
           "</p>" +
@@ -197,19 +223,21 @@
       })
       .join("");
 
+    var auditIcons = ["forge", "spark", "shield", "trophy"];
     var auditHtml = spec.auditPipeline
-      .map(function (st) {
+      .map(function (st, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-violet" style="font-size: 0.8rem;">' +
-          global.AE_RENDER.esc(st.stage) +
-          "</span>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(st.name) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: auditIcons[idx % auditIcons.length],
+            kicker: st.stage,
+            title: st.name,
+            accent: "violet"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(st.detail) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("pipeline-steps", "amber") +
           "</article>"
         );
       })
@@ -268,15 +296,15 @@
     var controlsHtml =
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">1. Mandatory Checkpoint &amp; Answer Mode</div>' +
-      '<div class="ae-filter-options">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (g.checkpointDone ? " is-active" : "") +
       '" id="ae-sm-checkpoint"' +
       (outOfTime ? " disabled" : "") +
       ">" +
       (g.checkpointDone ? "Checkpoint Completed" : "Complete Checkpoint (Required)") +
       "</button>" +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber' +
       (g.mcqUnlocked ? " is-active" : "") +
       '" id="ae-sm-mcq"' +
       (outOfTime ? " disabled" : "") +
@@ -287,26 +315,24 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">2. Stream Submission &amp; Point-of-No-Return Skip</div>' +
-      '<div class="ae-filter-options">' +
-      '<button type="button" class="ae-btn ae-btn--primary" id="ae-sm-solve"' +
+      '<div class="ae-sim-btn-grid">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green" id="ae-sm-solve"' +
       (outOfTime ? " disabled" : "") +
       ">Submit Correct (+" +
       potentialPts +
       " pts)</button>" +
-      '<button type="button" class="ae-btn ae-btn--secondary" id="ae-sm-wrong"' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--crimson" id="ae-sm-wrong"' +
       (outOfTime ? " disabled" : "") +
       ">Submit Wrong (" +
       attemptsRemaining +
       " left)</button>" +
-      '<button type="button" class="ae-btn ae-btn--secondary" id="ae-sm-skip"' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber" id="ae-sm-skip"' +
       (outOfTime ? " disabled" : "") +
       ">Skip (Point of No Return)</button>" +
-      "</div>" +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn" id="ae-sm-tick"' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass" id="ae-sm-tick"' +
       (outOfTime ? " disabled" : "") +
       ">Advance Clock (-5m)</button>" +
-      '<button type="button" class="ae-choice-btn" id="ae-sm-reset">Reset Gauntlet</button>' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--crimson" id="ae-sm-reset">Reset Gauntlet</button>' +
       "</div>" +
       "</div>";
 
@@ -429,7 +455,7 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">2. Stage 2 Gemini AI Audit Outcome</div>' +
-      '<div class="ae-filter-options">' +
+      '<div class="ae-sim-btn-grid">' +
       outcomeBtns +
       "</div>" +
       "</div>";
@@ -672,6 +698,118 @@
     return page === "contest/sunday-mega/" && Boolean(doc.getElementById("contest-sunday-mega-app"));
   }
 
+  function renderSundayMegaTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "sunday-mega-workflow",
+      kicker: "Sunday Arena Rhythm",
+      heading: "Rotating Weekly Mega Lifecycle & +25% K-Factor Settlement",
+      intro: "From Inaugural Infinite Gauntlet streams to 4-Stage Total + 1 custom events, every Sunday culminates in high-weight All-Rounder rating updates.",
+      steps: [
+        {
+          step: "01",
+          phase: "Weekly Theme Reveal",
+          badge: "Every Sunday",
+          title: "Gauntlet Stream or Custom Sunday Mega",
+          detail: "Sunday rotates between the 42-Engine Infinite Gauntlet AI stream and community-voted or Total + 1 HQ custom-authored Mega contests.",
+          iconKey: "spark",
+          accent: "amber"
+        },
+        {
+          step: "02",
+          phase: "4-Stage Audit",
+          badge: "Total + 1",
+          title: "Gemini Auto-Fix + HQ Independent Solve",
+          detail: "Custom Mega sets require +1 Backup authoring; Gemini fixes minor slips with 0 penalty while HQ officers test-solve before deployment.",
+          iconKey: "forge",
+          accent: "cyan"
+        },
+        {
+          step: "03",
+          phase: "Live 60m Stream",
+          badge: "Checkpoint Gate",
+          title: "Mandatory Checkpoint & Point-of-No-Return",
+          detail: "In Infinite Gauntlet, every problem requires completing an intermediate checkpoint before final submission, with permanent lock on skip.",
+          iconKey: "timeline",
+          accent: "green"
+        },
+        {
+          step: "04",
+          phase: "Rating & Legacy",
+          badge: "+25% K-Boost",
+          title: "High-Leverage Settlement & Gauntlet Pioneer",
+          detail: "Sunday Mega delivers a +25% K-Factor boost on rating movement; the Inaugural event awards the exclusive Gauntlet Pioneer badge.",
+          iconKey: "trophy",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderSundayMegaDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "sunday-mega-deep-dive",
+      kicker: "Mechanics Deep-Dive",
+      heading: "Deep-Dive: Infinite Gauntlet Decision Theory & +25% K-Boost",
+      cards: [
+        {
+          imageKey: "sunday-mega.deep.0",
+          iconKey: "spark",
+          kicker: "Stream Strategy",
+          tag: "3 Attempts Max",
+          title: "Point-of-No-Return Skipping vs Exhaustion Risk",
+          detail: "Because skipped problems lock permanently and cannot be revisited later in the 60-minute Gauntlet, deciding when to commit attempts 2/3 or cut losses drives top-tier finish separation.",
+          bullets: [
+            "Optional MCQ cuts points but protects against 3/3 lockout",
+            "Checkpoint must be cleared before final answer unlocks",
+            "Live 42-Engine AI scales difficulty across stream steps"
+          ],
+          diagram: "pipeline-steps",
+          accent: "amber"
+        },
+        {
+          imageKey: "sunday-mega.deep.1",
+          iconKey: "elo",
+          kicker: "Rating Leverage",
+          tag: "+25% K-Boost",
+          title: "Accelerated Arena Movement Without Cross-Track Leakage",
+          detail: "Sunday Mega amplifies K-factor by +25% for faster rating discovery while keeping all updates strictly compliant with QPRT-4 ink watermarks and peer hacking rules.",
+          bullets: [
+            "Top-100 community format vote shapes custom Mega Sundays",
+            "Peer Hacking active during post-contest window",
+            "COI lock bars problem authors from competing"
+          ],
+          diagram: "elo-bars",
+          accent: "green"
+        }
+      ]
+    });
+  }
+
+  function renderSundayMegaFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "sunday-mega-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Sunday Mega, Infinite Gauntlet & Voting Edge-Cases",
+      items: [
+        {
+          tag: "No Return",
+          question: "Can I revisit a skipped problem during Overtime in the Infinite Gauntlet?",
+          answer: "No. Unlike General Mode's Overtime Loop, skipping a problem in Infinite Gauntlet triggers a Point-of-No-Return permanent lock and advances the 42-Engine AI stream immediately."
+        },
+        {
+          tag: "K-Factor",
+          question: "Does +25% K-Boost apply to negative rating changes if I underperform?",
+          answer: "Yes. A +25% K-Factor scales expectation sensitivity symmetrically for both positive gains above expectation and drops below expectation."
+        },
+        {
+          tag: "Voting Rule",
+          question: "Who gets to vote on the custom Sunday Mega theme?",
+          answer: "Verified Top-100 ranked competitors propose and vote on custom Sunday Mega format variations whenever a non-Gauntlet community Sunday Mega is scheduled."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-sunday-mega-app");
@@ -684,7 +822,10 @@
       renderHeroSection(spec) +
       renderInauguralSection(spec) +
       renderCustomRulesAndAuditSection(spec) +
-      renderSimulatorSection();
+      renderSimulatorSection() +
+      renderSundayMegaTimelineSection() +
+      renderSundayMegaDeepDiveSection() +
+      renderSundayMegaFaqSection();
 
     bindSimulatorEvents();
   }

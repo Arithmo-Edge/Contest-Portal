@@ -90,7 +90,7 @@
           '" href="' +
           escapeHtml(resolvedHref) +
           '">' +
-          "<span>" +
+          '<span class="ae-dropdown-title">' +
           escapeHtml(c.navLabel) +
           "</span>" +
           '<span class="ae-dropdown-cadence">' +
@@ -217,9 +217,12 @@
       escapeHtml(resolveRoute("")) +
       '" aria-label="Arithmo-Edge Arena and Forge Home">' +
       '<span class="ae-brand-mark" aria-hidden="true">' +
-      '<img class="ae-brand-icon" src="' +
-      escapeHtml(resolveRoute("assets/img/favicon.ico")) +
-      '" alt="" width="28" height="28" decoding="async" />' +
+      '<svg class="ae-brand-icon" viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="32" height="32" rx="16" fill="#080d1c"/>' +
+      '<polygon points="16,4 26,10 26,22 16,28 6,22 6,10" stroke="#00ff88" stroke-width="1.8" fill="rgba(0,255,136,0.12)"/>' +
+      '<polygon points="16,9 21.5,20 10.5,20" stroke="#22d3ee" stroke-width="1.5" fill="none"/>' +
+      '<circle cx="16" cy="16" r="2.2" fill="#00ff88"/>' +
+      "</svg>" +
       "</span>" +
       "<span>" +
       escapeHtml(data.meta.brandShort) +
@@ -440,15 +443,25 @@
       '<div class="ae-container">' +
       '<div class="ae-footer-grid">' +
       "<div>" +
-      '<div class="ae-brand" style="margin-bottom: 12px;">' +
-      escapeHtml(data.meta.brandShort) +
-      "</div>" +
+      '<a class="ae-footer-brand" href="' +
+      escapeHtml(resolveRoute("")) +
+      '">' +
+      '<span class="ae-brand-mark" aria-hidden="true">' +
+      '<svg class="ae-brand-icon" viewBox="0 0 32 32" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="32" height="32" rx="16" fill="#080d1c"/>' +
+      '<polygon points="16,4 26,10 26,22 16,28 6,22 6,10" stroke="#00ff88" stroke-width="1.8" fill="rgba(0,255,136,0.12)"/>' +
+      '<polygon points="16,9 21.5,20 10.5,20" stroke="#22d3ee" stroke-width="1.5" fill="none"/>' +
+      '<circle cx="16" cy="16" r="2.2" fill="#00ff88"/>' +
+      "</svg>" +
+      "</span>" +
+      "<span>ARITHMO-EDGE · ARENA &amp; FORGE</span>" +
+      "</a>" +
       '<p class="ae-prose" style="max-width: 38ch; font-size: 0.875rem;">' +
       escapeHtml(data.meta.siteTitle) +
       ". Powered by " +
       escapeHtml(data.meta.poweredBy) +
       ".</p>" +
-      '<div class="ae-meta-line" style="margin-top: 12px;">' +
+      '<div class="ae-meta-line" style="margin-top: 14px;">' +
       "<span>Co-founded by " +
       escapeHtml(foundersText) +
       "</span>" +
@@ -660,6 +673,16 @@
 
   var revealObserver = null;
 
+  function markRevealed(el) {
+    if (!el || el.classList.contains("is-revealed")) return;
+    el.classList.add("is-revealed");
+    if (el.style && el.style.transitionDelay) {
+      global.setTimeout(function () {
+        if (el.style) el.style.transitionDelay = "";
+      }, 650);
+    }
+  }
+
   function ensureRevealObserver() {
     if (revealObserver || typeof global.IntersectionObserver !== "function") {
       return revealObserver;
@@ -672,12 +695,12 @@
       function (entries) {
         for (var i = 0; i < entries.length; i++) {
           if (entries[i].isIntersecting) {
-            entries[i].target.classList.add("is-revealed");
+            markRevealed(entries[i].target);
             revealObserver.unobserve(entries[i].target);
           }
         }
       },
-      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -16px 0px" }
     );
     return revealObserver;
   }
@@ -687,7 +710,7 @@
     if (!mainEl) return;
 
     var targets = mainEl.querySelectorAll(
-      ".ae-elo-card, .ae-contest-card, .ae-pillar-card, .ae-finder-result-card, .ae-panel, .ae-kpi-strip"
+      ".ae-hero-visual, .ae-hero-specs-panel, .ae-kpi-strip, .ae-elo-card, .ae-contest-card, .ae-pillar-card, .ae-finder-result-card, .ae-panel, .ae-table-block, .ae-svg-chart-wrap, .ae-timeline-item, .ae-faq-item"
     );
     var reduced =
       global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -699,18 +722,62 @@
       if (el.getAttribute("data-reveal-init") === "true") continue;
       el.setAttribute("data-reveal-init", "true");
 
-      if (reduced || !obs) {
+      var isScale =
+        el.classList.contains("ae-hero-visual") ||
+        el.classList.contains("ae-kpi-strip") ||
+        el.classList.contains("ae-hero-specs-panel") ||
+        el.classList.contains("ae-svg-chart-wrap");
+
+      if (isScale) {
+        el.classList.add("ae-reveal--scale-in");
+      }
+
+      var insideLiveRegion = Boolean(
+        el.closest &&
+          (el.closest('[aria-live="polite"]') ||
+            el.closest(".ae-finder-results") ||
+            el.closest("#ae-calc-results") ||
+            el.closest("#ae-exp-results") ||
+            el.closest("#ae-sm-results"))
+      );
+
+      if (reduced || !obs || insideLiveRegion) {
         el.classList.add("ae-reveal", "is-revealed");
         continue;
       }
 
       var rect = el.getBoundingClientRect();
-      if (rect.top < vh * 0.92) {
-        el.classList.add("ae-reveal", "is-revealed");
-      } else {
+      if (rect.top < vh * 0.96) {
         el.classList.add("ae-reveal");
-        el.style.transitionDelay = Math.min(i % 4, 3) * 55 + "ms";
+        el.style.transitionDelay = Math.min(i % 4, 3) * 45 + "ms";
+        (function (node) {
+          global.requestAnimationFrame(function () {
+            markRevealed(node);
+          });
+        })(el);
+      } else {
+        var siblingIndex = 0;
+        if (el.parentNode && el.parentNode.children) {
+          siblingIndex = Array.prototype.indexOf.call(el.parentNode.children, el);
+          if (siblingIndex < 0) siblingIndex = i;
+        }
+        el.classList.add("ae-reveal");
+        el.style.transitionDelay = Math.min(siblingIndex % 6, 5) * 65 + "ms";
         obs.observe(el);
+      }
+    }
+  }
+
+  function revealVisibleSafetySweep() {
+    var mainEl = doc.querySelector("main");
+    if (!mainEl) return;
+    var hidden = mainEl.querySelectorAll(".ae-reveal:not(.is-revealed)");
+    var vh = global.innerHeight || 800;
+    for (var i = 0; i < hidden.length; i++) {
+      var rect = hidden[i].getBoundingClientRect();
+      if (rect.top < vh * 1.05 && rect.bottom > -40) {
+        markRevealed(hidden[i]);
+        if (revealObserver) revealObserver.unobserve(hidden[i]);
       }
     }
   }
@@ -837,8 +904,39 @@
     }
   }
 
+  function bindImageFallbackHandler() {
+    doc.addEventListener(
+      "error",
+      function (e) {
+        var target = e && e.target;
+        if (target && target.tagName === "IMG" && (target.classList.contains("ae-card-banner-img") || target.classList.contains("ae-hero-visual-img"))) {
+          target.style.display = "none";
+        }
+      },
+      true
+    );
+  }
+
+  var faqAccordionBound = false;
+  function bindFaqAccordionDelegation() {
+    if (faqAccordionBound) return;
+    faqAccordionBound = true;
+
+    doc.addEventListener("click", function (e) {
+      var trigger = e && e.target && e.target.closest ? e.target.closest(".ae-faq-trigger") : null;
+      if (!trigger) return;
+      var item = trigger.closest(".ae-faq-item");
+      if (!item) return;
+      var willOpen = !item.classList.contains("is-open");
+      item.classList.toggle("is-open", willOpen);
+      trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  }
+
   function initLayout() {
     ensureFavicon();
+    bindImageFallbackHandler();
+    bindFaqAccordionDelegation();
     var activeRoute = getCurrentRoute();
     renderNavbar(activeRoute);
     renderBreadcrumb(activeRoute);
@@ -846,6 +944,8 @@
     initScrollUtilities();
     initCursorSpotlight();
     observeMainDomEnhancements();
+    global.addEventListener("scroll", revealVisibleSafetySweep, { passive: true });
+    global.setTimeout(revealVisibleSafetySweep, 900);
   }
 
   global.AE_LAYOUT = {

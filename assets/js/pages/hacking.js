@@ -116,20 +116,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#hacking-applicability">View Contest Applicability</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Hacking and Appeals Blueprint">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Protocol Architecture</div>' +
-      '<h2 class="ae-h3">Find the Flaw &amp; Appeals Summary</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Active Modes</span><span class="ae-blueprint-val ae-accent-cyan">Expert · World Cup · Sunday Mega (Opt.)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Inactive Mode</span><span class="ae-blueprint-val">General Mode (3h Answer-Key Appeal)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Instant Evaluator</span><span class="ae-blueprint-val ae-accent-violet">Gemini + 42-Node AI Engine</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Successful Hack</span><span class="ae-blueprint-val ae-accent-cyan">+5 to +20 pts · Victim Problem &rarr; 0</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Failed Hack</span><span class="ae-blueprint-val ae-accent-amber">-5 Hacker &rarr; +5 Victim Bonus</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">HQ Quorum</span><span class="ae-blueprint-val">2 Officers (T1–T3) · 1 Officer (T4–T5)</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "hacking.hero",
+        svgType: "proof",
+        accent: "amber",
+        ariaLabel: "Find the Flaw & Supreme Appeals Verification HUD",
+        alt: "Adversarial mathematical proof verification crystal graphic",
+        liveLabel: "GEMINI + 42-NODE AI",
+        tag: "12H DUAL-TRACK APPEALS",
+        stats: [
+          { label: "Valid Hack", value: "+5 to +20 pts", accent: "green" },
+          { label: "Failed Hack", value: "-5 / +5 Swap", accent: "amber" },
+          { label: "HQ Quorum", value: "2 or 1 Officers", accent: "violet" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Hacking Key Numbers">' +
       '<div class="ae-kpi-cell">' +
@@ -153,6 +153,20 @@
       '<span class="ae-kpi-sub">Tiers 1–3 (2 Officers) · Tiers 4–5 (1)</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Protocol Architecture",
+        title: "Find the Flaw &amp; Appeals Summary",
+        ariaLabel: "Hacking and Appeals Blueprint",
+        badge: "SUBSYSTEM",
+        rows: [
+          { label: "Active Modes", value: "Expert · World Cup · Sunday Mega (Opt.)", accent: "cyan" },
+          { label: "Inactive Mode", value: "General Mode (3h Answer-Key Appeal)" },
+          { label: "Instant Evaluator", value: "Gemini + 42-Node AI Engine", accent: "violet" },
+          { label: "Successful Hack", value: "+5 to +20 pts · Victim Problem -> 0", accent: "cyan" },
+          { label: "Failed Hack", value: "-5 Hacker -> +5 Victim Bonus", accent: "amber" },
+          { label: "HQ Quorum", value: "2 Officers (T1–T3) · 1 Officer (T4–T5)" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
@@ -160,20 +174,18 @@
 
   function renderApplicabilitySection(spec) {
     var cards = spec.applicability
-      .map(function (a) {
-        var accent = a.status.indexOf("Not") === 0 ? "ae-accent-amber" : "ae-accent-cyan";
+      .map(function (a, idx) {
+        var isOff = a.status.indexOf("Not") === 0;
         return (
           '<article class="ae-elo-card">' +
-          '<div class="ae-finder-result-head">' +
-          '<span class="mono ' +
-          accent +
-          '" style="font-size: 0.82rem;">' +
-          global.AE_RENDER.esc(a.status) +
-          "</span>" +
-          '<span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">' +
-          global.AE_RENDER.esc(a.window) +
-          "</span>" +
-          "</div>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "hacking.card." + idx,
+            iconKey: isOff ? "lock" : "hack",
+            badge: a.status,
+            tag: a.window,
+            alt: a.mode + " applicability",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(a.mode) +
           "</h3>" +
@@ -202,13 +214,17 @@
   }
 
   function renderWorkflowAndPayoffSection(spec) {
+    var flowIcons = ["hack", "clock", "spark", "shield"];
     var flowCards = spec.roomAndAiWorkflow
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(item.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: flowIcons[idx % flowIcons.length],
+            kicker: "Room Workflow 0" + (idx + 1),
+            title: item.label,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(item.detail) +
           "</p>" +
@@ -276,13 +292,17 @@
   }
 
   function renderAppealsAndQuorumSection(spec) {
+    var appealIcons = ["hack", "elo", "shield", "trophy"];
     var appealCards = spec.appealTracksAndQuorum
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(item.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: appealIcons[idx % appealIcons.length],
+            kicker: "Appeal Protocol 0" + (idx + 1),
+            title: item.label,
+            accent: "cyan"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(item.detail) +
           "</p>" +
@@ -351,13 +371,14 @@
     var res = evaluateHackingSimulation(spec);
 
     var outcomeBtns = [
-      { id: "success", label: "Successful Hack (+5..+20)" },
-      { id: "failed", label: "Failed / Unsuccessful Hack (-5 / +5)" }
+      { id: "success", label: "Successful Hack (+5..+20)", cls: "ae-sim-btn--green" },
+      { id: "failed", label: "Failed / Unsuccessful Hack (-5 / +5)", cls: "ae-sim-btn--crimson" }
     ]
       .map(function (o) {
         var active = simState.outcome === o.id ? " is-active" : "";
         return (
-          '<button type="button" class="ae-choice-btn' +
+          '<button type="button" class="ae-choice-btn ' +
+          o.cls +
           active +
           '" data-hk-outcome="' +
           o.id +
@@ -422,7 +443,7 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">3. Instant Gemini + 42-Node AI Verdict</div>' +
-      '<div class="ae-filter-options">' +
+      '<div class="ae-sim-btn-grid">' +
       outcomeBtns +
       "</div>" +
       "</div>" +
@@ -433,13 +454,13 @@
       '<div class="ae-filter-group">' +
       '<label class="ae-filter-label" for="ae-hk-tier-select">5. HQ Certification Quorum Tier &amp; Prime Sovereign Appeal</label>' +
       tierSelectHtml +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber' +
       (simState.escalateToSovereign ? " is-active" : "") +
       '" id="ae-hk-esc-btn"' +
       (!res.tier.appealableToSovereign ? " disabled" : "") +
       ">Appeal Tier 1–4 Decision to Prime Sovereign</button>" +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--crimson' +
       (simState.officerNegligenceFound ? " is-active" : "") +
       '" id="ae-hk-neg-btn"' +
       (!res.tier.appealableToSovereign || !simState.escalateToSovereign ? " disabled" : "") +
@@ -472,26 +493,34 @@
       "</div>" +
       '<div class="ae-grid-2x2" style="margin-top: 16px; margin-bottom: 16px;">' +
       '<div class="ae-elo-card">' +
-      '<span class="ae-kicker">Hacker Final Score</span>' +
-      '<div class="mono ae-accent-cyan" style="font-size: 1.45rem; font-weight: 700;" data-count-key="hk-hacker-final" data-count-to="' +
+      global.AE_RENDER.renderCardSideHeader({
+        iconKey: "hack",
+        kicker: "Hacker Final Score",
+        title: res.hackerFinal + " pts",
+        accent: "cyan"
+      }) +
+      '<div class="ae-spec-key" data-count-key="hk-hacker-final" data-count-to="' +
       res.hackerFinal +
-      '" data-count-suffix=" pts">' +
-      res.hackerFinal +
-      " pts</div>" +
-      '<div class="ae-spec-key">Baseline ' +
+      '" data-count-suffix=" pts · Net ' +
+      (res.hackerDelta >= 0 ? "+" + res.hackerDelta : res.hackerDelta) +
+      '">Baseline ' +
       simState.hackerStartScore +
       " pts (" +
       (res.hackerDelta >= 0 ? "+" + res.hackerDelta : res.hackerDelta) +
       " net)</div>" +
       "</div>" +
       '<div class="ae-elo-card">' +
-      '<span class="ae-kicker">Victim Final Score</span>' +
-      '<div class="mono ae-accent-amber" style="font-size: 1.45rem; font-weight: 700;" data-count-key="hk-victim-final" data-count-to="' +
+      global.AE_RENDER.renderCardSideHeader({
+        iconKey: "shield",
+        kicker: "Victim Final Score",
+        title: res.victimFinal + " pts",
+        accent: "amber"
+      }) +
+      '<div class="ae-spec-key" data-count-key="hk-victim-final" data-count-to="' +
       res.victimFinal +
-      '" data-count-suffix=" pts">' +
-      res.victimFinal +
-      " pts</div>" +
-      '<div class="ae-spec-key">Problem score after settlement: ' +
+      '" data-count-suffix=" pts · Problem ' +
+      res.victimProbFinal +
+      ' pts">Problem score after settlement: ' +
       res.victimProbFinal +
       " pts</div>" +
       "</div>" +
@@ -639,6 +668,118 @@
     return page === "hacking/" && Boolean(doc.getElementById("hacking-app"));
   }
 
+  function renderHackingTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "hacking-resolution-timeline",
+      kicker: "Post-Contest Reconciliation",
+      heading: "12-Hour Hacking, Verification & Sovereign Escalation Lifecycle",
+      intro: "Follow how every peer counterexample moves from initial room submission to Gemini verification, HQ Quorum sign-off, and final ELO lock.",
+      steps: [
+        {
+          step: "01",
+          phase: "T+0h Room Open",
+          badge: "Find the Flaw",
+          title: "Peer Proof Inspection & Counterexample Pin",
+          detail: "Competitors inside the same room inspect opponent solutions and flag logical gaps, missing edge cases, or unverified assumptions.",
+          iconKey: "hack",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Instant Engine",
+          badge: "Gemini + 42 Nodes",
+          title: "Automated Counterexample Adjudication",
+          detail: "Gemini ProofGrader + 42-Node symbolic cross-checks validate whether the counterexample breaks the target proof or answer (+5..+20 vs -5/+5).",
+          iconKey: "bot",
+          accent: "green"
+        },
+        {
+          step: "03",
+          phase: "T+0h to T+12h",
+          badge: "Dual-Track Appeal",
+          title: "Hack Appeals & Rubric Error Review",
+          detail: "Victims or hackers can challenge automated verdicts, while Server/Rubric Error Appeals can trigger Global Retroactive Credit for all valid solvers.",
+          iconKey: "scale",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "Quorum & Sovereign",
+          badge: "Tier 1–5 Lock",
+          title: "HQ Quorum Certification & Final Settlement",
+          detail: "Tier 1–4 decisions remain appealable to Tier 5 Prime Sovereign; confirmed officer negligence results in immediate stripping of HQ status.",
+          iconKey: "shield",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderHackingDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "hacking-mechanics-deep-dive",
+      kicker: "Asymmetric Incentives",
+      heading: "Deep-Dive: Counterexample Economics & Retroactive Credit",
+      cards: [
+        {
+          imageKey: "hacking.deep.0",
+          iconKey: "hack",
+          kicker: "Risk-Reward Matrix",
+          tag: "+5..+20 vs -5/+5",
+          title: "Asymmetric Payoff Guards Against Spam Hacks",
+          detail: "Successful hacks reward +5 to +20 pts and zero out the flawed problem for the victim, while unsuccessful hacks transfer -5 pts from challenger to defender.",
+          bullets: [
+            "Eliminates blind brute-force hack spam",
+            "Defenders gain +5 pts per repelled false challenge",
+            "Applies in Expert Mode, Mega, and World Cup"
+          ],
+          diagram: "elo-bars",
+          accent: "amber"
+        },
+        {
+          imageKey: "hacking.deep.1",
+          iconKey: "shield",
+          kicker: "Rubric Integrity",
+          tag: "Global Credit",
+          title: "Accepted-Also-Valid & Rubric Error Corrections",
+          detail: "When an appeal proves an alternate exact form or overlooked proof path is valid, the engine recalculates standings globally without re-running the contest.",
+          bullets: [
+            "Automatic retroactive credit to every valid solver",
+            "Protected by Tier 4/5 HQ Quorum ratification",
+            "Full audit trail before T+12h ELO settlement"
+          ],
+          diagram: "pipeline-steps",
+          accent: "cyan"
+        }
+      ]
+    });
+  }
+
+  function renderHackingFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "hacking-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Hacking, Appeals & Accountability Edge-Cases",
+      items: [
+        {
+          tag: "Zero Penalty?",
+          question: "If my proof is successfully hacked, do I lose extra negative points beyond losing the problem's score?",
+          answer: "No. A successful hack zeroes out your awarded score on that specific problem so the hacker claims the +5 to +20 bonus, without imposing an additional negative deduction on your other solved problems."
+        },
+        {
+          tag: "General Mode",
+          question: "Why is peer hacking disabled in General Mode?",
+          answer: "General Mode uses high-tempo auto-graded Direct Numeric and 4-Option MCQ problems where deterministic checks make peer code/proof hacking unnecessary. General Mode errors are handled via the 3-hour post-contest Appeal & ELO Settlement pipeline instead."
+        },
+        {
+          tag: "Officer Bias",
+          question: "What happens if a Prime Sovereign review uncovers HQ officer negligence or bias on an appeal?",
+          answer: "Any Tier 1–4 officer found committing negligence or bias during a hack or rubric appeal faces immediate disciplinary removal from the HQ Governance Ladder alongside immediate restoration of affected competitor scores."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("hacking-app");
@@ -651,7 +792,10 @@
       renderApplicabilitySection(spec) +
       renderWorkflowAndPayoffSection(spec) +
       renderAppealsAndQuorumSection(spec) +
-      renderSimulatorSection(spec);
+      renderSimulatorSection(spec) +
+      renderHackingTimelineSection() +
+      renderHackingDeepDiveSection() +
+      renderHackingFaqSection();
 
     bindEvents();
   }

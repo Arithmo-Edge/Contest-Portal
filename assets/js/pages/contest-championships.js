@@ -50,28 +50,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#championship-score-calculator">Open Hybrid Score Calculator</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Inaugural BdMO Warm-Up Blueprint">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Inaugural Championship</div>' +
-      '<h2 class="ae-h3">' +
-      global.AE_RENDER.esc(ev.name) +
-      "</h2>" +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Event Window</span><span class="ae-blueprint-val ae-accent-amber">' +
-      global.AE_RENDER.esc(ev.dates) +
-      "</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Entry Fee</span><span class="ae-blueprint-val ae-accent-cyan">' +
-      global.AE_RENDER.esc(ev.entryFee) +
-      " (All Students)</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Academic Divisions</span><span class="ae-blueprint-val">4 Standalone Rooms (No Shared Dropdown)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Security &amp; Gate</span><span class="ae-blueprint-val">QPRT-4 &rarr; All Papers Passed</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Top-10 Awards</span><span class="ae-blueprint-val ae-accent-violet">Medals (×N) + Printable Certificates</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Participant Badge</span><span class="ae-blueprint-val">' +
-      global.AE_RENDER.esc(ev.badge) +
-      "</span></li>" +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "championships.hero",
+        svgType: "matrix",
+        accent: "amber",
+        ariaLabel: "National Championships 500-Seed Calibration Preview",
+        alt: "Golden and neon emerald championship trophy geometry",
+        liveLabel: "BDMO WARM-UP · DEC 21–22",
+        tag: "500 SEED · 35% WEIGHT",
+        stats: [
+          { label: "Divisions", value: "4 Standalone", accent: "amber" },
+          { label: "Seed Curve", value: "0 -> 564 ELO", accent: "green" },
+          { label: "Awards", value: "Top 10 Medals", accent: "cyan" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Championship Key Figures">' +
       '<div class="ae-kpi-cell">' +
@@ -95,27 +87,39 @@
       '<span class="ae-kpi-sub">Stacking (×N) + Verified Printable PDFs</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Inaugural Championship",
+        title: ev.name,
+        ariaLabel: "Inaugural BdMO Warm-Up Blueprint",
+        badge: "SPEC 07",
+        rows: [
+          { label: "Event Window", value: ev.dates, accent: "amber" },
+          { label: "Entry Fee", value: ev.entryFee + " (All Students)", accent: "cyan" },
+          { label: "Academic Divisions", value: "4 Standalone Rooms (No Shared Dropdown)" },
+          { label: "Security &amp; Gate", value: "QPRT-4 -> All Papers Passed" },
+          { label: "Top-10 Awards", value: "Medals (×N) + Printable Certificates", accent: "violet" },
+          { label: "Participant Badge", value: ev.badge }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderCategoriesSection(spec) {
+    var catIcons = ["spark", "velocity", "proof", "trophy"];
     var cardsHtml = spec.categories
       .map(function (c, idx) {
-        var accentClass = idx % 2 === 0 ? "ae-accent-cyan" : "ae-accent-amber";
         return (
           '<article class="ae-elo-card">' +
-          '<div class="ae-finder-result-head">' +
-          '<span class="mono ' +
-          accentClass +
-          '" style="font-size: 0.82rem;">Standalone Contest 0' +
-          (idx + 1) +
-          "</span>" +
-          '<span class="mono" style="font-size: 0.82rem; color: var(--text-muted);">' +
-          global.AE_RENDER.esc(c.durationMinutes + " min · " + c.problems + " Problems") +
-          "</span>" +
-          "</div>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "championships.cat." + idx,
+            iconKey: catIcons[idx % catIcons.length],
+            badge: "Standalone 0" + (idx + 1),
+            tag: c.durationMinutes + "m · " + c.problems + "P",
+            alt: c.name + " banner",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(c.name) +
           "</h3>" +
@@ -195,13 +199,17 @@
   }
 
   function renderIntegritySection(spec) {
+    var intIcons = ["shield", "lock", "trophy", "elo"];
     var cards = spec.integrityAndAwards
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(item.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: intIcons[idx % intIcons.length],
+            kicker: "Governance Gate 0" + (idx + 1),
+            title: item.label,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(item.detail) +
           "</p>" +
@@ -318,8 +326,8 @@
           '" r="' +
           (isActive ? "9" : "6") +
           '" fill="' +
-          (isActive ? "#f59e0b" : "#00f0ff") +
-          '" stroke="#050814" stroke-width="2.5" />' +
+          (isActive ? "#f59e0b" : "#00ff88") +
+          '" stroke="#060913" stroke-width="2.5" />' +
           '<text x="' +
           cx.toFixed(1) +
           '" y="' +
@@ -350,8 +358,8 @@
       '" role="img" aria-label="Championship ELO 500-Seed Calibration Curve from 0 to 564 across Pre-Round through Contest 6">' +
       "<defs>" +
       '<linearGradient id="aeChampAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#00f0ff" stop-opacity="0.28" />' +
-      '<stop offset="100%" stop-color="#00f0ff" stop-opacity="0.01" />' +
+      '<stop offset="0%" stop-color="#00ff88" stop-opacity="0.32" />' +
+      '<stop offset="100%" stop-color="#00ff88" stop-opacity="0.01" />' +
       "</linearGradient>" +
       "</defs>" +
       gridLines +
@@ -374,7 +382,7 @@
       '" fill="url(#aeChampAreaGrad)" />' +
       '<path class="ae-curve-path" d="' +
       linePath +
-      '" fill="none" stroke="#00f0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-points="' +
+      '" fill="none" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-points="' +
       pointsStr +
       '" />' +
       nodesHtml +
@@ -437,16 +445,23 @@
       "</div>" +
       '<div class="ae-grid-2x2" style="margin-top: 18px;" id="ae-curve-inspector">' +
       '<div class="ae-elo-card">' +
-      '<span class="ae-kicker">Selected Calibration Stage</span>' +
-      '<h3 class="ae-h3">' +
-      global.AE_RENDER.esc(pt.label) +
-      "</h3>" +
+      global.AE_RENDER.renderCardSideHeader({
+        iconKey: "curve",
+        kicker: "Selected Calibration Stage",
+        title: pt.label,
+        accent: "amber"
+      }) +
       '<p class="ae-prose" style="font-size: 0.88rem;">' +
       global.AE_RENDER.esc(pt.note) +
       "</p>" +
       "</div>" +
       '<div class="ae-elo-card">' +
-      '<span class="ae-kicker">35% Integration &amp; 500-Seed Delta</span>' +
+      global.AE_RENDER.renderCardSideHeader({
+        iconKey: "elo",
+        kicker: "35% Integration & 500-Seed Delta",
+        title: "All-Rounder Telemetry",
+        accent: "cyan"
+      }) +
       '<ul class="ae-blueprint-list">' +
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Visible Championship ELO</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="champ-curve-elo" data-count-to="' +
       pt.elo +
@@ -712,11 +727,11 @@
         "</div>" +
         '<div class="ae-filter-group">' +
         '<div class="ae-filter-label">Proof Compliance &amp; Grace Check</div>' +
-        '<div class="ae-filter-options">' +
-        '<button type="button" class="ae-choice-btn' +
+        '<div class="ae-sim-btn-grid">' +
+        '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
         (uiState.hybridWatermarkVerified ? " is-active" : "") +
         '" id="ae-calc-watermark-btn">Ink @handle Watermark Verified</button>' +
-        '<button type="button" class="ae-choice-btn' +
+        '<button type="button" class="ae-choice-btn ae-sim-btn--amber' +
         (uiState.hybridWithinGrace ? " is-active" : "") +
         '" id="ae-calc-grace-btn">Within 2-Min Upload Grace Window</button>' +
         "</div>" +
@@ -726,7 +741,7 @@
     return (
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">1. Select Standalone Academic Category</div>' +
-      '<div class="ae-filter-options">' +
+      '<div class="ae-sim-btn-grid">' +
       catBtns +
       "</div>" +
       "</div>" +
@@ -839,16 +854,23 @@
       var seedGap = pt.elo - 500;
       inspector.innerHTML =
         '<div class="ae-elo-card">' +
-        '<span class="ae-kicker">Selected Calibration Stage</span>' +
-        '<h3 class="ae-h3">' +
-        global.AE_RENDER.esc(pt.label) +
-        "</h3>" +
+        global.AE_RENDER.renderCardSideHeader({
+          iconKey: "curve",
+          kicker: "Selected Calibration Stage",
+          title: pt.label,
+          accent: "amber"
+        }) +
         '<p class="ae-prose" style="font-size: 0.88rem;">' +
         global.AE_RENDER.esc(pt.note) +
         "</p>" +
         "</div>" +
         '<div class="ae-elo-card">' +
-        '<span class="ae-kicker">35% Integration &amp; 500-Seed Delta</span>' +
+        global.AE_RENDER.renderCardSideHeader({
+          iconKey: "elo",
+          kicker: "35% Integration & 500-Seed Delta",
+          title: "All-Rounder Telemetry",
+          accent: "cyan"
+        }) +
         '<ul class="ae-blueprint-list">' +
         '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Visible Championship ELO</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="champ-curve-elo" data-count-to="' +
         pt.elo +
@@ -1106,6 +1128,118 @@
     return page === "contest/championships/" && Boolean(doc.getElementById("contest-championships-app"));
   }
 
+  function renderChampionshipsTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "championships-workflow",
+      kicker: "Seasonal & National Protocol",
+      heading: "4-Category Championship Lifecycle & Sequential All-Papers Ratification",
+      intro: "Championship ELO (Track 17) unlocks and updates only after every standalone room clears watermark, grace-window, and multi-paper audit verification.",
+      steps: [
+        {
+          step: "01",
+          phase: "Room Isolation",
+          badge: "4 Categories",
+          title: "Enter Standalone Academic Room",
+          detail: "Primary, Junior, Secondary, and Higher Secondary compete in strictly separated rooms tailored to their age/curriculum grading format.",
+          iconKey: "shield",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Hybrid Scoring",
+          badge: "5 / 3 + Proof",
+          title: "Numeric Checkpoints, MCQ Fallback & Ink Proofs",
+          detail: "Primary runs pure integer; Junior mixes 10pt numeric / 5pt MCQ; Secondary & Higher Secondary pair 5pt/3pt checkpoints with 42pt handwritten proofs.",
+          iconKey: "proof",
+          accent: "amber"
+        },
+        {
+          step: "03",
+          phase: "2-Min Grace",
+          badge: "QPRT-4 Watermark",
+          title: "Verify Handwritten Ink @handle & Grace Window",
+          detail: "Every uploaded proof sheet must carry a physical ink @handle watermark and clear submission within the 2-minute post-clock grace period.",
+          iconKey: "clock",
+          accent: "green"
+        },
+        {
+          step: "04",
+          phase: "All-Papers Lock",
+          badge: "35% Track 17",
+          title: "Settle Track 17 ELO & Stacking Medals",
+          detail: "Rating updates trigger strictly after All Papers Passed; Top-10 finishers collect stacking Medal (×N) badges and printable certificates.",
+          iconKey: "trophy",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderChampionshipsDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "championships-deep-dive",
+      kicker: "Scoring & Calibration Design",
+      heading: "Deep-Dive: 500-Seed ELO Calibration & Dual-Mode Risk-Reward",
+      cards: [
+        {
+          imageKey: "championships.deep.0",
+          iconKey: "curve",
+          kicker: "Expectation Seed",
+          tag: "Starts at 0",
+          title: "Why Championship ELO Seeds at 0 Against a 500 System Expectation",
+          detail: "Track 17 begins at 0 rather than 1000 so newcomers who dominate National or Seasonal championships climb cleanly along the expectation curve toward 35% World Cup weighting.",
+          bullets: [
+            "35% of Track 17 feeds directly into Overall All-Rounder ELO",
+            "Updates wait until every paper across all rooms is audited",
+            "100% Free Entry with zero ticket barriers"
+          ],
+          diagram: "curve-mini",
+          accent: "amber"
+        },
+        {
+          imageKey: "championships.deep.1",
+          iconKey: "proof",
+          kicker: "Checkpoint Economics",
+          tag: "10/5 & 5/3 Splits",
+          title: "Why Hybrid Checkpoints & Watermarked Proofs Stop Guesswork",
+          detail: "Secondary and Higher Secondary rooms split points between verifiable numeric/MCQ checkpoints (30 pts max) and deep proof grading (42 pts max) requiring ink @handle telemetry.",
+          bullets: [
+            "Missing ink @handle zeroes the 42-pt proof segment automatically",
+            "Primary & Junior stay 100% auto-graded for rapid results",
+            "Top-10 stacking medals track multi-season dominance"
+          ],
+          diagram: "pipeline-steps",
+          accent: "cyan"
+        }
+      ]
+    });
+  }
+
+  function renderChampionshipsFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "championships-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "National & Seasonal Championships Edge-Cases",
+      items: [
+        {
+          tag: "2-Min Grace",
+          question: "What happens if my handwritten proof uploads 20 seconds after the 2-minute grace window closes?",
+          answer: "Late uploads past the 2-minute post-clock grace window—or pages missing the physical ink @handle watermark—are rejected on the 42-pt proof portion while preserving valid auto-graded checkpoints."
+        },
+        {
+          tag: "All Papers",
+          question: "Why does my Track 17 Championship ELO stay pending after Primary results are already posted?",
+          answer: "Official Championship ELO settlement waits until all four standalone categories (Primary, Junior, Secondary, and Higher Secondary) complete proof grading and appeals so global expectation calibration stays consistent."
+        },
+        {
+          tag: "Stacking Medals",
+          question: "Do Top-10 Stacking Medals carry across different seasonal cycles?",
+          answer: "Yes. Every Top-10 finish across National and Seasonal Championships increments your permanent Medal (×N) counter alongside downloadable cryptographic certificates."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-championships-app");
@@ -1118,7 +1252,10 @@
       renderCategoriesSection(spec) +
       renderIntegritySection(spec) +
       renderCurveSection(spec) +
-      renderScoreCalculatorSection(spec);
+      renderScoreCalculatorSection(spec) +
+      renderChampionshipsTimelineSection() +
+      renderChampionshipsDeepDiveSection() +
+      renderChampionshipsFaqSection();
 
     bindEvents();
   }

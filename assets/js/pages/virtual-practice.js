@@ -51,19 +51,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#virtual-practice-modes">View Archive Replay Modes</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Virtual Practice Architecture">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Archive Replay Specifications</div>' +
-      '<h2 class="ae-h3">Unrated Simulation &amp; Unseen Sync</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Rating Status</span><span class="ae-blueprint-val ae-accent-cyan">100% Mandatory Unrated</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Core Archives</span><span class="ae-blueprint-val">General · Expert · Sunday Mega</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Duel Unseen Filter</span><span class="ae-blueprint-val ae-accent-violet">Portal #13 Seen-Flag Sync</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Bot Pacing Sync</span><span class="ae-blueprint-val">Shadow Bot Gauntlet Overlay</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Access Model</span><span class="ae-blueprint-val ae-accent-amber">Platform Tiers &amp; PAYG Passes</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "virtual-practice.hero",
+        svgType: "matrix",
+        accent: "cyan",
+        ariaLabel: "Virtual Practice Portal #13 Archive Preview",
+        alt: "Past contest archive replay matrix visual",
+        liveLabel: "PORTAL #13 · UNRATED",
+        tag: "SEEN-FLAG SYNC",
+        stats: [
+          { label: "ELO Impact", value: "0 Delta Locked", accent: "cyan" },
+          { label: "Arenas", value: "All #01–#05", accent: "green" },
+          { label: "Overlay", value: "Shadow Bot Sync", accent: "violet" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Virtual Practice Highlights">' +
       '<div class="ae-kpi-cell">' +
@@ -87,16 +88,37 @@
       '<span class="ae-kpi-sub">Pairs with Shadow Bot training</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Archive Replay Specifications",
+        title: "Unrated Simulation &amp; Unseen Sync",
+        ariaLabel: "Virtual Practice Architecture",
+        badge: "PORTAL #13",
+        rows: [
+          { label: "Rating Status", value: "100% Mandatory Unrated", accent: "cyan" },
+          { label: "Core Archives", value: "General · Expert · Sunday Mega" },
+          { label: "Duel Unseen Filter", value: "Portal #13 Seen-Flag Sync", accent: "violet" },
+          { label: "Bot Pacing Sync", value: "Shadow Bot Gauntlet Overlay" },
+          { label: "Access Model", value: "Platform Tiers &amp; PAYG Passes", accent: "amber" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderPillarsSection(spec) {
+    var vpIcons = ["lock", "clock", "archive", "bot"];
     var cards = spec.pillars
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "virtual-practice.card." + idx,
+            iconKey: vpIcons[idx % vpIcons.length],
+            badge: "Archive Pillar 0" + (idx + 1),
+            alt: item.label,
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(item.label) +
           "</h3>" +
@@ -236,15 +258,13 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">3. Timer &amp; Training Overlays</div>' +
-      '<div class="ae-filter-options">' +
+      '<div class="ae-sim-btn-grid">' +
       '<button type="button" class="ae-choice-btn' +
       (simState.timerMode === "authentic" ? " is-active" : "") +
       '" data-vp-timer="authentic">Authentic Contest Clock</button>' +
       '<button type="button" class="ae-choice-btn' +
       (simState.timerMode === "self-paced" ? " is-active" : "") +
       '" data-vp-timer="self-paced">Self-Paced Study</button>' +
-      "</div>" +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
       '<button type="button" class="ae-choice-btn' +
       (simState.shadowOverlay ? " is-active" : "") +
       '" id="ae-vp-shadow-btn">Shadow Bot Pace Overlay</button>' +
@@ -379,6 +399,119 @@
     return page === "virtual-practice/" && Boolean(doc.getElementById("virtual-practice-app"));
   }
 
+  function renderWorkflowTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "virtual-practice-workflow",
+      kicker: "Archive Replay Lifecycle",
+      heading: "From Portal #13 Archive Selection to Unseen-Pool Logging",
+      intro: "Every Virtual Practice session follows a strict four-stage telemetry pipeline so training never contaminates live ELO or Ranked Duel fairness.",
+      steps: [
+        {
+          step: "01",
+          phase: "Archive Discovery",
+          badge: "Portal #13",
+          title: "Select Past Contest & Core Arena",
+          detail: "Browse historical General, Expert, Championship, or Academy sets tagged by Arena (#01–#05) and exact segment difficulty.",
+          iconKey: "archive",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Clock & Pace",
+          badge: "Shadow Overlay",
+          title: "Choose Authentic Clock or Self-Paced",
+          detail: "Lock in full contest pressure with authentic +30s / +1m server increments or switch to untimed step-by-step study with optional Shadow Bot splits.",
+          iconKey: "clock",
+          accent: "green"
+        },
+        {
+          step: "03",
+          phase: "Submission Audit",
+          badge: "SymPy + Ink",
+          title: "Auto-Graded & Proof Verification",
+          detail: "Practice direct numeric, optional 4-option MCQ, and handwritten QPRT-4 proofs using the same grading engines as live rounds.",
+          iconKey: "proof",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "Pool Isolation",
+          badge: "0 ELO Delta",
+          title: "Mark Seen in Ranked Unseen Filter",
+          detail: "Completed problems are flagged in your Portal #13 attempt history so Ranked Duels automatically skip them without affecting any of your 20 ELO ratings.",
+          iconKey: "shield",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderDeepDiveCardsSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "virtual-practice-mechanics",
+      kicker: "Training Telemetry",
+      heading: "Deep-Dive: Unseen-Pool Isolation & Shadow Ghost Pacing",
+      intro: "Explore how Virtual Practice preserves competitive integrity across Ranked Duels while providing real-time diagnostic pacing.",
+      cards: [
+        {
+          imageKey: "virtual-practice.deep.0",
+          iconKey: "bot",
+          kicker: "Ghost Telemetry",
+          tag: "±0 ELO Impact",
+          title: "Shadow Bot Pace Split Calibration",
+          detail: "Overlay a historical bot split curve (from 400 to 3200+ ELO) directly onto your practice clock to benchmark problem triage and checkpoint timing.",
+          bullets: [
+            "Real-time delta vs target rating bracket",
+            "Highlights overtime-queue bottlenecks",
+            "Zero risk to live General or Arena ratings"
+          ],
+          diagram: "curve-mini",
+          accent: "cyan"
+        },
+        {
+          imageKey: "virtual-practice.deep.1",
+          iconKey: "shield",
+          kicker: "Anti-Leak Integrity",
+          tag: "Portal #13 Sync",
+          title: "Automatic Ranked Duel Unseen Exclusion",
+          detail: "Solving an archived problem flags its canonical ID in your account ledger so future Ranked Duel matchmaking only draws truly unseen questions.",
+          bullets: [
+            "Prevents accidental memorization wins in 1v1 duels",
+            "Applies across all 5 Core Arenas (#01–#05)",
+            "Tracks solved vs skipped archive exposure"
+          ],
+          diagram: "pipeline-steps",
+          accent: "green"
+        }
+      ]
+    });
+  }
+
+  function renderEdgeCaseFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "virtual-practice-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Virtual Practice Edge-Cases & Protocol Clarifications",
+      items: [
+        {
+          tag: "ELO Isolation",
+          question: "Can a Virtual Practice run ever update any of my 20 ELO tracks or clean-match streak?",
+          answer: "No. Virtual Practice runs are strictly Mandatory Unrated. They produce a simulated performance estimate for personal review, but they never modify your 20 official ELO tracks or count toward the 6-match clean streak required for Portal #10 Forge eligibility."
+        },
+        {
+          tag: "Unseen Pool",
+          question: "What happens if I open an archived contest in Self-Paced Study without submitting?",
+          answer: "Any problem statement opened inside Portal #13 Virtual Practice is recorded as exposed in your attempt ledger so Ranked Duel's Unseen Pool Filter excludes it from future rated matchmaking."
+        },
+        {
+          tag: "PAYG Access",
+          question: "What does the Arithmo Wallet PAYG Archive Pass unlock compared to the free tier?",
+          answer: "Standard historical General and Champion archive sets are open for replay, while the PAYG Archive Pass unlocks extended deep-vault seasonal sets, full editorial solution walkthroughs, and multi-bot Shadow pace overlays."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("virtual-practice-app");
@@ -390,7 +523,10 @@
       renderHeroSection(spec) +
       renderPillarsSection(spec) +
       renderModesSection(spec) +
-      renderSimulatorSection(spec, data.coreArenas);
+      renderSimulatorSection(spec, data.coreArenas) +
+      renderWorkflowTimelineSection() +
+      renderDeepDiveCardsSection() +
+      renderEdgeCaseFaqSection();
 
     bindEvents();
   }

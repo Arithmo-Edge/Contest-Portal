@@ -67,20 +67,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#world-cup-funnel">Inspect 6-Round Halving Funnel</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Annual World Cup Parameters">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Flagship Tournament Blueprint</div>' +
-      '<h2 class="ae-h3">World Cup Architecture</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Qualification Pool</span><span class="ae-blueprint-val ae-accent-amber">Top 128 Overall All-Rounder ELO</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Entry Fee</span><span class="ae-blueprint-val ae-accent-cyan">100% Free for All 128 Qualifiers</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Divisions / Segments</span><span class="ae-blueprint-val">Zero Segments (Single Open Field)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Elimination Format</span><span class="ae-blueprint-val ae-accent-violet">50% Halving (128 &rarr; 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; 4)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">ELO Integration</span><span class="ae-blueprint-val">Direct Overall All-Rounder Updates</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Prizes &amp; Prestige</span><span class="ae-blueprint-val">Finalist Medal (128) · PDF Certs (Top 8)</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "world-cup.hero",
+        svgType: "bracket",
+        accent: "amber",
+        ariaLabel: "Annual World Cup 128-to-4 Global Elimination Bracket",
+        alt: "Annual World Cup obsidian and emerald crown bracket visualization",
+        liveLabel: "TOP 128 GLOBAL ELIMINATION",
+        tag: "50% HALVING FUNNEL",
+        stats: [
+          { label: "Bracket", value: "128 -> Final 4", accent: "amber" },
+          { label: "Certificates", value: "Top 8 PDF", accent: "cyan" },
+          { label: "Entry", value: "100% Free", accent: "green" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Annual World Cup Key Metrics">' +
       '<div class="ae-kpi-cell">' +
@@ -104,16 +104,38 @@
       '<span class="ae-kpi-sub">Round ELO feeds Overall All-Rounder ELO</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Flagship Tournament Blueprint",
+        title: "World Cup Architecture",
+        ariaLabel: "Annual World Cup Parameters",
+        badge: "SPEC 09",
+        rows: [
+          { label: "Qualification Pool", value: "Top 128 Overall All-Rounder ELO", accent: "amber" },
+          { label: "Entry Fee", value: "100% Free for All 128 Qualifiers", accent: "cyan" },
+          { label: "Divisions / Segments", value: "Zero Segments (Single Open Field)" },
+          { label: "Elimination Format", value: "50% Halving (128 -> 64 -> 32 -> 16 -> 8 -> 4)", accent: "violet" },
+          { label: "ELO Integration", value: "Direct Overall All-Rounder Updates" },
+          { label: "Prizes &amp; Prestige", value: "Finalist Medal (128) · PDF Certs (Top 8)" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderQualificationAndAwardsSection(spec) {
+    var wcIcons = ["worldcup", "trophy", "elo", "spark"];
     var cards = spec.qualificationAndAwards
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "world-cup.card." + idx,
+            iconKey: wcIcons[idx % wcIcons.length],
+            badge: "Qualification Pillar 0" + (idx + 1),
+            alt: item.label,
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(item.label) +
           "</h3>" +
@@ -172,32 +194,53 @@
 
     var stageCards = spec.eliminationStages
       .map(function (st) {
-        var accent = st.round >= 4 ? "ae-accent-amber" : "ae-accent-cyan";
+        var accent = st.round >= 4 ? "amber" : "green";
         return (
           '<article class="ae-elo-card">' +
-          '<div class="ae-finder-result-head">' +
-          '<span class="mono ' +
-          accent +
-          '" style="font-size: 0.82rem;">' +
-          global.AE_RENDER.esc(st.code + " · " + st.entrants + " -> " + (st.round === 6 ? "Champion" : st.advancing)) +
-          "</span>" +
-          '<span class="mono" style="font-size: 0.78rem; color: var(--text-muted);">' +
-          st.eliminated +
-          " Eliminated</span>" +
-          "</div>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(st.name) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: st.round === 6 ? "trophy" : "worldcup",
+            kicker: st.code + " · " + st.entrants + " -> " + (st.round === 6 ? "Champion" : st.advancing),
+            badge: st.eliminated + " Eliminated",
+            title: st.name,
+            accent: accent
+          }) +
           '<p class="ae-prose" style="font-size: 0.86rem;">' +
           global.AE_RENDER.esc(st.difficultyNote) +
           ".</p>" +
           '<div class="mono" style="font-size: 0.8rem; color: var(--text-primary);">' +
           global.AE_RENDER.esc(st.advancementText + " · " + st.rewardMilestone) +
           "</div>" +
+          global.AE_RENDER.renderCardMiniDiagram("bracket-mini", accent) +
           "</article>"
         );
       })
       .join("");
+
+    var bracketTreeSvg =
+      '<div class="ae-panel" style="margin-bottom: 24px; padding: 20px;">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">' +
+      '<div><div class="ae-kicker" style="margin-bottom:4px;">Live Elimination Bracket Tree</div>' +
+      '<h3 class="ae-h3">128 &rarr; 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; Final 4 Progressive Halving</h3></div>' +
+      '<span class="ae-card-banner-badge">OPEN ZERO-SEGMENT BRACKET</span>' +
+      "</div>" +
+      '<div class="ae-svg-chart-wrap">' +
+      '<svg class="ae-svg-chart" viewBox="0 0 860 220" role="img" aria-label="Annual World Cup elimination bracket tree from 128 qualifiers to Final 4">' +
+      '<rect x="10" y="10" width="840" height="200" rx="12" fill="rgba(6,9,19,0.72)" stroke="rgba(255,255,255,0.08)"/>' +
+      '<path d="M90 52 H155 V84 H90 M90 136 H155 V168 H90 M155 68 H245 V152 H155 M245 110 H340" fill="none" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M770 52 H705 V84 H770 M770 136 H705 V168 H770 M705 68 H615 V152 H705 M615 110 H520" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>' +
+      '<line x1="340" y1="110" x2="395" y2="110" stroke="#00ff88" stroke-width="2.4"/>' +
+      '<line x1="520" y1="110" x2="465" y2="110" stroke="#f59e0b" stroke-width="2.4"/>' +
+      '<rect x="24" y="36" width="66" height="32" rx="6" fill="rgba(0,255,136,0.12)" stroke="#00ff88"/><text x="57" y="56" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">128</text>' +
+      '<rect x="24" y="152" width="66" height="32" rx="6" fill="rgba(0,255,136,0.12)" stroke="#00ff88"/><text x="57" y="172" text-anchor="middle" fill="#a7f3d0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">64</text>' +
+      '<rect x="170" y="94" width="64" height="32" rx="6" fill="rgba(0,255,136,0.16)" stroke="#00ff88"/><text x="202" y="114" text-anchor="middle" fill="#00ff88" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">32 -> 16</text>' +
+      '<rect x="395" y="76" width="70" height="68" rx="10" fill="rgba(0,255,136,0.18)" stroke="#00ff88" stroke-width="2"/><text x="430" y="106" text-anchor="middle" fill="#00ff88" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">FINAL 4</text><text x="430" y="124" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="9.5">PODIUM</text>' +
+      '<rect x="626" y="94" width="64" height="32" rx="6" fill="rgba(245,158,11,0.16)" stroke="#f59e0b"/><text x="658" y="114" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">Top 8</text>' +
+      '<rect x="770" y="36" width="66" height="32" rx="6" fill="rgba(245,158,11,0.12)" stroke="#f59e0b"/><text x="803" y="56" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">PDF CERT</text>' +
+      '<rect x="770" y="152" width="66" height="32" rx="6" fill="rgba(245,158,11,0.12)" stroke="#f59e0b"/><text x="803" y="172" text-anchor="middle" fill="#fde68a" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">MEDAL ×N</text>' +
+      '<text x="430" y="30" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10">EXACT 50% HALVING ELIMINATION PER ROUND · EXPERT HYBRID RIGOR</text>' +
+      "</svg>" +
+      "</div>" +
+      "</div>";
 
     return (
       '<section class="ae-section" id="world-cup-funnel">' +
@@ -207,6 +250,7 @@
       '<h2 class="ae-h2">128 &rarr; 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; Final 4 Elimination Funnel</h2>' +
       '<p class="ae-prose">Every World Cup round cuts the remaining field in half with zero rating segments, scaling problem counts, time limits, and Olympiad depth at every step.</p>' +
       "</div>" +
+      bracketTreeSvg +
       '<div class="ae-bento-3" style="margin-bottom: 24px;">' +
       stageCards +
       "</div>" +
@@ -235,13 +279,17 @@
   }
 
   function renderHybridMechanicsSection(spec) {
+    var hmIcons = ["proof", "clock", "hack", "shield"];
     var cards = spec.hybridMechanics
-      .map(function (m) {
+      .map(function (m, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(m.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: hmIcons[idx % hmIcons.length],
+            kicker: "Hybrid Rigor 0" + (idx + 1),
+            title: m.label,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(m.detail) +
           "</p>" +
@@ -535,6 +583,118 @@
     return page === "contest/world-cup/" && Boolean(doc.getElementById("contest-world-cup-app"));
   }
 
+  function renderWorldCupTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "world-cup-workflow",
+      kicker: "Annual Championship Funnel",
+      heading: "From Top-128 Track 16 Snapshot to Global Final 4 Crown",
+      intro: "Every December's Annual World Cup filters 128 unsegmented All-Rounders across six escalating knockout rounds.",
+      steps: [
+        {
+          step: "01",
+          phase: "Track 16 Snapshot",
+          badge: "Top 128 Free",
+          title: "Composite Overall All-Rounder Cut",
+          detail: "Qualification combines 5 Core Arena ELOs (100%) + 35% Championship ELO + 50% Member Academy ELO; Top 128 enter 100% free.",
+          iconKey: "elo",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "Rounds 1–3",
+          badge: "128 -> 16",
+          title: "Zero-Segment Open Elimination Gauntlets",
+          detail: "Entrants face unsegmented cross-domain problem sets integrating mandatory Checkpoints, Overtime Loops, and Peer Hacking.",
+          iconKey: "bracket",
+          accent: "violet"
+        },
+        {
+          step: "03",
+          phase: "Quarter & Semis",
+          badge: "16 -> 4",
+          title: "QPRT-4 Handwritten Proofs & Counterexamples",
+          detail: "Long-form IMO-level proofs require ink @handle verification alongside live 6-hour Find the Flaw room challenges.",
+          iconKey: "proof",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "Grand Final 4",
+          badge: "Sovereign Crown",
+          title: "World Champion Settlement & Permanent Badges",
+          detail: "Finalists compete under Tier 5 Sovereign oversight for permanent Stacking Medals, World Cup Certificates, and Champion honors.",
+          iconKey: "crown",
+          accent: "green"
+        }
+      ]
+    });
+  }
+
+  function renderWorldCupDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "world-cup-deep-dive",
+      kicker: "Open Zero-Segment Rules",
+      heading: "Deep-Dive: Hybrid World Cup Format & Elimination Escalation",
+      cards: [
+        {
+          imageKey: "world-cup.deep.0",
+          iconKey: "trophy",
+          kicker: "Total Synthesis",
+          tag: "All 5 Arenas",
+          title: "Why Every Round Combines Checkpoints, Overtime, Proofs & Hacking",
+          detail: "Unlike General or Expert weekly brackets, the World Cup merges fast numeric checkpointing, strategic overtime recovery, QPRT-4 ink proofs, and live peer hacking into a single pinnacle gauntlet.",
+          bullets: [
+            "Zero category segmentation—Top 128 face identical benchmarks",
+            "Overtime rescues skipped checkpoints when clock remains",
+            "Peer Hacking exposes subtle proof flaws under pressure"
+          ],
+          diagram: "bracket-mini",
+          accent: "amber"
+        },
+        {
+          imageKey: "world-cup.deep.1",
+          iconKey: "elo",
+          kicker: "Seeding Formula",
+          tag: "100% + 35% + 50%",
+          title: "Balanced Qualification Across Solo, Seasonal & Team Play",
+          detail: "By weighting all 5 Core Arenas alongside 35% Championship ELO and 50% Academy ELO, qualification rewards versatile mastery over single-mode grinding.",
+          bullets: [
+            "Rewards both speed (General) and proof depth (Expert)",
+            "Seasonal Champions gain decisive +35% qualification boost",
+            "100% free entry—zero tickets or paywalls"
+          ],
+          diagram: "elo-bars",
+          accent: "cyan"
+        }
+      ]
+    });
+  }
+
+  function renderWorldCupFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "world-cup-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Annual World Cup Seeding, Elimination & Hacking Edge-Cases",
+      items: [
+        {
+          tag: "No Tiers",
+          question: "Are there separate Primary or Junior brackets in the Annual World Cup?",
+          answer: "No. Unlike National & Seasonal Championships, the Annual World Cup is strictly Open Zero-Segment: the Top 128 Overall All-Rounders worldwide compete in one unified bracket."
+        },
+        {
+          tag: "Setters COI",
+          question: "What if a Top-128 qualifier authored a problem for one of the World Cup rounds?",
+          answer: "Strict Conflict-of-Interest (COI) enforcement via Cloudflare Worker blocks any author from competing in a round containing their material; World Cup sets are authored by non-competing HQ Grandmasters."
+        },
+        {
+          tag: "Tie-Breaks",
+          question: "How are exact score ties broken during elimination cutoffs (128 -> 64 -> 32 -> 16 -> 8 -> 4)?",
+          answer: "Ties break deterministically by 1st-attempt clean proof priority, followed by cumulative penalty time and higher Track 16 seeding rank."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-world-cup-app");
@@ -547,7 +707,10 @@
       renderQualificationAndAwardsSection(spec) +
       renderEliminationFunnelSection(spec) +
       renderHybridMechanicsSection(spec) +
-      renderExplorerAndSimulatorSection(spec);
+      renderExplorerAndSimulatorSection(spec) +
+      renderWorldCupTimelineSection() +
+      renderWorldCupDeepDiveSection() +
+      renderWorldCupFaqSection();
 
     bindEvents();
   }

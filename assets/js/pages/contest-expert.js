@@ -79,20 +79,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#expert-segments">View 4 Proof Segments</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Expert Mode Snapshot">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Core Constraint Summary</div>' +
-      '<h2 class="ae-h3">Deductive Arena Blueprint</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Entry &amp; Rating</span><span class="ae-blueprint-val ae-accent-cyan">100% Free · Rated / Unrated</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Contract &amp; Late Lock</span><span class="ae-blueprint-val">T-5m Contract · 1m Late Lock</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Problem Value &amp; Rubric</span><span class="ae-blueprint-val ae-accent-violet">10–50 pts · 0–7 IMO Rubric</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Submission Bonus</span><span class="ae-blueprint-val">+1m Increment + Upload Pause</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Tab-Switch Security</span><span class="ae-blueprint-val ae-accent-amber">5-Strike Tolerance Rule</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Expert ELO Baseline</span><span class="ae-blueprint-val">Isolated · Starts at 0 (T+12h)</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "expert.hero",
+        svgType: "proof",
+        accent: "violet",
+        ariaLabel: "Expert Mode Deductive Proof Lattice",
+        alt: "Olympiad proof verification geometry crystal on obsidian grid",
+        liveLabel: "0–7 IMO RUBRIC · SYMPY",
+        tag: "T+0–6h HACKING",
+        stats: [
+          { label: "Problem Value", value: "10–50 pts", accent: "violet" },
+          { label: "Watermark", value: "Rolling Last-6", accent: "green" },
+          { label: "Settlement", value: "T+12h Final", accent: "amber" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Expert Mode Key Numbers">' +
       '<div class="ae-kpi-cell">' +
@@ -116,6 +116,20 @@
       '<span class="ae-kpi-sub">HQ Certified · Prime Sovereign Oversight</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Core Constraint Summary",
+        title: "Deductive Arena Blueprint",
+        ariaLabel: "Expert Mode Snapshot",
+        badge: "SPEC 02",
+        rows: [
+          { label: "Entry &amp; Rating", value: "100% Free · Rated / Unrated", accent: "cyan" },
+          { label: "Contract &amp; Late Lock", value: "T-5m Contract · 1m Late Lock" },
+          { label: "Problem Value &amp; Rubric", value: "10–50 pts · 0–7 IMO Rubric", accent: "violet" },
+          { label: "Submission Bonus", value: "+1m Increment + Upload Pause" },
+          { label: "Tab-Switch Security", value: "5-Strike Tolerance Rule", accent: "amber" },
+          { label: "Expert ELO Baseline", value: "Isolated · Starts at 0 (T+12h)" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
@@ -143,13 +157,17 @@
       })
       .join("");
 
+    var wsIcons = ["proof", "lock", "shield", "clock"];
     var workspaceCards = spec.workspaceFeatures
-      .map(function (f) {
+      .map(function (f, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(f.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: wsIcons[idx % wsIcons.length],
+            kicker: "Workspace Layer 0" + (idx + 1),
+            title: f.label,
+            accent: "violet"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(f.detail) +
           "</p>" +
@@ -158,16 +176,18 @@
       })
       .join("");
 
+    var arenaIcons = ["spark", "elo", "proof", "velocity", "trophy"];
     var arenaCards = arenas
-      .map(function (a) {
+      .map(function (a, idx) {
         return (
           '<div class="ae-elo-card">' +
-          '<span class="mono ae-accent-cyan" style="font-size: 0.8rem;">' +
-          global.AE_RENDER.esc(a.code + " · " + a.scope) +
-          "</span>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(a.name) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: arenaIcons[idx % arenaIcons.length],
+            kicker: a.code + " · " + a.scope,
+            title: a.name,
+            accent: idx === 4 ? "amber" : "violet"
+          }) +
+          global.AE_RENDER.renderCardMiniDiagram(idx === 4 ? "curve-mini" : "pipeline-steps", idx === 4 ? "amber" : "violet") +
           "</div>"
         );
       })
@@ -297,19 +317,21 @@
   }
 
   function renderPostContestAndAppeals(spec) {
+    var phaseIcons = ["hack", "elo", "shield", "trophy"];
     var phaseCards = spec.postContestPhases
-      .map(function (p) {
+      .map(function (p, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-amber" style="font-size: 0.8rem;">' +
-          global.AE_RENDER.esc(p.window) +
-          "</span>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(p.phase) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: phaseIcons[idx % phaseIcons.length],
+            kicker: p.window,
+            title: p.phase,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.detail) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("pipeline-steps", "violet") +
           "</article>"
         );
       })
@@ -507,13 +529,13 @@
       '<div class="ae-filter-options">' +
       hackPresets +
       "</div>" +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-btn ae-btn--primary" id="ae-exp-add-success">Add Successful Hack (+' +
+      '<div class="ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green" id="ae-exp-add-success">Add Successful Hack (+' +
       calcState.hackRewardPreset +
       " pts)</button>" +
-      '<button type="button" class="ae-btn ae-btn--secondary" id="ae-exp-add-fail">Add Failed Hack (-5 pts)</button>"' +
-      '<button type="button" class="ae-btn ae-btn--secondary" id="ae-exp-add-defend">Defend Failed Hack (+5 pts)</button>' +
-      '<button type="button" class="ae-choice-btn" id="ae-exp-reset-hacks">Reset Hacks</button>' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--crimson" id="ae-exp-add-fail">Add Failed Hack (-5 pts)</button>' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber" id="ae-exp-add-defend">Defend Failed Hack (+5 pts)</button>' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass" id="ae-exp-reset-hacks">Reset Hacks</button>' +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -583,6 +605,118 @@
     return page === "contest/expert/" && Boolean(doc.getElementById("contest-expert-app"));
   }
 
+  function renderExpertTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "expert-workflow",
+      kicker: "Tuesday/Friday Proof Lifecycle",
+      heading: "From 5-Minute Honor Contract to T+12h Isolated Expert ELO",
+      intro: "Olympiad-grade proof competitions run through structured commitment, pause-protected ink uploads, and dual AI/peer verification.",
+      steps: [
+        {
+          step: "01",
+          phase: "Entry & Contract",
+          badge: "5-Min Window",
+          title: "Lock Segment & Honor Contract",
+          detail: "Competitors accept the 5-Minute Commitment Contract and COI verification before accessing the long-form proof workspace.",
+          iconKey: "lock",
+          accent: "violet"
+        },
+        {
+          step: "02",
+          phase: "Proof Drafting",
+          badge: "+1m Increment",
+          title: "LaTeX Editor or Handwritten QPRT-4 Upload",
+          detail: "Draft proofs inside the live LaTeX workspace or write on paper with ink @handle watermarks; photo upload pauses your active timer.",
+          iconKey: "proof",
+          accent: "cyan"
+        },
+        {
+          step: "03",
+          phase: "T+0h to T+6h",
+          badge: "Room Hacking",
+          title: "ProofGrader AI + Peer Counterexamples",
+          detail: "Gemini ProofGrader + SymPy compute 0–7 IMO rubric scores while room competitors attempt Find the Flaw hacks (+5..+20 vs -5/+5).",
+          iconKey: "hack",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "T+12h Settlement",
+          badge: "Tracks 6–10",
+          title: "Priority Tie-Break & Isolated Expert ELO",
+          detail: "Isolated Expert ELO (seeded at 0) settles at T+12h using 1st-attempt Priority 1 tie-breaks, separate from General ELO.",
+          iconKey: "elo",
+          accent: "green"
+        }
+      ]
+    });
+  }
+
+  function renderExpertDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "expert-deep-dive",
+      kicker: "Rubric & Attempt Mechanics",
+      heading: "Deep-Dive: Attempt Decay, Upload Pause & IMO 0–7 Grading",
+      cards: [
+        {
+          imageKey: "expert.deep.0",
+          iconKey: "proof",
+          kicker: "Decay Schedule",
+          tag: "100% -> 50% -> 33.3%",
+          title: "Why First-Attempt Proof Completeness Beats Rushed Resubmits",
+          detail: "Your first valid submission retains 100% multiplier and Priority 1 tie-breaker status, whereas a 2nd attempt caps at 50% and a 3rd+ drops to 33.3%.",
+          bullets: [
+            "Maximum 5 submission attempts per proof problem",
+            "Clean 1st-attempt solves beat equal scores via Priority 1",
+            "Every valid submission adds +1m server increment"
+          ],
+          diagram: "elo-bars",
+          accent: "violet"
+        },
+        {
+          imageKey: "expert.deep.1",
+          iconKey: "shield",
+          kicker: "Zero-Friction Upload",
+          tag: "Timer Paused",
+          title: "Upload Pause Protocol & QPRT-4 Handwritten Verification",
+          detail: "Handwritten proof submitters never lose solving seconds scanning or uploading pages—the contest timer freezes cleanly while QPRT-4 checks run.",
+          bullets: [
+            "Every sheet must show your ink @handle watermark",
+            "Cross-verified by Gemini ProofGrader & SymPy engine",
+            "6h Room Hacking + 12h Appeal window protects edge lemmas"
+          ],
+          diagram: "pipeline-steps",
+          accent: "cyan"
+        }
+      ]
+    });
+  }
+
+  function renderExpertFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "expert-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Expert Mode Proof, Decay & Hacking Edge-Cases",
+      items: [
+        {
+          tag: "ELO Seed 0",
+          question: "Why does Expert Mode ELO start at 0 rather than inheriting my General Mode ELO?",
+          answer: "Proof writing requires rigor distinct from rapid numeric/MCQ solving. Starting Expert Tracks 6–10 at 0 ensures Arena Specialist standing combines both disciplines fairly without inflating or penalizing either track."
+        },
+        {
+          tag: "Attempt Decay",
+          question: "If my 1st submission scores 5/7 and my 2nd submission fixes a lemma to 7/7, which counts?",
+          answer: "The 2nd submission applies the 50% attempt-2 multiplier (7/7 × 50% = 3.5/7 effective weight vs 5/7 × 100%). Carefully verifying completeness before submitting protects your 100% Priority 1 multiplier."
+        },
+        {
+          tag: "Upload Pause",
+          question: "Is there any limit on how long the Upload Pause Protocol freezes my timer?",
+          answer: "Upload Pause protects active file transfer and QPRT-4 ink verification windows within reason; repeated abuse or switching away to external tabs during active drafting remains governed by anti-cheat telemetry."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-expert-app");
@@ -597,7 +731,10 @@
       renderSegmentsAndWorkspace(spec, arenas) +
       renderScoringAndTieBreakers(spec) +
       renderPostContestAndAppeals(spec) +
-      renderCalculatorSection(spec, arenas);
+      renderCalculatorSection(spec, arenas) +
+      renderExpertTimelineSection() +
+      renderExpertDeepDiveSection() +
+      renderExpertFaqSection();
 
     bindEvents();
   }

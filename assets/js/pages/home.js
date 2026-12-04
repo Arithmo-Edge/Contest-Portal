@@ -72,20 +72,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#format-finder">Contest Format Finder</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Platform Architecture Summary">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">System Architecture Snapshot</div>' +
-      '<h2 class="ae-h3">Arena &amp; Forge Structure</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Standalone Contest Modes</span><span class="ae-blueprint-val">01 – 09 Formats</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Core Mathematical Arenas</span><span class="ae-blueprint-val">#01–#04 + Mixed #05</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Rating Architecture</span><span class="ae-blueprint-val ae-accent-cyan">20-ELO Ecosystem</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Mon–Thu Cadence</span><span class="ae-blueprint-val">Domain Rounds (#01–#04)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Friday Flagship</span><span class="ae-blueprint-val ae-accent-violet">Guaranteed Mixed (#05)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Sunday / Saturday</span><span class="ae-blueprint-val ae-accent-amber">Mega / Rest &amp; Seasonal</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "home.hero",
+        svgType: "matrix",
+        accent: "cyan",
+        ariaLabel: "Arithmo-Edge Arena & Forge Visual Preview",
+        alt: "Arithmo-Edge 3D obsidian and neon emerald mathematical arena core",
+        liveLabel: "9 FORMATS · 20 ELO TRACKS",
+        tag: "MON–SUN CADENCE",
+        stats: [
+          { label: "Domain Arenas", value: "#01–#04 + #05", accent: "cyan" },
+          { label: "Entry Floor", value: "100% Free Core", accent: "green" },
+          { label: "Governance", value: "Zero Pay-to-Win", accent: "amber" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Core Ecosystem Counts">' +
       '<div class="ae-kpi-cell">' +
@@ -109,6 +109,20 @@
       '<span class="ae-kpi-sub">Weekly rounds + 24/7 Arena access</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "System Architecture Snapshot",
+        title: "Arena &amp; Forge Structure",
+        ariaLabel: "Platform Architecture Summary",
+        badge: "CANONICAL SPEC",
+        rows: [
+          { label: "Standalone Contest Modes", value: "01 – 09 Formats", accent: "green" },
+          { label: "Core Mathematical Arenas", value: "#01–#04 + Mixed #05" },
+          { label: "Rating Architecture", value: "20-ELO Ecosystem", accent: "cyan" },
+          { label: "Mon–Thu Cadence", value: "Domain Rounds (#01–#04)" },
+          { label: "Friday Flagship", value: "Guaranteed Mixed (#05)", accent: "violet" },
+          { label: "Sunday / Saturday", value: "Mega / Rest &amp; Seasonal", accent: "amber" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
@@ -290,44 +304,63 @@
   }
 
   function renderEloAndPillarsSection(data) {
+    var eloVisualMap = [
+      { iconKey: "elo", diagram: "elo-bars", accent: "cyan" },
+      { iconKey: "trophy", diagram: "curve-mini", accent: "amber" },
+      { iconKey: "forge", diagram: "pipeline-steps", accent: "green" },
+      { iconKey: "academy", diagram: "bracket-mini", accent: "violet" }
+    ];
     var eloCardsHtml = data.eloEcosystem.pillars
-      .map(function (p) {
+      .map(function (p, idx) {
+        var vis = eloVisualMap[idx % eloVisualMap.length];
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-cyan" style="font-size: 0.8rem;">Track Pillar ' +
-          global.AE_RENDER.esc(p.index) +
-          "</span>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(p.title) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: vis.iconKey,
+            kicker: "Track Pillar " + p.index,
+            title: p.title,
+            accent: vis.accent
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.detail) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram(vis.diagram, vis.accent) +
           "</article>"
         );
       })
       .join("");
 
+    var pillarVisualMap = [
+      { imageKey: "home.pillar.0", iconKey: "archive", accent: "cyan" },
+      { imageKey: "home.pillar.1", iconKey: "hack", accent: "amber" },
+      { imageKey: "home.pillar.2", iconKey: "forge", accent: "green" },
+      { imageKey: "home.pillar.3", iconKey: "shield", accent: "violet" }
+    ];
     var pillarCardsHtml = data.rulebookPillars
-      .map(function (item) {
+      .map(function (item, idx) {
+        var pv = pillarVisualMap[idx % pillarVisualMap.length];
         return (
           '<article class="ae-pillar-card">' +
           "<div>" +
-          '<div class="ae-kicker" style="margin-bottom: 6px;">' +
-          global.AE_RENDER.esc(item.kicker) +
-          "</div>" +
-          '<h3 class="ae-h3" style="margin-bottom: 8px;">' +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: pv.imageKey,
+            iconKey: pv.iconKey,
+            badge: item.kicker,
+            alt: item.title + " subsystem banner",
+            compact: true
+          }) +
+          '<h3 class="ae-h3" style="margin-top: 14px; margin-bottom: 8px;">' +
           global.AE_RENDER.esc(item.title) +
           "</h3>" +
           '<p class="ae-prose" style="font-size: 0.875rem;">' +
           global.AE_RENDER.esc(item.summary) +
           "</p>" +
           "</div>" +
-          '<a class="ae-inline-link" href="' +
+          '<a class="ae-btn--tactile" href="' +
           global.AE_RENDER.esc(item.href) +
-          '">Open ' +
+          '"><span>Open ' +
           global.AE_RENDER.esc(item.title) +
-          " &rarr;</a>" +
+          '</span><span class="ae-btn-arrow" aria-hidden="true">&rarr;</span></a>' +
           "</article>"
         );
       })
@@ -418,6 +451,37 @@
     }
   }
 
+  function renderHomeFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "home-platform-faq",
+      kicker: "Platform Architecture FAQ",
+      heading: "Global Rating Isolation, Unseen Pools & Participation Rules",
+      intro: "Quick clarifications on how Arithmo-Edge separates its 20 ELO tracks, enforces unseen problem pools, and keeps tournament participation 100% free.",
+      items: [
+        {
+          tag: "Free Entry",
+          question: "Do scheduled weekly, seasonal, or World Cup rounds ever require payment?",
+          answer: "No. General Mode, Expert Mode, Sunday Mega, National & Seasonal Championships, and the Annual World Cup Top 128 are 100% free to enter. Paid tiers and Arithmo Wallet packs apply only to optional hosting quotas (Ranked Duel, Direct Rival Challenge URL, Shadow Bot) and custom Academy problem setting."
+        },
+        {
+          tag: "20 ELO Tracks",
+          question: "Can a loss in Expert Mode or Inter-Academy Clashes drop my General Mode ELO?",
+          answer: "No. All 20 ELO tracks are isolated by design. Tracks 1–5 (General), Tracks 6–10 (Expert), Track 17 (Championship), Track 18 (Contribution), Track 19 (HQ), and Track 20 (Academy) never overwrite one another, while Track 16 combines your 5 Core Arena ELOs plus 35% Championship and 50% Academy weight."
+        },
+        {
+          tag: "Anti-Farming",
+          question: "How does Arithmo-Edge prevent ELO farming in custom or bot matches?",
+          answer: "Both Ranked Duel and Direct Rival Challenge URL enforce a hard floor where problem difficulty ELO must meet or exceed the host's live ELO. Against Shadow Bots, challenging a bot rated below your live Arena ELO automatically switches the match to Mandatory Unrated."
+        },
+        {
+          tag: "Portal #13",
+          question: "Does solving an archived contest in Virtual Practice disqualify me from future Ranked Duels?",
+          answer: "Yes for that exact problem—Portal #13 logs every archived attempt so Ranked Duel's Unseen Pool Filter excludes problems you have already practiced, ensuring competitive duels always test fresh material."
+        }
+      ]
+    });
+  }
+
   function renderHome() {
     if (!isHomePageActive()) return;
     var root = doc.getElementById("home-app");
@@ -429,7 +493,8 @@
       renderScheduleSection(data) +
       renderDirectorySection(data) +
       renderFinderSection(data) +
-      renderEloAndPillarsSection(data);
+      renderEloAndPillarsSection(data) +
+      renderHomeFaqSection();
 
     bindHomeEvents();
   }

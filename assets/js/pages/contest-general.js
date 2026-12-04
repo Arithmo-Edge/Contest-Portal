@@ -304,20 +304,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#segments-table">View 4 Rated Segments</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="General Mode Parameters">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Core Constraint Summary</div>' +
-      '<h2 class="ae-h3">Arena Rules Snapshot</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Entry Fee</span><span class="ae-blueprint-val ae-accent-cyan">100% Free (Rated / Unrated)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Answer Format</span><span class="ae-blueprint-val">Deterministic Numeric / Integer</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Navigation Rule</span><span class="ae-blueprint-val">Strict Hindsight Lock</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Proofs &amp; Hacking</span><span class="ae-blueprint-val">No Proof Uploads · No Peer Hacking</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Submission Clock Bonus</span><span class="ae-blueprint-val ae-accent-amber">+30s Chess-Style Increment</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">General ELO Baseline</span><span class="ae-blueprint-val ae-accent-violet">Isolated · Starts at 200</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "general.hero",
+        svgType: "velocity",
+        accent: "cyan",
+        ariaLabel: "General Mode Velocity Arena HUD",
+        alt: "High-speed sequential computational arena matrix visual",
+        liveLabel: "100% FREE · VELOCITY",
+        tag: "+30s SERVER CLOCK",
+        stats: [
+          { label: "1st Chance", value: "+10 / +5 pts", accent: "green" },
+          { label: "Overtime", value: "+5 / +2.5 pts", accent: "cyan" },
+          { label: "General ELO", value: "Starts at 200", accent: "amber" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="General Mode Key Numbers">' +
       '<div class="ae-kpi-cell">' +
@@ -341,6 +341,20 @@
       '<span class="ae-kpi-sub">3h Appeal Window · Stacking Top 3 Medals</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Core Constraint Summary",
+        title: "Arena Rules Snapshot",
+        ariaLabel: "General Mode Parameters",
+        badge: "SPEC 01",
+        rows: [
+          { label: "Entry Fee", value: "100% Free (Rated / Unrated)", accent: "cyan" },
+          { label: "Answer Format", value: "Deterministic Numeric / Integer" },
+          { label: "Navigation Rule", value: "Strict Hindsight Lock" },
+          { label: "Proofs &amp; Hacking", value: "No Proof Uploads · No Peer Hacking" },
+          { label: "Submission Clock Bonus", value: "+30s Chess-Style Increment", accent: "amber" },
+          { label: "General ELO Baseline", value: "Isolated · Starts at 200", accent: "violet" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
@@ -368,13 +382,17 @@
       })
       .join("");
 
+    var interfaceIcons = ["lock", "clock", "velocity", "spark"];
     var interfaceCards = spec.interfaceRules
-      .map(function (r) {
+      .map(function (r, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(r.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: interfaceIcons[idx % interfaceIcons.length],
+            kicker: "Protocol Rule 0" + (idx + 1),
+            title: r.label,
+            accent: idx % 2 === 0 ? "cyan" : "green"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(r.detail) +
           "</p>" +
@@ -383,18 +401,18 @@
       })
       .join("");
 
+    var arenaIcons = ["spark", "elo", "proof", "velocity", "trophy"];
     var arenaListHtml = arenas
-      .map(function (a) {
+      .map(function (a, idx) {
         return (
           '<div class="ae-elo-card">' +
-          '<span class="mono ae-accent-violet" style="font-size: 0.8rem;">' +
-          global.AE_RENDER.esc(a.code) +
-          " · " +
-          global.AE_RENDER.esc(a.scope) +
-          "</span>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(a.name) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: arenaIcons[idx % arenaIcons.length],
+            kicker: a.code + " · " + a.scope,
+            title: a.name,
+            accent: idx === 4 ? "amber" : "cyan"
+          }) +
+          global.AE_RENDER.renderCardMiniDiagram(idx === 4 ? "curve-mini" : "wave", idx === 4 ? "amber" : "cyan") +
           "</div>"
         );
       })
@@ -494,15 +512,15 @@
 
   function renderSecurityAndSettlement(spec) {
     var strikeCards = spec.strikes
-      .map(function (st) {
+      .map(function (st, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-amber" style="font-size: 0.8rem;">' +
-          global.AE_RENDER.esc(st.level) +
-          "</span>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(st.penalty) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: idx === 2 ? "lock" : "shield",
+            kicker: st.level,
+            title: st.penalty,
+            accent: "amber"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(st.effect) +
           "</p>" +
@@ -511,16 +529,17 @@
       })
       .join("");
 
+    var lifecycleIcons = ["clock", "elo", "hack", "trophy"];
     var lifecycleCards = spec.lifecycle
-      .map(function (item) {
+      .map(function (item, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-cyan" style="font-size: 0.8rem;">' +
-          global.AE_RENDER.esc(item.window) +
-          "</span>" +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(item.phase) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: lifecycleIcons[idx % lifecycleIcons.length],
+            kicker: item.window,
+            title: item.phase,
+            accent: "cyan"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(item.detail) +
           "</p>" +
@@ -633,26 +652,26 @@
       '<div class="ae-filter-group">' +
       '<label class="ae-filter-label" for="ae-sim-arena-select">2. Core Arena &amp; ELO Mode</label>' +
       arenaSelectHtml +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-filter-options ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (simState.rated ? " is-active" : "") +
       '" data-sim-rated="true">Rated (General ELO)</button>' +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass' +
       (!simState.rated ? " is-active" : "") +
       '" data-sim-rated="false">Unrated</button>' +
       "</div>" +
       "</div>" +
       '<div class="ae-filter-group" style="padding-top: 10px; border-top: 1px solid var(--border-hairline);">' +
       '<div class="ae-filter-label">3. Answer Mode (Current Question)</div>' +
-      '<div class="ae-filter-options">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (!simState.mcqUnlocked ? " is-active" : "") +
       '" id="ae-sim-mode-direct"' +
       (isFinished ? " disabled" : "") +
       ">Direct Numeric (" +
       activeDirectPts +
       ")</button>" +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber' +
       (simState.mcqUnlocked ? " is-active" : "") +
       '" id="ae-sim-mode-mcq"' +
       (isFinished ? " disabled" : "") +
@@ -663,27 +682,25 @@
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">4. Simulate Submission, Clock &amp; Tab-Switch Security</div>' +
-      '<div class="ae-filter-options">' +
-      '<button type="button" class="ae-btn ae-btn--primary" id="ae-sim-solve"' +
+      '<div class="ae-sim-btn-grid">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green" id="ae-sim-solve"' +
       (isFinished ? " disabled" : "") +
       ">Submit Correct (+30s)</button>" +
-      '<button type="button" class="ae-btn ae-btn--secondary" id="ae-sim-wrong"' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--crimson" id="ae-sim-wrong"' +
       (isFinished ? " disabled" : "") +
       ">Submit Wrong (+30s)</button>" +
-      '<button type="button" class="ae-btn ae-btn--secondary" id="ae-sim-skip"' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber" id="ae-sim-skip"' +
       (isFinished ? " disabled" : "") +
       ">" +
       (simState.phase === "main" ? "Skip Question" : "Defer Overtime") +
       "</button>" +
-      "</div>" +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn" id="ae-sim-tick"' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass" id="ae-sim-tick"' +
       (isFinished ? " disabled" : "") +
       ">Simulate -5m Elapsed</button>" +
-      '<button type="button" class="ae-choice-btn" id="ae-sim-strike"' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber" id="ae-sim-strike"' +
       (isFinished ? " disabled" : "") +
       ">Trigger Tab-Switch Strike</button>" +
-      '<button type="button" class="ae-choice-btn" id="ae-sim-reset">Reset Simulation</button>' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--crimson" id="ae-sim-reset">Reset Simulation</button>' +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -756,6 +773,118 @@
     return page === "contest/general/" && Boolean(doc.getElementById("contest-general-app"));
   }
 
+  function renderGeneralTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "general-workflow",
+      kicker: "Monday–Saturday Contest Flow",
+      heading: "General Mode Match Lifecycle: Launch to T+3h ELO Settlement",
+      intro: "Every 60-minute General segment moves through four deterministic phases from lobby registration to rolling last-6 expectation settlement.",
+      steps: [
+        {
+          step: "01",
+          phase: "Segment Selection",
+          badge: "12–120 Min",
+          title: "Pick Arena (#01–#05) & Segment Tier",
+          detail: "Enter any Monday–Saturday slot in your chosen segment (Beginner, Intermediate, Advanced, Master, or Open) with zero entry cost.",
+          iconKey: "clock",
+          accent: "cyan"
+        },
+        {
+          step: "02",
+          phase: "1st Chance Solve",
+          badge: "+10 / +5 pts",
+          title: "Direct Numeric vs Hindsight MCQ",
+          detail: "Submit exact integers for +10 pts or unlock 4-Option MCQ for +5 pts; every submission adds a +30s server-verification increment.",
+          iconKey: "spark",
+          accent: "green"
+        },
+        {
+          step: "03",
+          phase: "Overtime Loop",
+          badge: "+5 / +2.5 pts",
+          title: "Conditional Second-Chance Recovery",
+          detail: "Finishing the main sequence with remaining clock triggers Overtime on skipped or first-wrong problems at half point value.",
+          iconKey: "timeline",
+          accent: "amber"
+        },
+        {
+          step: "04",
+          phase: "T+30m to T+3h",
+          badge: "General ELO",
+          title: "Appeals Check & Rating Settlement",
+          detail: "Standings lock after post-contest rubric checks, updating only your Track 1–5 General ELO and rolling Last-6 performance window.",
+          iconKey: "elo",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderGeneralDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "general-deep-dive",
+      kicker: "Tactical Strategy",
+      heading: "Deep-Dive: Hindsight Lock, Overtime Routing & Penalty Math",
+      cards: [
+        {
+          imageKey: "general.deep.0",
+          iconKey: "spark",
+          kicker: "Scoring Asymmetry",
+          tag: "Direct vs MCQ",
+          title: "When to Unlock 4-Option MCQ vs Take a Skipped Overtime",
+          detail: "Once you unlock 4-Option MCQ on a problem, its ceiling caps at +5 pts (+2.5 in Overtime) and cannot revert to Direct Numeric—making tactical skips valuable when an exact derivation just needs time.",
+          bullets: [
+            "Skipped problems re-enter Overtime with Direct Numeric intact (+5 pts)",
+            "Codeforces-style time penalty increments only on solved problems",
+            "Finishing main sequence early is required to open Overtime"
+          ],
+          diagram: "elo-bars",
+          accent: "cyan"
+        },
+        {
+          imageKey: "general.deep.1",
+          iconKey: "shield",
+          kicker: "Anti-Cheat Enforcement",
+          tag: "3-Strike Rule",
+          title: "Real-Time Tab-Switch Detection & Rolling Last-6 Form",
+          detail: "Leaving focus during a live General session logs Strikes 1 (warning), 2 (-2 pts), and 3 (immediate forced submission), while clean runs feed your rolling Last-6 expectation curve.",
+          bullets: [
+            "No peer hacking during General rounds (auto-graded precision)",
+            "Arena #05 uses Overall All-Rounder + Championship + Last 6",
+            "Arenas #01–#04 use specific Arena ELO + All-Rounder + Last 6"
+          ],
+          diagram: "pipeline-steps",
+          accent: "amber"
+        }
+      ]
+    });
+  }
+
+  function renderGeneralFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "general-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "General Mode Edge-Cases & Protocol Clarifications",
+      items: [
+        {
+          tag: "Overtime Lock",
+          question: "If I finish all main-sequence problems correctly with 10 minutes left, do I get Overtime?",
+          answer: "No. If zero problems were skipped or missed on first attempt, the contest ends immediately upon your final solve so your finish timestamp is locked cleanly."
+        },
+        {
+          tag: "Increment",
+          question: "Does the +30s server-verification increment count toward time penalty?",
+          answer: "The +30s increment extends your active solving clock upon submission to neutralize network lag; Codeforces-style time penalty tracks the elapsed contest minute of each valid solve plus wrong-attempt offsets."
+        },
+        {
+          tag: "Segment Scope",
+          question: "Can a Grandmaster enter a Beginner segment rated for General ELO?",
+          answer: "Competing outside your qualified rating band or below floor defaults the entry to Mandatory Unrated so beginner segments stay fair and free of smurf farming."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-general-app");
@@ -774,7 +903,10 @@
       renderSegmentsAndArenas(spec, arenas) +
       renderScoringAndOvertime(spec) +
       renderSecurityAndSettlement(spec) +
-      renderSimulatorSection(spec, arenas);
+      renderSimulatorSection(spec, arenas) +
+      renderGeneralTimelineSection() +
+      renderGeneralDeepDiveSection() +
+      renderGeneralFaqSection();
 
     bindSimEvents();
     var resPanel = doc.getElementById("ae-gen-sim-results");

@@ -103,20 +103,20 @@
       '<a class="ae-btn ae-btn--secondary" href="#shadow-bot-roster">Inspect All 12 Bot Personas</a>' +
       "</div>" +
       "</div>" +
-      '<aside class="ae-panel ae-hero-blueprint" aria-label="Shadow Bot Gauntlet Summary">' +
-      "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 8px;">Gauntlet Architecture</div>' +
-      '<h2 class="ae-h3">Shadow Bot Parameters</h2>' +
-      "</div>" +
-      '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Bot Rating Spectrum</span><span class="ae-blueprint-val ae-accent-violet">0 – 3200+ ELO (12 Personas)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Human-Like Solve Cadence</span><span class="ae-blueprint-val">42s (Spark) &rarr; 7s (Apex)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Bot ELO &lt; Live ELO</span><span class="ae-blueprint-val ae-accent-amber">Mandatory Unrated (Locked)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Bot ELO &gt;= Live ELO</span><span class="ae-blueprint-val ae-accent-cyan">100% Rated (Optional Unrated)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Free / Plus Band</span><span class="ae-blueprint-val">±200 ELO (Unbounded w/ $1.49 Pass)</span></li>' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Pro / Singularity Band</span><span class="ae-blueprint-val">Unbounded 0–3200+ ELO</span></li>' +
-      "</ul>" +
-      "</aside>" +
+      global.AE_RENDER.renderHeroVisual({
+        imageKey: "shadow-bot.hero",
+        svgType: "shadowbot",
+        accent: "violet",
+        ariaLabel: "Shadow Bot 12-Persona Calibration Preview",
+        alt: "AI shadow bot lattice and theorem solver visualization",
+        liveLabel: "12 CALIBRATED BOT PERSONAS",
+        tag: "0–3200+ ELO DIAL",
+        stats: [
+          { label: "Bot Cadence", value: "42s -> 7s", accent: "cyan" },
+          { label: "Rated Gate", value: "Bot >= Live ELO", accent: "green" },
+          { label: "Band Unlock", value: "±200 / Unbounded", accent: "violet" }
+        ]
+      }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Shadow Bot Key Numbers">' +
       '<div class="ae-kpi-cell">' +
@@ -140,19 +140,37 @@
       '<span class="ae-kpi-sub">Free to Singularity + Arithmo Wallet PAYG</span>' +
       "</div>" +
       "</div>" +
+      global.AE_RENDER.renderHeroSpecPanel({
+        kicker: "Gauntlet Architecture",
+        title: "Shadow Bot Parameters",
+        ariaLabel: "Shadow Bot Gauntlet Summary",
+        badge: "SPEC 06",
+        rows: [
+          { label: "Bot Rating Spectrum", value: "0 – 3200+ ELO (12 Personas)", accent: "violet" },
+          { label: "Human-Like Solve Cadence", value: "42s (Spark) -> 7s (Apex)" },
+          { label: "Bot ELO &lt; Live ELO", value: "Mandatory Unrated (Locked)", accent: "amber" },
+          { label: "Bot ELO &gt;= Live ELO", value: "100% Rated (Optional Unrated)", accent: "cyan" },
+          { label: "Free / Plus Band", value: "±200 ELO (Unbounded w/ $1.49 Pass)" },
+          { label: "Pro / Singularity Band", value: "Unbounded 0–3200+ ELO" }
+        ]
+      }) +
       "</div>" +
       "</section>"
     );
   }
 
   function renderMechanicsSection(spec) {
+    var botIcons = ["bot", "shield", "elo", "clock"];
     var cardsHtml = spec.coreMechanics
-      .map(function (m) {
+      .map(function (m, idx) {
         return (
           '<article class="ae-elo-card">' +
-          '<h3 class="ae-h3">' +
-          global.AE_RENDER.esc(m.label) +
-          "</h3>" +
+          global.AE_RENDER.renderCardSideHeader({
+            iconKey: botIcons[idx % botIcons.length],
+            kicker: "Shadow Calibration 0" + (idx + 1),
+            title: m.label,
+            accent: "violet"
+          }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(m.detail) +
           "</p>" +
@@ -260,18 +278,26 @@
       .join("");
 
     var paygCards = spec.paygPacks
-      .map(function (p) {
+      .map(function (p, idx) {
+        var accent = idx === 0 ? "violet" : idx === 1 ? "cyan" : "green";
+        var iconKey = idx === 0 ? "pass" : idx === 1 ? "coin" : "bot";
         return (
           '<article class="ae-elo-card">' +
-          '<span class="mono ae-accent-amber" style="font-size: 0.85rem;">Arithmo Wallet · ' +
-          global.AE_RENDER.esc(p.price) +
-          "</span>" +
+          global.AE_RENDER.renderCardBanner({
+            imageKey: "shadow-bot.pack." + idx,
+            iconKey: iconKey,
+            badge: "Wallet · " + p.price,
+            tag: idx === 0 ? "24h Unbounded" : idx === 1 ? "3-Day Pass" : "Bot Boost",
+            alt: p.name + " pass",
+            compact: true
+          }) +
           '<h3 class="ae-h3">' +
           global.AE_RENDER.esc(p.name) +
           "</h3>" +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.rule) +
           "</p>" +
+          global.AE_RENDER.renderCardMiniDiagram("payg-pass", accent) +
           "</article>"
         );
       })
@@ -377,11 +403,11 @@
       '<div class="ae-filter-group">' +
       '<label class="ae-filter-label" for="ae-sb-tier-select">3. Subscription Plan &amp; PAYG Unlocks</label>' +
       tierSelectHtml +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--amber' +
       (matchState.apexUnlockPass ? " is-active" : "") +
       '" id="ae-sb-apex-pass">Apex Unbounded Pass ($1.49 / 24h)</button>' +
-      '<button type="button" class="ae-choice-btn' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--cyan' +
       (matchState.marathonPass ? " is-active" : "") +
       '" id="ae-sb-marathon-pass">Domain Marathon Pass ($1.99 / 3d)</button>' +
       "</div>" +
@@ -392,8 +418,8 @@
       '<div style="margin-top: 8px;">' +
       durSelectHtml +
       "</div>" +
-      '<div class="ae-filter-options" style="margin-top: 6px;">' +
-      '<button type="button" class="ae-choice-btn' +
+      '<div class="ae-sim-btn-grid" style="margin-top: 8px;">' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--glass' +
       (matchState.preferUnratedPractice ? " is-active" : "") +
       '" id="ae-sb-unrated-opt"' +
       (evalRes.belowLiveElo ? " disabled" : "") +
@@ -480,6 +506,118 @@
     return page === "contest/shadow-bot/" && Boolean(doc.getElementById("contest-shadow-bot-app"));
   }
 
+  function renderShadowBotTimelineSection() {
+    return global.AE_RENDER.renderTimelineSection({
+      id: "shadow-bot-workflow",
+      kicker: "Synthetic Sparring Lifecycle",
+      heading: "From Bot Bracket Pairing to Live General ELO Validation",
+      intro: "Every Shadow Bot duel pairs your live Arena ELO against calibrated AI personas with strict anti-farming floor enforcement.",
+      steps: [
+        {
+          step: "01",
+          phase: "Persona Calibration",
+          badge: "0–3200+ ELO",
+          title: "Select Shadow Persona & Core Arena",
+          detail: "Choose a synthetic opponent calibrated from Foundational (0–600) up to Singularity Apex (3000+) across Arenas #01–#05.",
+          iconKey: "bot",
+          accent: "violet"
+        },
+        {
+          step: "02",
+          phase: "Band & Shield Check",
+          badge: "±200 or Apex Pass",
+          title: "Verify Subscription Band & Rating Rule",
+          detail: "Bots below your live Arena ELO lock immediately to Mandatory Unrated; bots at or above live ELO qualify for Rated General ELO.",
+          iconKey: "shield",
+          accent: "cyan"
+        },
+        {
+          step: "03",
+          phase: "Simulated Pacing",
+          badge: "1–120 Min",
+          title: "Race Human-Realistic Solve Splits",
+          detail: "Shadow Bots simulate authentic theorem-lookup delays, calculation pauses, and wrong-attempt rhythms rather than instant inhuman replies.",
+          iconKey: "clock",
+          accent: "green"
+        },
+        {
+          step: "04",
+          phase: "Match Settlement",
+          badge: "0 Negative Marks",
+          title: "Update General ELO or Practice Log",
+          detail: "Rated victories and losses update Tracks 1–5 immediately; Unrated sparring saves diagnostic solve splits without touching rating.",
+          iconKey: "elo",
+          accent: "amber"
+        }
+      ]
+    });
+  }
+
+  function renderShadowBotDeepDiveSection() {
+    return global.AE_RENDER.renderDeepDiveSection({
+      id: "shadow-bot-deep-dive",
+      kicker: "Anti-Farming & Bracket Architecture",
+      heading: "Deep-Dive: Mandatory Unrated Guardrails & Apex Pass Scaling",
+      cards: [
+        {
+          imageKey: "shadow-bot.deep.0",
+          iconKey: "shield",
+          kicker: "Rating Shield",
+          tag: "Bot < Live = Unrated",
+          title: "Why Lower-Rated Bots Can Never Yield Free Rating Points",
+          detail: "Challenging any bot rated even 1 point below your current live Arena ELO automatically forces Mandatory Unrated mode so players cannot farm weaker AI scripts.",
+          bullets: [
+            "Upward sparring (Bot >= Live ELO) remains Rated by default",
+            "Players can always opt into Unrated sparring against higher bots",
+            "Frequency caps prevent scripted 24/7 grind loops"
+          ],
+          diagram: "pipeline-steps",
+          accent: "cyan"
+        },
+        {
+          imageKey: "shadow-bot.deep.1",
+          iconKey: "pass",
+          kicker: "Tier Unlocks",
+          tag: "Apex & Marathon",
+          title: "±200 Band Restrictions vs Unbounded 3200+ Challenge Passes",
+          detail: "Free and Plus members spar within ±200 ELO of their live rating, while Pro, Singularity, or the $1.49 Apex Unbounded Pass unlock top Grandmaster AI personas immediately.",
+          bullets: [
+            "Apex Unbounded Pass ($1.49 / 24h) removes the ±200 ceiling",
+            "Domain Marathon Pass ($1.99 / 3d) grants focused Arena endurance",
+            "Identical +5 to +50 scoring and 3-level tie-breaks as human duels"
+          ],
+          diagram: "payg-pass",
+          accent: "violet"
+        }
+      ]
+    });
+  }
+
+  function renderShadowBotFaqSection() {
+    return global.AE_RENDER.renderFaqSection({
+      id: "shadow-bot-faq",
+      kicker: "Edge Cases & Rulebook FAQ",
+      heading: "Shadow Bot Matchmaker & Frequency Edge-Cases",
+      items: [
+        {
+          tag: "Rated Rule",
+          question: "If I am 1600 ELO and beat a 1575 ELO Shadow Bot, do I earn any General ELO?",
+          answer: "No. Because 1575 is below your live 1600 ELO, the match is forced into Mandatory Unrated mode before launch with zero ELO change."
+        },
+        {
+          tag: "Band Jump",
+          question: "Can a Free-tier player at 1200 ELO test themselves against a 2800 Grandmaster bot?",
+          answer: "Yes, either by upgrading to Pro/Singularity or by activating the $1.49 Apex Unbounded Pass for 24 hours, which lifts the ±200 ELO band cap."
+        },
+        {
+          tag: "Humanized AI",
+          question: "Do Shadow Bots solve Olympiad proofs instantaneously?",
+          answer: "No. Each persona tier models realistic think-time distributions and cadence curves calibrated from historical benchmark runs so races feel genuinely competitive."
+        }
+      ]
+    });
+  }
+
   function renderPage() {
     if (!isExpectedPage()) return;
     var root = doc.getElementById("contest-shadow-bot-app");
@@ -494,7 +632,10 @@
       renderMechanicsSection(spec) +
       renderPersonaRosterSection(spec) +
       renderTiersAndPaygSection(spec) +
-      renderMatchmakerSection(spec, arenas);
+      renderMatchmakerSection(spec, arenas) +
+      renderShadowBotTimelineSection() +
+      renderShadowBotDeepDiveSection() +
+      renderShadowBotFaqSection();
 
     bindEvents();
   }
