@@ -24,8 +24,8 @@
       rel="canonical"
       href="https://arithmo-edge.github.io/Contest-Portal/"
     />
-    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/img/favicon.ico" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
@@ -72,21 +72,38 @@
             "@type": "Organization",
             "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization",
             "name": "Olympiad Edge",
+            "legalName": "Olympiad Edge",
             "brand": {
               "@type": "Brand",
-              "name": "Arithmo-Edge"
+              "name": "Arithmo-Edge",
+              "alternateName": "Arithmo-Edge · Arena & Forge"
+            },
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://arithmo-edge.github.io/Contest-Portal/assets/img/favicon.ico"
             },
             "founder": [
               {
                 "@type": "Person",
+                "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan",
                 "name": "Rayaan Tasnim",
                 "alternateName": "@rayaantasnim"
               },
               {
                 "@type": "Person",
+                "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees",
                 "name": "Jalees Habib",
                 "alternateName": "@jaleeshabib"
               }
+            ],
+            "knowsAbout": [
+              "Competitive Olympiad Mathematics",
+              "Number Theory",
+              "Algebra",
+              "Geometry",
+              "Combinatorics and Permutation",
+              "ELO Rating Systems",
+              "Deductive Proof Verification"
             ],
             "url": "https://arithmo-edge.github.io/Contest-Portal/",
             "sameAs": ["https://github.com/Arithmo-Edge/Contest-Portal"]
@@ -95,72 +112,227 @@
             "@type": "WebSite",
             "@id": "https://arithmo-edge.github.io/Contest-Portal/#website",
             "name": "Arithmo-Edge: Contest Mechanisms & Problem Setting Rulebook",
+            "alternateName": "Arithmo-Edge Contest Portal",
             "url": "https://arithmo-edge.github.io/Contest-Portal/",
+            "inLanguage": "en",
             "publisher": {
               "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "description": "Official contest mechanisms, weekly schedule, 20-ELO ecosystem, and problem setting rulebook for Arithmo-Edge powered by Olympiad Edge.",
+            "description": "Official contest mechanisms, Mon–Sun rotational weekly schedule, 20-ELO ecosystem, Portal #10 Arithmo Forge problem setting, and QPRT-4 governance rulebook for Arithmo-Edge powered by Olympiad Edge.",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://arithmo-edge.github.io/Contest-Portal/?q={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            },
             "sameAs": ["https://github.com/Arithmo-Edge/Contest-Portal"]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://arithmo-edge.github.io/Contest-Portal/"
+              }
+            ]
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/",
+            "name": "Arithmo-Edge: Contest Mechanisms & Problem Setting Rulebook",
+            "description": "Official rulebook hub for Arithmo-Edge powered by Olympiad Edge covering 9 standalone contest mechanisms, 5 Core Arenas (#01–#05), Mon–Sun rotational calendar, interactive Contest Format Finder, 20-ELO rating architecture, and Forge/HQ governance.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#breadcrumb"
+            },
+            "about": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#elo-ecosystem"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#contest-directory"
+            },
+            "author": [
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
+            ],
+            "publisher": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
+            }
           },
           {
             "@type": "ItemList",
             "@id": "https://arithmo-edge.github.io/Contest-Portal/#contest-directory",
             "name": "Arithmo-Edge 9 Contest Mechanisms",
+            "description": "Complete directory of all 9 competitive contest mechanisms across scheduled, on-demand, championship, institutional, and annual formats.",
             "numberOfItems": 9,
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": [
               {
                 "@type": "ListItem",
                 "position": 1,
                 "name": "01. General Mode",
+                "description": "100% Free velocity sequential arena across 5 Core Arenas (#01–#05), 4 rated segments (Initiate to Finalist), +10/+5 dual-mode scoring, conditional overtime, +30s server increment, and 3-strike security.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/general/"
               },
               {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "02. Expert Mode",
+                "description": "100% Free Olympiad deductive proof arena across 4 rated segments (Apprentice to Apex) with GeoGebra, LaTeX/ink proofs, 0-7 rubric, Room-based Find the Flaw hacking, and T+12h settlement.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/expert/"
               },
               {
                 "@type": "ListItem",
                 "position": 3,
                 "name": "03. Sunday Mega Contest",
+                "description": "100% Free periodic Sunday flagship event launching Feb 2027 with Sunday Mega #01: The Infinite Gauntlet, Total + 1 backup audit pipeline, Gemini Auto-Fix, and Championship ELO.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/sunday-mega/"
               },
               {
                 "@type": "ListItem",
                 "position": 4,
                 "name": "04. Ranked Arena Duel",
+                "description": "Real-time 2–10 player global matchmaking across 1–120 minutes using unseen + 42-Engine AI problem streams, +5 to +50 scoring, and Free-to-Singularity host tiers.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/"
               },
               {
                 "@type": "ListItem",
                 "position": 5,
                 "name": "05. URL Direct Rival Challenge",
+                "description": "15-minute private invite URLs and @handle rooms for 2–10 friends with zero quota loss on expiry, Unrated default, mutual-consent Rated option, and PAYG passes.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/"
               },
               {
                 "@type": "ListItem",
                 "position": 6,
                 "name": "06. Shadow Bot Gauntlet",
+                "description": "24/7 Ranked Arena Duel matches against 12 calibrated AI Shadow Bots (#01 Spark BOT 42s to #12 Apex BOT 7s) across a 0–3200+ ELO dial with Anti-Farming Rated Shield.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/shadow-bot/"
               },
               {
                 "@type": "ListItem",
                 "position": 7,
                 "name": "07. National & Seasonal Championships",
+                "description": "100% Free Saturday seasonal showcase launching with BdMO Warm-Up Championship (Dec 21–22, 2026), 4 standalone categories, 500-seed Championship ELO, and Top-10 certificates.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/"
               },
               {
                 "@type": "ListItem",
                 "position": 8,
                 "name": "08. Inter-Academy Clashes",
+                "description": "Institutional battles in Portal #09 (Arithmo Academy Arena) with KYB verification, dual-handle isolation, Fastest First-Solve Lockout, 3 divisions, and 20th Academy ELO.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/"
               },
               {
                 "@type": "ListItem",
                 "position": 9,
                 "name": "09. Annual World Cup",
+                "description": "100% Free annual championship for Top 128 Overall All-Rounder qualifiers using zero-segment 6-round halving elimination (128 to Final 4) and Top-8 printable certificates.",
                 "url": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/"
+              }
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/#weekly-schedule",
+            "name": "Arithmo-Edge Mon–Sun Rotational Schedule",
+            "numberOfItems": 5,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Monday – Thursday · Rounds #01–#04",
+                "description": "Frequent Codeforces-Div style Domain Rounds (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation) across General Mode and Expert Mode."
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Friday · Round #05",
+                "description": "Guaranteed weekly Mixed Mathematical Olympiad (#05) uniting General Mode and Expert Mode tracks."
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Saturday · Rest & Special Window",
+                "description": "Rest day and reserved window for National & Seasonal Championships, Inter-Academy Clashes, and sponsored events."
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Sunday · Periodic Flagship",
+                "description": "Periodic Sunday Mega Contest flagship rounds starting February 2027."
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Daily / 24x7 · On-Demand Arena",
+                "description": "Always-open Ranked Arena Duels, URL Direct Rival Challenges, and Shadow Bot Gauntlets."
+              }
+            ]
+          },
+          {
+            "@type": "DefinedTermSet",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/#elo-ecosystem",
+            "name": "Arithmo-Edge 5 Core Arenas & 20-ELO Rating Architecture",
+            "hasDefinedTerm": [
+              {
+                "@type": "DefinedTerm",
+                "termCode": "#01-#05",
+                "name": "5 Core Mathematical Arenas",
+                "description": "#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation, and #05 Mixed Mathematical Olympiad."
+              },
+              {
+                "@type": "DefinedTerm",
+                "termCode": "20-ELO",
+                "name": "20-ELO Ecosystem",
+                "description": "5 Core General ELOs (starts at 200) + 5 Core Expert ELOs (starts at 0) + 5 Arena ELOs ((General + Expert)/2, starts at 100) + Overall All-Rounder ELO + Championship ELO (35% spillover) + Contribution ELO + HQ ELO + Dual-Layer Academy ELO (50% Overall + 10% Contribution spillover)."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are the 9 contest mechanisms in Arithmo-Edge?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Arithmo-Edge operates 9 standalone contest formats: 01. General Mode, 02. Expert Mode, 03. Sunday Mega Contest, 04. Ranked Arena Duel, 05. URL Direct Rival Challenge, 06. Shadow Bot Gauntlet, 07. National & Seasonal Championships, 08. Inter-Academy Clashes (Portal #09), and 09. Annual World Cup."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is the Mon–Sun weekly rotational schedule structured?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Monday through Thursday feature frequent Codeforces-Div style Domain Rounds (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation) across General Mode and Expert Mode. Friday is a guaranteed Mixed Mathematical Olympiad (#05). Saturday is reserved for Rest and Seasonal/Sponsored events (Championships & Inter-Academy Clashes). Sunday hosts periodic Sunday Mega Contests, while Ranked Duels, URL Rivals, and Shadow Bot Gauntlets run 24/7 on demand."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the 20-ELO ecosystem work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Instead of one flat rating, Arithmo-Edge tracks 20 independent ELOs: 5 Core General ELOs (starting at 200), 5 Core Expert ELOs (starting at 0), 5 Arena ELOs equal to (General + Expert) / 2 per domain (starting at 100), Overall All-Rounder ELO (= Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO), Championship ELO, Contribution ELO, HQ ELO, and Dual-Layer Academy ELO."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Arithmo-Edge pay-to-win?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Arithmo-Edge enforces a strict Zero Pay-to-Win Constitution: General Mode, Expert Mode, Sunday Mega Contests, National & Seasonal Championships, and the Annual World Cup are 100% Free, and paid memberships or wallet passes can never buy ELO, segment access, HQ rank, or competitive contest advantages."
+                }
               }
             ]
           },
@@ -169,6 +341,7 @@
             "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository",
             "name": "Arithmo-Edge Contest Portal",
             "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
+            "programmingLanguage": ["HTML", "CSS", "JavaScript"],
             "url": "https://arithmo-edge.github.io/Contest-Portal/",
             "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
           }

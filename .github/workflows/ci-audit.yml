@@ -52,8 +52,8 @@ jobs:
             { html: "governance/index.html", rootPath: "../", assetPrefix: "../", dataPage: "governance/", script: "assets/js/pages/governance.js", loc: "https://arithmo-edge.github.io/Contest-Portal/governance/" }
           ];
 
-          if (!fs.existsSync("assets/img/favicon.svg")) {
-            throw new Error("Missing assets/img/favicon.svg");
+          if (!fs.existsSync("assets/img/favicon.ico")) {
+            throw new Error("Missing assets/img/favicon.ico");
           }
 
           const sitemap = fs.readFileSync("sitemap.xml", "utf-8");
@@ -76,7 +76,7 @@ jobs:
             if (r.dataPage !== "home" && html.includes("pages/home.js")) {
               throw new Error(`Subpage ${r.html} must not reference pages/home.js`);
             }
-            const expectedFavicon = `${r.assetPrefix}assets/img/favicon.svg`;
+            const expectedFavicon = `${r.assetPrefix}assets/img/favicon.ico`;
             if (!html.includes(`href="${expectedFavicon}"`)) {
               throw new Error(`Missing favicon link ${expectedFavicon} in ${r.html}`);
             }
@@ -127,7 +127,7 @@ jobs:
         run: |
           npm run build
           test -f dist/index.html
-          test -f dist/assets/img/favicon.svg
+          test -f dist/assets/img/favicon.ico
           test -f dist/assets/css/theme.css
           test -f dist/contest/general/index.html
           test -f dist/governance/index.html

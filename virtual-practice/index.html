@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/virtual-practice/" />
 
-    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta property="og:title" content="Virtual Practice — Archive Replay &amp; Unrated Simulation | Arithmo-Edge" />
@@ -49,7 +49,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/",
+            "name": "Virtual Practice — Archive Replay & Unrated Simulation | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge Virtual Practice: replay past Domain Rounds (#01–#04), Friday Mixed Olympiads (#05), and Sunday Mega Contests under authentic timers with 100% Mandatory Unrated protection and Portal #13 archive synchronization.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -67,34 +85,95 @@
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#article",
             "headline": "Virtual Practice — Archive Replay & Unrated Simulation",
-            "description": "Technical specification for Arithmo-Edge Virtual Practice: authentic timer replay of completed Domain Rounds (#01-#04), Friday Mixed Olympiads (#05), and Sunday Mega Contests; Mandatory Unrated protection; Ranked Duel unseen-pool exclusion tracking; Shadow Bot Gauntlet pace pairing; and Portal #13 / PAYG archive access.",
+            "description": "Technical specification for Arithmo-Edge Virtual Practice: authentic timer replay of completed Domain Rounds (#01-#04), Friday Mixed Olympiads (#05), and Sunday Mega Contests; Mandatory Unrated protection across all 20 ELO tracks; Ranked Duel unseen-pool exclusion tracking; Shadow Bot Gauntlet pace pairing; and Portal #13 / PAYG archive access.",
+            "inLanguage": "en",
+            "keywords": "Virtual Practice, Archive Replay, Unrated Simulation, Portal #13 Arithmo Database, Shadow Bot Pairing, Unseen-Pool Sync",
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#webpage"
+            },
+            "about": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#modes"
+            },
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
             }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#modes",
+            "name": "Virtual Practice Archive Replay Modes",
+            "numberOfItems": 3,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "General Mode Archive Replay",
+                "description": "Mon–Thu (#01–#04) & Fri (#05) · 30m–60m · +30s Submit Increment · Mandatory Unrated."
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Expert Mode Proof Replay",
+                "description": "Mon–Thu (#01–#04) & Fri (#05) · 60m–150m · ProofGrader AI Rubric · Mandatory Unrated."
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Sunday Mega & Portal #13 Archive",
+                "description": "Periodic Sunday & Academy Feed · 60m Gauntlet · Unseen Pool Sync · Mandatory Unrated."
+              }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#simulator",
+            "name": "Virtual Practice Archive Replay Simulator",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does Virtual Practice affect any live Arithmo-Edge ELO ratings?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Virtual Practice enforces a 100% Mandatory Unrated Shield—replays never modify General, Expert, Arena, Composite, or Overall All-Rounder ELO tracks."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Virtual Practice sync with Ranked Arena Duels and URL Direct Rivals?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Any round opened or solved inside Virtual Practice is automatically marked as seen for that competitor, ensuring Ranked Arena Duels and URL Direct Rival rooms continue serving strictly unseen past contest and 42-Engine AI problems."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What replay formats and clock modes are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Competitors can replay completed General Mode rounds (30m–60m with +30s increment), Expert Mode proof rounds (60m–150m with ProofGrader AI rubric & Checkpoints), and Sunday Mega or Portal #13 Arithmo Database adapted sets under either authentic live clocks or self-paced editorial review."
+                }
+              }
+            ]
           }
         ]
       }

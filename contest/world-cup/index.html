@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/" />
 
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta
@@ -55,7 +55,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/",
+            "name": "09. Annual World Cup — Top 128 Global Elimination Championship | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge 09. Annual World Cup: 100% Free championship for the Top 128 Overall All-Rounder ELO qualifiers featuring zero-segment halving elimination (128 -> 64 -> 32 -> 16 -> 8 -> Final 4), dynamic escalating Olympiad difficulty, Checkpoints, LaTeX/ink proofs, Overtime Loops, Peer Hacking, and Top-8 printable certificates.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -79,54 +97,99 @@
           },
           {
             "@type": "SportsEvent",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#event",
             "name": "Arithmo-Edge Annual World Cup",
             "sport": "Competitive Olympiad Mathematics",
             "description": "Flagship annual elimination championship bringing together the Top 128 solvers from the Overall All-Rounder ELO leaderboard (Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO) for 100% Free zero-segment progressive halving elimination across 6 rounds (128 -> 64 -> 32 -> 16 -> 8 -> Final 4).",
             "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
             "eventStatus": "https://schema.org/EventScheduled",
             "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/"
+            },
             "location": {
               "@type": "VirtualLocation",
               "url": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/"
             },
             "organizer": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
+            }
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#bracket",
+            "name": "6-Stage Zero-Segment Progressive Halving Elimination Bracket",
+            "numberOfItems": 6,
+            "itemListOrder": "https://schema.org/ItemListOrderAscending",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Round 1 (Round of 128)", "description": "128 entrants -> Top 64 advance; all 128 unlock World Cup Finalist medal." },
+              { "@type": "ListItem", "position": 2, "name": "Round 2 (Round of 64)", "description": "64 entrants -> Top 32 advance under escalated Olympiad synthesis." },
+              { "@type": "ListItem", "position": 3, "name": "Round 3 (Round of 32)", "description": "32 entrants -> Top 16 advance with expanded proof weights and peer hacking." },
+              { "@type": "ListItem", "position": 4, "name": "Round 4 (Round of 16)", "description": "16 entrants -> Top 8 Quarter-Finalists advance, unlocking Top-8 printable certificates." },
+              { "@type": "ListItem", "position": 5, "name": "Round 5 (Semifinal of 8)", "description": "8 Quarter-Finalists -> Top 4 Grand Finalists advance." },
+              { "@type": "ListItem", "position": 6, "name": "Round 6 (Grand Final of 4)", "description": "Final 4 -> Crowned Annual World Cup Champion & Podium." }
+            ]
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#credential",
+            "name": "World Cup Finalist Medal & Top-8 Verified Printable Digital Certificates",
+            "description": "All 128 qualifiers earn the permanent World Cup Finalist medal; Top 8 Quarter-Finalists earn verified printable digital certificates and stacking podium medals (xN).",
+            "credentialCategory": "World Cup Qualification Medal & Top-8 Quarter-Finalist Certificate",
+            "recognizedBy": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             }
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#article",
             "headline": "09. Annual World Cup — Top 128 Global Elimination Championship",
             "description": "Complete specification for Arithmo-Edge 09. Annual World Cup: Top 128 Overall All-Rounder qualification, 100% Free entry, zero-segment progressive halving bracket (128 -> 64 -> 32 -> 16 -> 8 -> Final 4), dynamically escalating problem counts, time limits, and Olympiad difficulty, mandatory Checkpoints, LaTeX and Rolling Last-6 ink @handle proofs, Second-Chance Overtime Loops, Peer Hacking (Find the Flaw), direct Overall All-Rounder ELO updates, World Cup Finalist medals for all 128 qualifiers, and verified printable digital certificates + stacking podium medals for Top 8 Quarter-Finalists.",
+            "inLanguage": "en",
+            "keywords": "Annual World Cup, Top 128 Global Elimination, Overall All-Rounder ELO, 128 to Final 4, World Cup Finalist medal, Top 8 printable digital certificates, Find the Flaw Peer Hacking",
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#webpage"
+            },
+            "about": [
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#event" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#bracket" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#credential" }
+            ],
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#simulator",
+            "name": "World Cup Progression Explorer & All-Rounder Qualification Simulator",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
             }
           },
           {
             "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#faq",
             "mainEntity": [
               {
                 "@type": "Question",

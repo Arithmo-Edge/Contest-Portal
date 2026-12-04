@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/hacking/" />
 
-    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta property="og:title" content="Hacking (Find the Flaw) &amp; Supreme Appeals Protocol | Arithmo-Edge" />
@@ -49,7 +49,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/hacking/",
+            "name": "Hacking (Find the Flaw) & Supreme Appeals Protocol | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge Hacking (Find the Flaw) & Supreme Appeals Protocol: room partitioning, Gemini + 42-Node AI instant evaluation, asymmetric +5..+20 vs -5/+5 payoff matrix, 12-hour dual-track appeals, HQ Certification quorum (2 officers Tiers 1–3, 1 officer Tiers 4–5), and Prime Sovereign final review.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -67,37 +85,68 @@
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#article",
             "headline": "Hacking (Find the Flaw) & Supreme Appeals Protocol",
             "description": "Complete specification for Arithmo-Edge Hacking (Find the Flaw) & Supreme Appeals: mandatory in Expert Mode (6h room window) and Annual World Cup, optional in Sunday Mega (3–6h), inactive in General Mode (3h Answer-Key Appeal only); room partitioning; Gemini + 42-Node AI Engine instant verdicts; asymmetric payoff matrix (+5 to +20 bonus vs -5 deducted / +5 victim bonus); 12-hour dual-track appeals; HQ certification quorum (2 officers Tiers 1–3, 1 officer Tiers 4–5); retroactive global credit; and Prime Sovereign supreme review with HQ officer accountability.",
+            "inLanguage": "en",
+            "keywords": "Hacking Find the Flaw, Gemini 42-Node AI Engine, Hack Payoff Matrix, 12-Hour Post-Contest Reconciliation, Hack Appeal, Server Rubric Error Appeal, HQ Certification Quorum, Prime Sovereign Review",
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/hacking/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#webpage"
+            },
+            "about": [
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#workflow" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#applicability" }
+            ],
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
             }
           },
           {
+            "@type": "ItemList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#applicability",
+            "name": "Hacking Phase Applicability Across Contest Formats",
+            "numberOfItems": 4,
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Expert Mode — Mandatory (6h Room Window T+0 to T+6h)", "description": "Precedes 6-hour Server Reconciliation Phase (T+6h to T+12h)." },
+              { "@type": "ListItem", "position": 2, "name": "Annual World Cup — Mandatory Post-Round Window", "description": "Active across all progressive halving elimination stages (128 -> Final 4)." },
+              { "@type": "ListItem", "position": 3, "name": "Sunday Mega Contests — Optional Setter Toggle (3–6h)", "description": "Configured per edition by problem setter." },
+              { "@type": "ListItem", "position": 4, "name": "General Mode — Zero Peer Hacking", "description": "Uses 3-hour post-contest Answer-Key Appeal window instead." }
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#workflow",
+            "name": "Find the Flaw Hacking & Dual-Track Supreme Appeals Pipeline",
+            "step": [
+              { "@type": "HowToStep", "position": 1, "name": "T+0 Hacking Room Partitioning", "text": "Competitors partition into smaller Hacking Rooms to inspect peer proofs." },
+              { "@type": "HowToStep", "position": 2, "name": "Flaw Submission", "text": "Submit a concise logical flaw or counterexample explanation next to a peer's proof." },
+              { "@type": "HowToStep", "position": 3, "name": "Gemini + 42-Node AI Instant Verdict", "text": "Successful Hack grants +5 to +20 pts (Victim drops to 0); Failed Hack deducts -5 pts and grants +5 pts to Victim." },
+              { "@type": "HowToStep", "position": 4, "name": "12-Hour Dual-Track Appeals & HQ Certification Quorum", "text": "Secondary Gemini verification plus HQ Quorum (2 officers Tiers 1–3, or 1 officer Tiers 4–5) with retroactive global credit." },
+              { "@type": "HowToStep", "position": 5, "name": "Supreme Prime Sovereign Review", "text": "Tier 5 rulings are final; errant Tiers 1–4 officers face HQ ELO loss, demotion, or permanent expulsion." }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#simulator",
+            "name": "Hack Payoff & Appeal Quorum Simulator",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/hacking/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true
+          },
+          {
             "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/hacking/#faq",
             "mainEntity": [
               {
                 "@type": "Question",

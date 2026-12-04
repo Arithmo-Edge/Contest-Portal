@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/" />
 
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta
@@ -55,7 +55,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/",
+            "name": "08. Inter-Academy Clashes — Portal #09 Team Lockout & 20th Academy ELO | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge 08. Inter-Academy Clashes in Portal #09 (Arithmo Academy Arena): KYB verification, dual-handle isolation (@username-academyname), Direct Duel vs Fastest First-Solve Lockout, 3 upper-capped divisions (Rising Guild, Premier League, Sovereign Citadel), 20th Academy ELO formula, $2.00 custom setting, and Portal #13 internal contests.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -79,37 +97,103 @@
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#article",
             "headline": "08. Inter-Academy Clashes — Portal #09 Team Lockout & 20th Academy ELO",
             "description": "Complete specification for Arithmo-Edge 08. Inter-Academy Clashes: Portal #09 institutional competition after Pop-Up KYB Verification, dual-handle isolation (@username vs @username-academyname), Direct Academy Duel Challenge vs Scheduled Group Clash Fastest First-Solve Lockout with mandatory Checkpoints and MCQ options, 3 upper-capped divisions (Rising Guild <=5499, Premier League <=8999, Sovereign Citadel Unlimited), Group + Member Academy ELO formulas (50% Overall All-Rounder and 10% Contribution spillover), $2.00 custom host setting vs HQ official sets, B2B Clash Tickets, and free internal academy contests feeding Portal #13.",
+            "inLanguage": "en",
+            "keywords": "Inter-Academy Clashes, Portal #09 Arithmo Academy Arena, 20th Academy ELO, Fastest First-Solve Lockout, Rising Guild 5499, Premier League 8999, Sovereign Citadel, Dual-Handle Isolation, Portal #13 Arithmo Database",
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#webpage"
+            },
+            "about": [
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#divisions" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#academy-elo" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#offers" }
+            ],
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
             }
           },
           {
+            "@type": "ItemList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#divisions",
+            "name": "3 Upper-Capped Academy Divisions",
+            "numberOfItems": 3,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Segment 1 — Rising Guild",
+                "description": "Max Cap 5,499 Academy ELO (No Lower Floor) | 12 Problems | 45 Minutes."
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Segment 2 — Premier League",
+                "description": "Max Cap 8,999 Academy ELO (No Lower Floor) | 15 Problems | 60 Minutes."
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Segment 3 — Sovereign Citadel",
+                "description": "Unlimited Academy ELO (No Lower Floor) | 18 Problems | 90 Minutes."
+              }
+            ]
+          },
+          {
+            "@type": "DefinedTermSet",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#academy-elo",
+            "name": "20th ELO System — Dual-Layer Academy ELO",
+            "hasDefinedTerm": [
+              {
+                "@type": "DefinedTerm",
+                "termCode": "Group Academy ELO",
+                "name": "Group Academy ELO",
+                "description": "Avg(Top 50% Roster All-Rounder ELO) + Academy Group Clash ELO + Sum(Top 3 Members' All-Rounder ELO)."
+              },
+              {
+                "@type": "DefinedTerm",
+                "termCode": "Member Academy ELO",
+                "name": "Member Academy ELO",
+                "description": "Individual institutional rating feeding 50% directly into Overall All-Rounder ELO and 10% into Contribution ELO."
+              }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#offers",
+            "name": "Portal #09 B2B Academy Subscriptions, Clash Tickets & Custom Setting",
+            "itemListElement": [
+              { "@type": "Offer", "name": "Academy General (Monthly)", "price": "29.99", "priceCurrency": "USD", "description": "Institutional access with $4.99/Clash Ticket or $19.99 5-Clash Bundle." },
+              { "@type": "Offer", "name": "Academy Premium (Monthly)", "price": "49.99", "priceCurrency": "USD", "description": "Expanded academy analytics with $4.99/Clash Ticket or $19.99 5-Clash Bundle." },
+              { "@type": "Offer", "name": "Academy Supreme (Monthly)", "price": "79.99", "priceCurrency": "USD", "description": "All Inter-Academy Clashes included free with zero per-clash ticket charges." },
+              { "@type": "Offer", "name": "Single Clash Ticket", "price": "4.99", "priceCurrency": "USD", "description": "Per-clash B2B entry ticket for General & Premium academies." },
+              { "@type": "Offer", "name": "5-Clash Bundle", "price": "19.99", "priceCurrency": "USD", "description": "5 discounted Inter-Academy Clash tickets." },
+              { "@type": "Offer", "name": "Custom Host Setting Fee", "price": "2.00", "priceCurrency": "USD", "description": "Author custom clash problems (primarily Saturdays) with strict COI lock." }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#simulator",
+            "name": "Group & Member Academy ELO Calculator and Division Router",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true
+          },
+          {
             "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#faq",
             "mainEntity": [
               {
                 "@type": "Question",

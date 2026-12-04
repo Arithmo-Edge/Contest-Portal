@@ -41,11 +41,11 @@
 
   function ensureFavicon() {
     if (!doc.head) return;
-    var favUrl = resolveRoute("assets/img/favicon.svg");
+    var favUrl = resolveRoute("assets/img/favicon.ico");
     if (!doc.querySelector('link[rel="icon"]')) {
       var link = doc.createElement("link");
       link.rel = "icon";
-      link.type = "image/svg+xml";
+      link.type = "image/x-icon";
       link.href = favUrl;
       doc.head.appendChild(link);
     }
@@ -217,7 +217,9 @@
       escapeHtml(resolveRoute("")) +
       '" aria-label="Arithmo-Edge Arena and Forge Home">' +
       '<span class="ae-brand-mark" aria-hidden="true">' +
-      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon><line x1="12" y1="22" x2="12" y2="12"></line><line x1="21" y1="7" x2="12" y2="12"></line><line x1="3" y1="7" x2="12" y2="12"></line></svg>' +
+      '<img class="ae-brand-icon" src="' +
+      escapeHtml(resolveRoute("assets/img/favicon.ico")) +
+      '" alt="" width="28" height="28" decoding="async" />' +
       "</span>" +
       "<span>" +
       escapeHtml(data.meta.brandShort) +

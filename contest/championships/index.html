@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/championships/" />
 
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta
@@ -55,7 +55,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/",
+            "name": "07. National & Seasonal Championships — BdMO Warm-Up & Championship ELO | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge 07. National & Seasonal Championships: 100% Free Saturday seasonal showcase launching with the BdMO Warm-Up Championship (Dec 21–22, 2026), 4 standalone grade categories, 500-seed Championship ELO calibration, 35% All-Rounder bonus, QPRT-4 Anti-Cheat, and Top-10 medals & printable certificates.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -79,6 +97,7 @@
           },
           {
             "@type": "Event",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#event",
             "name": "BdMO Warm-Up Championship",
             "description": "Inaugural 100% Free Arithmo-Edge National & Seasonal Championship hosted across 4 standalone academic category rooms (Primary Grades 3–5, Junior Grades 6–8, Secondary Grades 9–10, Higher Secondary Grades 11–12), protected by QPRT-4 Anti-Cheat and awarding Top-10 stacking medals, verified printable digital certificates, and BdMO Vanguard badges.",
             "startDate": "2026-12-21",
@@ -86,48 +105,102 @@
             "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
             "eventStatus": "https://schema.org/EventScheduled",
             "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/"
+            },
             "location": {
               "@type": "VirtualLocation",
               "url": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/"
             },
             "organizer": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
+            },
+            "subEvent": [
+              {
+                "@type": "Event",
+                "name": "Primary Category (Grades 3–5)",
+                "description": "60 Minutes | 8 Problems | 100% Auto-Graded Pure Integer Input (Numeric Only).",
+                "isAccessibleForFree": true
+              },
+              {
+                "@type": "Event",
+                "name": "Junior Category (Grades 6–8)",
+                "description": "75 Minutes | 8 Problems | Dual-Mode Risk-Reward (10 pts Direct Numeric vs 5 pts 4-Option MCQ).",
+                "isAccessibleForFree": true
+              },
+              {
+                "@type": "Event",
+                "name": "Secondary Category (Grades 9–10)",
+                "description": "100 Minutes | 6 Problems | Hybrid Checkpoints (5 pts Numeric vs 3 pts MCQ) + Handwritten Proof Upload + 2-Minute Upload Grace Window.",
+                "isAccessibleForFree": true
+              },
+              {
+                "@type": "Event",
+                "name": "Higher Secondary Category (Grades 11–12)",
+                "description": "120 Minutes | 6 Problems | Hybrid Checkpoints (5 pts Numeric vs 3 pts MCQ) + Handwritten Proof Upload + 2-Minute Upload Grace Window.",
+                "isAccessibleForFree": true
+              }
+            ]
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#credential",
+            "name": "Top-10 Stacking Medals & Verified Printable Digital Certificates",
+            "description": "Awarded to Top 10 finishers in each academic category upon clearing the 'All Papers Passed' gate, plus BdMO Vanguard participation badges.",
+            "credentialCategory": "Championship Achievement Certificate & Stacking Medal",
+            "recognizedBy": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             }
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#article",
             "headline": "07. National & Seasonal Championships — BdMO Warm-Up & Championship ELO",
             "description": "Complete rulebook for Arithmo-Edge 07. National & Seasonal Championships: Saturday non-weekly seasonal schedule, 100% Free entry, 4 standalone academic category formats (Primary pure integer, Junior Dual-Mode 10 vs 5 pts, Secondary & Higher Secondary Hybrid Checkpoints 5 vs 3 pts + ink @handle proof upload + 2-Minute Upload Grace Window), isolated Championship ELO calibrating from 0 to 564 against a hidden 500 System Expectation Seed, 35% Overall All-Rounder ELO integration for World Cup Top-128 seeding, QPRT-4 Anti-Cheat, All Papers Passed gate, and Top-10 medals & printable digital certificates.",
+            "inLanguage": "en",
+            "keywords": "National Championships, BdMO Warm-Up Championship, Dec 21-22 2026, Championship ELO, 500 System Expectation Seed, 35% All-Rounder ELO, QPRT-4 Anti-Cheat, All Papers Passed",
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#webpage"
+            },
+            "about": [
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#event" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#credential" }
+            ],
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#simulator",
+            "name": "Championship Hybrid Checkpoint Calculator & 500-Seed ELO Curve Explorer",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
             }
           },
           {
             "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/championships/#faq",
             "mainEntity": [
               {
                 "@type": "Question",

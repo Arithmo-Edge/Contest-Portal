@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/general/" />
 
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta property="og:title" content="01. General Mode — Velocity &amp; Sequential Arena | Arithmo-Edge" />
@@ -49,7 +49,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/general/",
+            "name": "01. General Mode — Velocity & Sequential Arena | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge 01. General Mode: 4 rated segments (Initiate to Finalist), zero-dashboard sequential UI, +10/+5 dual-mode scoring, conditional overtime, +30s server increment, and 3-strike security.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -73,37 +91,95 @@
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#article",
             "headline": "01. General Mode — Velocity & Sequential Arena",
-            "description": "Technical specification for Arithmo-Edge 01. General Mode covering the 5 Core Arenas (#01-#05), 4 rated upper-capped segments, dual-mode numeric and MCQ scoring, conditional overtime loop, +30s server increment, 3-strike tab-switch security, and T+30m to T+3h General ELO settlement.",
+            "description": "Technical specification for Arithmo-Edge 01. General Mode covering the 5 Core Arenas (#01-#05), 4 rated upper-capped segments (Initiate, Contender, Advanced, Finalist), dual-mode numeric (+10) and MCQ (+5) scoring, conditional overtime loop (+5/+2.5), +30s server increment, 3-strike tab-switch security, 3-hour Answer-Key Appeal window, and T+30m to T+3h General ELO settlement.",
+            "inLanguage": "en",
+            "proficiencyLevel": "Beginner to Olympiad Finalist",
+            "keywords": "General Mode, Initiate 1199 ELO, Contender 1799 ELO, Advanced 2399 ELO, Finalist Unlimited ELO, +30s clock increment, 3-Strike Security, Second-Chance Overtime Loop",
+            "articleSection": [
+              "Interface Architecture",
+              "4 Rated Upper-Capped Segments",
+              "Dual-Mode Scoring & Conditional Overtime",
+              "Clock Increment & 3-Strike Security",
+              "Appeal Window & General ELO Settlement"
+            ],
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/general/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#webpage"
+            },
+            "about": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#segments"
+            },
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
             }
           },
           {
+            "@type": "ItemList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#segments",
+            "name": "General Mode 4 Rated Segments",
+            "numberOfItems": 4,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Segment 1 — Initiate",
+                "description": "Max Cap 1199 ELO | 25 Questions | 30 Minutes | 100% Free | +30s per submission."
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Segment 2 — Contender",
+                "description": "Max Cap 1799 ELO | 20 Questions | 35 Minutes | 100% Free | +30s per submission."
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Segment 3 — Advanced",
+                "description": "Max Cap 2399 ELO | 18 Questions | 45 Minutes | 100% Free | +30s per submission."
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Segment 4 — Finalist",
+                "description": "Unlimited ELO | 15 Questions | 60 Minutes | 100% Free | +30s per submission."
+              }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#simulator",
+            "name": "General Mode Score, Overtime & Strike Simulator",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/general/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "featureList": [
+              "Segment rating eligibility validation (Initiate to Finalist)",
+              "1st-chance +10 numeric vs +5 MCQ & Overtime +5/+2.5 calculation",
+              "+30s server increment total added clock projection",
+              "3-Strike tab-switch deduction calculator"
+            ]
+          },
+          {
             "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/general/#faq",
             "mainEntity": [
               {
                 "@type": "Question",

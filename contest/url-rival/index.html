@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/" />
 
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta property="og:title" content="05. URL Direct Rival Challenge — Private Link &amp; @Handle Rooms | Arithmo-Edge" />
@@ -49,7 +49,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/",
+            "name": "05. URL Direct Rival Challenge — Private Link & @Handle Rooms | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge 05. URL Direct Rival Challenge: 15-minute private invite links with zero quota deduction on expiry, 2–10 friend rooms (1–120 mins), Unrated default with mutual-consent Rated option, and PAYG passes.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -73,37 +91,93 @@
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#article",
             "headline": "05. URL Direct Rival Challenge — Private Link & @Handle Rooms",
             "description": "Complete specification for Arithmo-Edge 05. URL Direct Rival Challenge: 15-minute shareable URL or @handle invite links with zero quota deduction upon expiry, 2–10 friend private rooms across 1–120 minutes, unseen + 42-Engine AI problem stream, +5 to +50 scoring, Unrated default with mutual-consent Rated option, anti-farming ELO floor, and PAYG passes.",
+            "inLanguage": "en",
+            "keywords": "URL Direct Rival Challenge, private math duel link, 15 minute invite expiry, mutual consent rated duel, anti-collusion telemetry, 24-Hour Room Pass, Extended 1-Hour Invite Link Pass",
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#webpage"
+            },
+            "about": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#offers"
+            },
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
             }
           },
           {
+            "@type": "OfferCatalog",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#offers",
+            "name": "URL Direct Rival Host Quotas & PAYG Passes",
+            "description": "Joining a friend's invite link is always free. Invite links expire after 15 minutes with zero quota or token deduction if unaccepted.",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "name": "Free Host Tier",
+                "price": "0.00",
+                "priceCurrency": "USD",
+                "description": "5 direct rival challenges/month after paid tier launch."
+              },
+              {
+                "@type": "Offer",
+                "name": "Plus Tier (Monthly)",
+                "price": "2.99",
+                "priceCurrency": "USD",
+                "description": "Expanded monthly direct challenges with custom question count and Overtime Loop."
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro Tier (Monthly)",
+                "price": "5.99",
+                "priceCurrency": "USD",
+                "description": "High-volume private rival challenges with custom difficulty floor (>= host ELO)."
+              },
+              {
+                "@type": "Offer",
+                "name": "Singularity Tier (Monthly)",
+                "price": "12.99",
+                "priceCurrency": "USD",
+                "description": "Unlimited private 10-player @handle rooms with full forensic topic control."
+              },
+              {
+                "@type": "Offer",
+                "name": "Duelist 5-Pack (Arithmo Wallet PAYG)",
+                "price": "0.99",
+                "priceCurrency": "USD",
+                "description": "5 non-expiring private rival challenge host credits."
+              },
+              {
+                "@type": "Offer",
+                "name": "24-Hour Room Pass",
+                "price": "1.99",
+                "priceCurrency": "USD",
+                "description": "24 hours of unlimited private challenge hosting and 10-player room capacity."
+              }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#simulator",
+            "name": "URL Direct Rival Private Room Configurator",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true
+          },
+          {
             "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/#faq",
             "mainEntity": [
               {
                 "@type": "Question",

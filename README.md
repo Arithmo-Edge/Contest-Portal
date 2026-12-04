@@ -25,7 +25,7 @@ Contest-Portal/
 │   ├── css/
 │   │   └── theme.css                   # Obsidian design system, hover spotlight, mobile card tables
 │   ├── img/
-│   │   └── favicon.svg                 # High-contrast 64×64 Echo wave SVG favicon
+│   │   └── favicon.ico                 # Multi-size 16–64px Echo wave ICO favicon
 │   └── js/
 │       ├── core/
 │       │   ├── data.js                 # Canonical rulebook constants & route registry

@@ -17,8 +17,8 @@
     <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
     <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/" />
 
-    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
-    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="../../assets/img/favicon.ico" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
     <meta property="og:title" content="04. Ranked Arena Duel — Global Multiplayer Pool | Arithmo-Edge" />
@@ -49,7 +49,25 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#webpage",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/",
+            "name": "04. Ranked Arena Duel — Global Multiplayer Pool | Arithmo-Edge",
+            "description": "Official rulebook for Arithmo-Edge 04. Ranked Arena Duel: 2–10 player real-time global pool across 1–120 minutes, unseen + 42-Engine AI problem stream, +5 to +50 scoring, Free-to-Singularity host quotas, and PAYG packs.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#website"
+            },
+            "breadcrumb": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#article"
+            }
+          },
+          {
             "@type": "BreadcrumbList",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#breadcrumb",
             "itemListElement": [
               {
                 "@type": "ListItem",
@@ -73,37 +91,100 @@
           },
           {
             "@type": "TechArticle",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#article",
             "headline": "04. Ranked Arena Duel — Global Multiplayer Pool",
             "description": "Complete specification for Arithmo-Edge 04. Ranked Arena Duel: 2–10 player global pool across 1, 5, 15, 30, 60, or 120 minutes, 60-second stealth ELO-mirror fallback, unseen past contest + 42-Engine AI infinite stream, +5 to +50 scoring with zero negative marks, 3-level tie-breaker, host-only quotas (Free, Plus, Pro, Singularity), Arithmo Wallet PAYG packs, and the Hard Anti-Farming Rule.",
+            "inLanguage": "en",
+            "keywords": "Ranked Arena Duel, multiplayer math duel, 60s stealth ELO mirror, 42-Engine AI stream, Plus Pro Singularity, Arithmo Wallet PAYG, anti-farming ELO rule",
             "author": [
-              {
-                "@type": "Person",
-                "name": "Rayaan Tasnim",
-                "alternateName": "@rayaantasnim"
-              },
-              {
-                "@type": "Person",
-                "name": "Jalees Habib",
-                "alternateName": "@jaleeshabib"
-              }
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-rayaan" },
+              { "@id": "https://arithmo-edge.github.io/Contest-Portal/#founder-jalees" }
             ],
             "publisher": {
-              "@type": "Organization",
-              "name": "Olympiad Edge"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#organization"
             },
-            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/",
+            "mainEntityOfPage": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#webpage"
+            },
+            "about": {
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#offers"
+            },
             "sameAs": [
               "https://github.com/Arithmo-Edge/Contest-Portal"
             ],
             "isBasedOn": {
-              "@type": "SoftwareSourceCode",
-              "name": "Arithmo-Edge Contest Portal Repository",
-              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
-              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+              "@id": "https://arithmo-edge.github.io/Contest-Portal/#repository"
             }
           },
           {
+            "@type": "OfferCatalog",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#offers",
+            "name": "Ranked Arena Duel Host Plans & PAYG Packs",
+            "description": "Joining any duel is 100% Free & Unlimited; quotas apply strictly to the challenge creator/host (50 free launch duels/month prior to paid tier activation).",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "name": "Free Host Tier",
+                "price": "0.00",
+                "priceCurrency": "USD",
+                "description": "5 lifetime hosted duels (±100 ELO matchmaking, default infinite stream). Joining is always free & unlimited."
+              },
+              {
+                "@type": "Offer",
+                "name": "Plus Tier (Monthly)",
+                "price": "2.99",
+                "priceCurrency": "USD",
+                "description": "5 daily hosted duels, custom question count (10/15/20), Overtime Loop toggle, up to 4 players."
+              },
+              {
+                "@type": "Offer",
+                "name": "Pro Tier (Monthly)",
+                "price": "5.99",
+                "priceCurrency": "USD",
+                "description": "20 daily hosted duels, custom question count (5–50), Overtime Loop, custom problem ELO floor (>= host ELO), up to 6 players."
+              },
+              {
+                "@type": "Offer",
+                "name": "Singularity Tier (Monthly)",
+                "price": "12.99",
+                "priceCurrency": "USD",
+                "description": "Unlimited hosted duels and 10-player rooms with full forensic difficulty and topic control."
+              },
+              {
+                "@type": "Offer",
+                "name": "Duelist 5-Pack (Arithmo Wallet PAYG)",
+                "price": "0.99",
+                "priceCurrency": "USD",
+                "description": "5 non-expiring host duel credits."
+              },
+              {
+                "@type": "Offer",
+                "name": "Custom Arena Modifier Pass (Per Match)",
+                "price": "0.29",
+                "priceCurrency": "USD",
+                "description": "Unlocks custom question count, Overtime Loop, and difficulty floor controls for one match."
+              },
+              {
+                "@type": "Offer",
+                "name": "24-Hour Unlimited Arena & 10-Player Room Pass",
+                "price": "1.99",
+                "priceCurrency": "USD",
+                "description": "24 hours of unlimited hosted arena matches and 10-player room capacity."
+              }
+            ]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#simulator",
+            "name": "Ranked Arena Duel Matchmaking & Tier Configurator",
+            "url": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": true
+          },
+          {
             "@type": "FAQPage",
+            "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/#faq",
             "mainEntity": [
               {
                 "@type": "Question",
