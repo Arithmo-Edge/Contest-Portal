@@ -66,8 +66,66 @@
     return normalizeRoute(path);
   }
 
+  var PLATFORM_NAV_ITEMS = [
+    {
+      id: "virtual-practice",
+      label: "Virtual Practice",
+      route: "virtual-practice/",
+      desc: "Unrated archive replay & Shadow Bot timer parity",
+      icon: "archive"
+    },
+    {
+      id: "hacking",
+      label: "Hacking",
+      route: "hacking/",
+      desc: "Find the Flaw peer rooms, AI verdicts & 12h appeals",
+      icon: "hack"
+    },
+    {
+      id: "problem-setting",
+      label: "Problem Setting",
+      route: "problem-setting/",
+      desc: "Portal #10 Arithmo Forge authoring & Total + 1 audits",
+      icon: "forge"
+    },
+    {
+      id: "governance",
+      label: "Governance",
+      route: "governance/",
+      desc: "20-ELO ecosystem, QPRT-4 anti-cheat & HQ merit ladder",
+      icon: "shield"
+    }
+  ];
+
+  function renderNavPlatformIcon(iconKey) {
+    var paths = {
+      archive:
+        '<polygon points="5 3 19 12 5 21 5 3"></polygon><line x1="19" y1="5" x2="19" y2="19"></line>',
+      hack:
+        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9.5 12l2 2 3.5-4"></path>',
+      forge:
+        '<polygon points="12 2 19 7 19 17 12 22 5 17 5 7 12 2"></polygon><circle cx="12" cy="12" r="3"></circle>',
+      shield:
+        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'
+    };
+    var body = paths[iconKey] || paths.shield;
+    return (
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      body +
+      "</svg>"
+    );
+  }
+
   function isContestPage(route) {
     return String(route || "").indexOf("contest/") === 0;
+  }
+
+  function isPlatformPage(route) {
+    var r = String(route || "");
+    for (var i = 0; i < PLATFORM_NAV_ITEMS.length; i++) {
+      if (PLATFORM_NAV_ITEMS[i].route === r) return true;
+    }
+    return false;
   }
 
   function renderNavbar(activeRoute) {
@@ -77,7 +135,9 @@
     var mount = doc.getElementById("ae-navbar-mount");
     if (!mount) return;
 
+    var homeActive = activeRoute === "/";
     var contestActive = isContestPage(activeRoute);
+    var platformActive = isPlatformPage(activeRoute);
 
     var contestDropdownItems = data.contests
       .map(function (c) {
@@ -102,46 +162,72 @@
       })
       .join("");
 
-    var desktopNavItems = data.navigation
-      .map(function (item) {
-        if (item.type === "dropdown") {
-          return (
-            '<li class="ae-nav-item" id="ae-contest-nav-item">' +
-            '<button type="button" class="ae-nav-trigger' +
-            (contestActive ? " is-active" : "") +
-            '" id="ae-contest-dropdown-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ae-contest-dropdown">' +
-            "<span>" +
-            escapeHtml(item.label) +
-            "</span>" +
-            '<span class="ae-caret" aria-hidden="true">▾</span>' +
-            "</button>" +
-            '<div class="ae-dropdown" id="ae-contest-dropdown" role="menu" aria-label="Contest Modes">' +
-            '<div class="ae-dropdown-header">All 9 Contest Mechanisms</div>' +
-            '<ul class="ae-dropdown-list">' +
-            contestDropdownItems +
-            "</ul>" +
-            "</div>" +
-            "</li>"
-          );
-        }
+    var platformDropdownItems = PLATFORM_NAV_ITEMS.map(function (p) {
+      var activeClass = activeRoute === p.route ? " is-active" : "";
+      var resolvedHref = resolveRoute(p.route);
+      return (
+        '<li>' +
+        '<a class="ae-platform-link' +
+        activeClass +
+        '" href="' +
+        escapeHtml(resolvedHref) +
+        '"' +
+        (activeClass ? ' aria-current="page"' : "") +
+        ">" +
+        '<span class="ae-platform-icon" aria-hidden="true">' +
+        renderNavPlatformIcon(p.icon) +
+        "</span>" +
+        '<span class="ae-platform-body">' +
+        '<span class="ae-platform-title">' +
+        escapeHtml(p.label) +
+        "</span>" +
+        '<span class="ae-platform-desc">' +
+        escapeHtml(p.desc) +
+        "</span>" +
+        "</span>" +
+        "</a>" +
+        "</li>"
+      );
+    }).join("");
 
-        var isActive = activeRoute === item.route;
-        var navHref = item.route === "/" ? resolveRoute("") : resolveRoute(item.route);
-        return (
-          '<li class="ae-nav-item">' +
-          '<a class="ae-nav-link' +
-          (isActive ? " is-active" : "") +
-          '" href="' +
-          escapeHtml(navHref) +
-          '"' +
-          (isActive ? ' aria-current="page"' : "") +
-          ">" +
-          escapeHtml(item.label) +
-          "</a>" +
-          "</li>"
-        );
-      })
-      .join("");
+    var desktopNavItems =
+      '<li class="ae-nav-item">' +
+      '<a class="ae-nav-link' +
+      (homeActive ? " is-active" : "") +
+      '" href="' +
+      escapeHtml(resolveRoute("")) +
+      '"' +
+      (homeActive ? ' aria-current="page"' : "") +
+      ">Home</a>" +
+      "</li>" +
+      '<li class="ae-nav-item" data-dropdown="contests" id="ae-contest-nav-item">' +
+      '<button type="button" class="ae-nav-trigger' +
+      (contestActive ? " is-active" : "") +
+      '" id="ae-contest-dropdown-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ae-contest-dropdown">' +
+      "<span>Contests</span>" +
+      '<span class="ae-caret" aria-hidden="true">▾</span>' +
+      "</button>" +
+      '<div class="ae-dropdown ae-dropdown--contests" id="ae-contest-dropdown" role="menu" aria-label="Contest Modes">' +
+      '<div class="ae-dropdown-header">All 9 Contest Mechanisms</div>' +
+      '<ul class="ae-dropdown-list">' +
+      contestDropdownItems +
+      "</ul>" +
+      "</div>" +
+      "</li>" +
+      '<li class="ae-nav-item" data-dropdown="platform" id="ae-platform-nav-item">' +
+      '<button type="button" class="ae-nav-trigger' +
+      (platformActive ? " is-active" : "") +
+      '" id="ae-platform-dropdown-btn" aria-haspopup="true" aria-expanded="false" aria-controls="ae-platform-dropdown">' +
+      "<span>Platform</span>" +
+      '<span class="ae-caret" aria-hidden="true">▾</span>' +
+      "</button>" +
+      '<div class="ae-dropdown ae-dropdown--platform" id="ae-platform-dropdown" role="menu" aria-label="Platform Subsystems">' +
+      '<div class="ae-dropdown-header">Arena &amp; Forge Subsystems</div>' +
+      '<ul class="ae-dropdown-list">' +
+      platformDropdownItems +
+      "</ul>" +
+      "</div>" +
+      "</li>";
 
     var mobileContestLinks = data.contests
       .map(function (c) {
@@ -164,45 +250,60 @@
       })
       .join("");
 
-    var mobileNavHtml = data.navigation
-      .map(function (item) {
-        if (item.type === "dropdown") {
-          var expandedByDefault = contestActive ? "true" : "false";
-          return (
-            "<li>" +
-            '<button type="button" class="ae-mobile-accordion-trigger' +
-            (contestActive ? " is-active is-expanded" : "") +
-            '" id="ae-mobile-contest-btn" aria-expanded="' +
-            expandedByDefault +
-            '" aria-controls="ae-mobile-contest-list">' +
-            "<span>" +
-            escapeHtml(item.label) +
-            " (01–09)</span>" +
-            '<span class="ae-mobile-caret" aria-hidden="true">▾</span>' +
-            "</button>" +
-            '<ul class="ae-mobile-sublist' +
-            (contestActive ? " is-open" : "") +
-            '" id="ae-mobile-contest-list">' +
-            mobileContestLinks +
-            "</ul>" +
-            "</li>"
-          );
-        }
-        var isActive = activeRoute === item.route;
-        var mobileHref = item.route === "/" ? resolveRoute("") : resolveRoute(item.route);
-        return (
-          "<li>" +
-          '<a class="ae-mobile-link' +
-          (isActive ? " is-active" : "") +
-          '" href="' +
-          escapeHtml(mobileHref) +
-          '">' +
-          escapeHtml(item.label) +
-          "</a>" +
-          "</li>"
-        );
-      })
-      .join("");
+    var mobilePlatformLinks = PLATFORM_NAV_ITEMS.map(function (p) {
+      var activeClass = activeRoute === p.route ? " is-active" : "";
+      var resolvedHref = resolveRoute(p.route);
+      return (
+        '<li><a class="ae-mobile-sublink' +
+        activeClass +
+        '" href="' +
+        escapeHtml(resolvedHref) +
+        '">' +
+        "<span>" +
+        escapeHtml(p.label) +
+        "</span>" +
+        "</a></li>"
+      );
+    }).join("");
+
+    var mobileNavHtml =
+      "<li>" +
+      '<a class="ae-mobile-link' +
+      (homeActive ? " is-active" : "") +
+      '" href="' +
+      escapeHtml(resolveRoute("")) +
+      '">Home</a>' +
+      "</li>" +
+      "<li>" +
+      '<button type="button" class="ae-mobile-accordion-trigger' +
+      (contestActive ? " is-active is-expanded" : "") +
+      '" id="ae-mobile-contest-btn" aria-expanded="' +
+      (contestActive ? "true" : "false") +
+      '" aria-controls="ae-mobile-contest-list">' +
+      "<span>Contests (01–09)</span>" +
+      '<span class="ae-mobile-caret" aria-hidden="true">▾</span>' +
+      "</button>" +
+      '<ul class="ae-mobile-sublist' +
+      (contestActive ? " is-open" : "") +
+      '" id="ae-mobile-contest-list">' +
+      mobileContestLinks +
+      "</ul>" +
+      "</li>" +
+      "<li>" +
+      '<button type="button" class="ae-mobile-accordion-trigger' +
+      (platformActive ? " is-active is-expanded" : "") +
+      '" id="ae-mobile-platform-btn" aria-expanded="' +
+      (platformActive ? "true" : "false") +
+      '" aria-controls="ae-mobile-platform-list">' +
+      "<span>Platform</span>" +
+      '<span class="ae-mobile-caret" aria-hidden="true">▾</span>' +
+      "</button>" +
+      '<ul class="ae-mobile-sublist' +
+      (platformActive ? " is-open" : "") +
+      '" id="ae-mobile-platform-list">' +
+      mobilePlatformLinks +
+      "</ul>" +
+      "</li>";
 
     var isMac =
       global.navigator &&
@@ -224,9 +325,7 @@
       '<circle cx="16" cy="16" r="2.2" fill="#00ff88"/>' +
       "</svg>" +
       "</span>" +
-      "<span>" +
-      escapeHtml(data.meta.brandShort) +
-      "</span>" +
+      "<span>ARITHMO-EDGE</span>" +
       "</a>" +
       '<nav aria-label="Primary Navigation">' +
       '<ul class="ae-nav">' +
@@ -258,22 +357,37 @@
   }
 
   function bindNavbarInteractions() {
-    var navItem = doc.getElementById("ae-contest-nav-item");
-    var trigger = doc.getElementById("ae-contest-dropdown-btn");
+    var dropdownItems = doc.querySelectorAll(".ae-nav-item[data-dropdown]");
     var mobileBtn = doc.getElementById("ae-mobile-menu-btn");
     var mobileDrawer = doc.getElementById("ae-mobile-drawer");
-    var mobileAccordionBtn = doc.getElementById("ae-mobile-contest-btn");
+    var mobileContestBtn = doc.getElementById("ae-mobile-contest-btn");
     var mobileContestList = doc.getElementById("ae-mobile-contest-list");
+    var mobilePlatformBtn = doc.getElementById("ae-mobile-platform-btn");
+    var mobilePlatformList = doc.getElementById("ae-mobile-platform-list");
     var hoverTimer = null;
 
     function supportsHoverPointer() {
       return Boolean(global.matchMedia && global.matchMedia("(hover: hover) and (pointer: fine)").matches);
     }
 
-    function setDropdown(open) {
-      if (!navItem || !trigger) return;
-      navItem.classList.toggle("is-open", open);
-      trigger.setAttribute("aria-expanded", open ? "true" : "false");
+    function closeAllDropdowns(exceptItem) {
+      for (var i = 0; i < dropdownItems.length; i++) {
+        var item = dropdownItems[i];
+        if (exceptItem && item === exceptItem) continue;
+        item.classList.remove("is-open");
+        var btn = item.querySelector(".ae-nav-trigger");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function setDropdown(item, open) {
+      if (!item) return;
+      var trigger = item.querySelector(".ae-nav-trigger");
+      if (open) {
+        closeAllDropdowns(item);
+      }
+      item.classList.toggle("is-open", open);
+      if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
     }
 
     function setMobileDrawer(open) {
@@ -287,46 +401,53 @@
       }
     }
 
-    function setMobileAccordion(expanded) {
-      if (!mobileAccordionBtn || !mobileContestList) return;
-      mobileAccordionBtn.classList.toggle("is-expanded", expanded);
-      mobileAccordionBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
-      mobileContestList.classList.toggle("is-open", expanded);
-    }
-
-    if (navItem && trigger) {
-      navItem.addEventListener("mouseenter", function () {
-        if (!supportsHoverPointer()) return;
-        clearTimeout(hoverTimer);
-        setDropdown(true);
-      });
-
-      navItem.addEventListener("mouseleave", function () {
-        if (!supportsHoverPointer()) return;
-        hoverTimer = setTimeout(function () {
-          setDropdown(false);
-        }, 120);
-      });
-
-      trigger.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var isOpen = navItem.classList.contains("is-open");
-        setDropdown(!isOpen);
-      });
-
-      doc.addEventListener("click", function (e) {
-        if (!navItem.contains(e.target)) {
-          setDropdown(false);
-        }
+    function bindMobileAccordion(btn, list) {
+      if (!btn || !list) return;
+      btn.addEventListener("click", function () {
+        var expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.classList.toggle("is-expanded", !expanded);
+        btn.setAttribute("aria-expanded", !expanded ? "true" : "false");
+        list.classList.toggle("is-open", !expanded);
       });
     }
 
-    if (mobileAccordionBtn && mobileContestList) {
-      mobileAccordionBtn.addEventListener("click", function () {
-        var expanded = mobileAccordionBtn.getAttribute("aria-expanded") === "true";
-        setMobileAccordion(!expanded);
-      });
+    for (var d = 0; d < dropdownItems.length; d++) {
+      (function (item) {
+        var trigger = item.querySelector(".ae-nav-trigger");
+        if (!trigger) return;
+
+        item.addEventListener("mouseenter", function () {
+          if (!supportsHoverPointer()) return;
+          clearTimeout(hoverTimer);
+          setDropdown(item, true);
+        });
+
+        item.addEventListener("mouseleave", function () {
+          if (!supportsHoverPointer()) return;
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(function () {
+            setDropdown(item, false);
+          }, 120);
+        });
+
+        trigger.addEventListener("click", function (e) {
+          e.stopPropagation();
+          clearTimeout(hoverTimer);
+          var isOpen = item.classList.contains("is-open");
+          setDropdown(item, !isOpen);
+        });
+      })(dropdownItems[d]);
     }
+
+    doc.addEventListener("click", function (e) {
+      for (var i = 0; i < dropdownItems.length; i++) {
+        if (dropdownItems[i].contains(e.target)) return;
+      }
+      closeAllDropdowns();
+    });
+
+    bindMobileAccordion(mobileContestBtn, mobileContestList);
+    bindMobileAccordion(mobilePlatformBtn, mobilePlatformList);
 
     if (mobileBtn && mobileDrawer) {
       mobileBtn.addEventListener("click", function () {
@@ -344,7 +465,7 @@
 
     doc.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
-        setDropdown(false);
+        closeAllDropdowns();
         if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
           setMobileDrawer(false);
           if (mobileBtn) mobileBtn.focus();
@@ -375,16 +496,24 @@
     })[0];
 
     if (contestMatch) {
-      trail.push({ label: "Contest", href: resolveRoute("#contest-directory") });
+      trail.push({ label: "Contests", href: resolveRoute("#contest-directory") });
       trail.push({ label: contestMatch.navLabel, href: null });
     } else {
-      var navMatch = data.navigation.filter(function (n) {
-        return n.route === activeRoute;
+      var platformMatch = PLATFORM_NAV_ITEMS.filter(function (p) {
+        return p.route === activeRoute;
       })[0];
-      trail.push({
-        label: navMatch ? navMatch.label : doc.title,
-        href: null
-      });
+      if (platformMatch) {
+        trail.push({ label: "Platform", href: resolveRoute("#rulebook-pillars") });
+        trail.push({ label: platformMatch.label, href: null });
+      } else {
+        var navMatch = data.navigation.filter(function (n) {
+          return n.route === activeRoute;
+        })[0];
+        trail.push({
+          label: navMatch ? navMatch.label : doc.title,
+          href: null
+        });
+      }
     }
 
     var itemsHtml = trail
