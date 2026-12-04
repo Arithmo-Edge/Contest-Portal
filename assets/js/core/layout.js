@@ -928,6 +928,17 @@
       var item = trigger.closest(".ae-faq-item");
       if (!item) return;
       var willOpen = !item.classList.contains("is-open");
+      if (willOpen) {
+        var list = item.closest(".ae-faq-list") || doc;
+        var openSiblings = list.querySelectorAll(".ae-faq-item.is-open");
+        for (var i = 0; i < openSiblings.length; i++) {
+          var sib = openSiblings[i];
+          if (sib === item) continue;
+          sib.classList.remove("is-open");
+          var sibTrigger = sib.querySelector(".ae-faq-trigger");
+          if (sibTrigger) sibTrigger.setAttribute("aria-expanded", "false");
+        }
+      }
       item.classList.toggle("is-open", willOpen);
       trigger.setAttribute("aria-expanded", willOpen ? "true" : "false");
     });

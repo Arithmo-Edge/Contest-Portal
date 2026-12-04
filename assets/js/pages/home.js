@@ -111,7 +111,7 @@
       "</div>" +
       global.AE_RENDER.renderHeroSpecPanel({
         kicker: "System Architecture Snapshot",
-        title: "Arena &amp; Forge Structure",
+        title: "Arena & Forge Structure",
         ariaLabel: "Platform Architecture Summary",
         badge: "CANONICAL SPEC",
         rows: [
@@ -120,7 +120,7 @@
           { label: "Rating Architecture", value: "20-ELO Ecosystem", accent: "cyan" },
           { label: "Mon–Thu Cadence", value: "Domain Rounds (#01–#04)" },
           { label: "Friday Flagship", value: "Guaranteed Mixed (#05)", accent: "violet" },
-          { label: "Sunday / Saturday", value: "Mega / Rest &amp; Seasonal", accent: "amber" }
+          { label: "Sunday / Saturday", value: "Mega / Rest & Seasonal", accent: "amber" }
         ]
       }) +
       "</div>" +

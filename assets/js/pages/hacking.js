@@ -155,7 +155,7 @@
       "</div>" +
       global.AE_RENDER.renderHeroSpecPanel({
         kicker: "Protocol Architecture",
-        title: "Find the Flaw &amp; Appeals Summary",
+        title: "Find the Flaw & Appeals Summary",
         ariaLabel: "Hacking and Appeals Blueprint",
         badge: "SUBSYSTEM",
         rows: [

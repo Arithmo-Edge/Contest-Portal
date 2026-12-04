@@ -115,7 +115,7 @@
           { label: "Divisions / Segments", value: "Zero Segments (Single Open Field)" },
           { label: "Elimination Format", value: "50% Halving (128 -> 64 -> 32 -> 16 -> 8 -> 4)", accent: "violet" },
           { label: "ELO Integration", value: "Direct Overall All-Rounder Updates" },
-          { label: "Prizes &amp; Prestige", value: "Finalist Medal (128) · PDF Certs (Top 8)" }
+          { label: "Prizes & Prestige", value: "Finalist Medal (128) · PDF Certs (Top 8)" }
         ]
       }) +
       "</div>" +
@@ -192,8 +192,9 @@
       })
       .join("");
 
+    var wcDiagrams = ["bracket-mini", "radial-gauge", "elo-bars", "network-nodes", "tier-pyramid", "curve-mini"];
     var stageCards = spec.eliminationStages
-      .map(function (st) {
+      .map(function (st, idx) {
         var accent = st.round >= 4 ? "amber" : "green";
         return (
           '<article class="ae-elo-card">' +
@@ -210,7 +211,7 @@
           '<div class="mono" style="font-size: 0.8rem; color: var(--text-primary);">' +
           global.AE_RENDER.esc(st.advancementText + " · " + st.rewardMilestone) +
           "</div>" +
-          global.AE_RENDER.renderCardMiniDiagram("bracket-mini", accent) +
+          global.AE_RENDER.renderCardMiniDiagram(wcDiagrams[idx % wcDiagrams.length], accent) +
           "</article>"
         );
       })

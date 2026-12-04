@@ -90,7 +90,7 @@
       "</div>" +
       global.AE_RENDER.renderHeroSpecPanel({
         kicker: "Archive Replay Specifications",
-        title: "Unrated Simulation &amp; Unseen Sync",
+        title: "Unrated Simulation & Unseen Sync",
         ariaLabel: "Virtual Practice Architecture",
         badge: "PORTAL #13",
         rows: [
@@ -98,7 +98,7 @@
           { label: "Core Archives", value: "General · Expert · Sunday Mega" },
           { label: "Duel Unseen Filter", value: "Portal #13 Seen-Flag Sync", accent: "violet" },
           { label: "Bot Pacing Sync", value: "Shadow Bot Gauntlet Overlay" },
-          { label: "Access Model", value: "Platform Tiers &amp; PAYG Passes", accent: "amber" }
+          { label: "Access Model", value: "Platform Tiers & PAYG Passes", accent: "amber" }
         ]
       }) +
       "</div>" +

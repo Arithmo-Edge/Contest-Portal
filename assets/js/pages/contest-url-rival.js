@@ -121,7 +121,7 @@
         rows: [
           { label: "Invite Acceptance Window", value: "15 Minutes (1h w/ PAYG Pass)", accent: "cyan" },
           { label: "Unaccepted Link Expiry", value: "0 Quota / 0 Tokens Deducted", accent: "amber" },
-          { label: "Room Size &amp; Durations", value: "2–10 Friends · 1–120 Mins" },
+          { label: "Room Size & Durations", value: "2–10 Friends · 1–120 Mins" },
           { label: "Default Rating State", value: "Unrated (Consent Rated Opt-In)" },
           { label: "Free Tier Host Quota", value: "5 Direct Challenges / Month", accent: "violet" },
           { label: "Joining Invited Friends", value: "100% Free Always" }
@@ -193,6 +193,7 @@
       })
       .join("");
 
+    var rivalDiagrams = ["network-nodes", "payg-pass", "split-ratio"];
     var paygCards = spec.paygPacks
       .map(function (p, idx) {
         var accent = idx === 0 ? "green" : idx === 1 ? "cyan" : "amber";
@@ -213,7 +214,7 @@
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.rule) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("payg-pass", accent) +
+          global.AE_RENDER.renderCardMiniDiagram(rivalDiagrams[idx % rivalDiagrams.length], accent) +
           "</article>"
         );
       })

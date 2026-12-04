@@ -154,7 +154,7 @@
         rows: [
           { label: "Verification Gate", value: "Pop-Up KYB Verification", accent: "cyan" },
           { label: "Dual-Handle Routing", value: "@username / @username-academyname" },
-          { label: "Lockout Engine", value: "Fastest 1st-Attempt Claims &amp; Locks", accent: "violet" },
+          { label: "Lockout Engine", value: "Fastest 1st-Attempt Claims & Locks", accent: "violet" },
           { label: "Member ELO Spillover", value: "50% All-Rounder · 10% Contribution", accent: "amber" },
           { label: "Custom Host Setting", value: "$2.00 Fee (Saturdays · COI Lock)" },
           { label: "Internal Contest Archive", value: "Auto-Feed -> Portal #13 Database" }
@@ -208,6 +208,7 @@
   }
 
   function renderDivisionsSection(spec) {
+    var divDiagrams = ["tier-pyramid", "elo-bars", "radar-matrix"];
     var divCards = spec.divisions
       .map(function (d, idx) {
         var accent = idx === 0 ? "cyan" : idx === 1 ? "violet" : "amber";
@@ -227,7 +228,7 @@
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(d.detail) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("elo-bars", accent) +
+          global.AE_RENDER.renderCardMiniDiagram(divDiagrams[idx % divDiagrams.length], accent) +
           "</article>"
         );
       })
@@ -291,6 +292,7 @@
   }
 
   function renderEloAndGovernanceSection(spec) {
+    var eloSystemDiagrams = ["network-nodes", "radial-gauge"];
     var eloCards = spec.eloSystem
       .map(function (e, idx) {
         var accent = idx === 0 ? "ae-accent-cyan" : "ae-accent-amber";
@@ -311,7 +313,7 @@
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(e.detail) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("curve-mini", col) +
+          global.AE_RENDER.renderCardMiniDiagram(eloSystemDiagrams[idx % eloSystemDiagrams.length], col) +
           "</article>"
         );
       })
