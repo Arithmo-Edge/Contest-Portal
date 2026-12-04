@@ -1,0 +1,134 @@
+name: CI Integrity & Build Audit
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript & ESLint check
+        run: npm run lint
+
+      - name: Audit 14 subfolder HTML routes, JSON-LD, favicons, JS syntax, and sitemap
+        run: |
+          node -e '
+          const fs = require("fs");
+          const path = require("path");
+          const { execFileSync } = require("child_process");
+
+          const routes = [
+            { html: "index.html", rootPath: "./", assetPrefix: "", dataPage: "home", script: "assets/js/pages/home.js", loc: "https://arithmo-edge.github.io/Contest-Portal/" },
+            { html: "contest/general/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/general/", script: "assets/js/pages/contest-general.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/general/" },
+            { html: "contest/expert/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/expert/", script: "assets/js/pages/contest-expert.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/expert/" },
+            { html: "contest/sunday-mega/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/sunday-mega/", script: "assets/js/pages/contest-sunday-mega.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/sunday-mega/" },
+            { html: "contest/ranked-duel/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/ranked-duel/", script: "assets/js/pages/contest-ranked-duel.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/" },
+            { html: "contest/url-rival/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/url-rival/", script: "assets/js/pages/contest-url-rival.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/" },
+            { html: "contest/shadow-bot/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/shadow-bot/", script: "assets/js/pages/contest-shadow-bot.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/shadow-bot/" },
+            { html: "contest/championships/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/championships/", script: "assets/js/pages/contest-championships.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/championships/" },
+            { html: "contest/academy-clashes/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/academy-clashes/", script: "assets/js/pages/contest-academy-clashes.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/" },
+            { html: "contest/world-cup/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/world-cup/", script: "assets/js/pages/contest-world-cup.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/" },
+            { html: "virtual-practice/index.html", rootPath: "../", assetPrefix: "../", dataPage: "virtual-practice/", script: "assets/js/pages/virtual-practice.js", loc: "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/" },
+            { html: "hacking/index.html", rootPath: "../", assetPrefix: "../", dataPage: "hacking/", script: "assets/js/pages/hacking.js", loc: "https://arithmo-edge.github.io/Contest-Portal/hacking/" },
+            { html: "problem-setting/index.html", rootPath: "../", assetPrefix: "../", dataPage: "problem-setting/", script: "assets/js/pages/problem-setting.js", loc: "https://arithmo-edge.github.io/Contest-Portal/problem-setting/" },
+            { html: "governance/index.html", rootPath: "../", assetPrefix: "../", dataPage: "governance/", script: "assets/js/pages/governance.js", loc: "https://arithmo-edge.github.io/Contest-Portal/governance/" }
+          ];
+
+          if (!fs.existsSync("assets/img/favicon.svg")) {
+            throw new Error("Missing assets/img/favicon.svg");
+          }
+
+          const sitemap = fs.readFileSync("sitemap.xml", "utf-8");
+
+          for (const r of routes) {
+            if (!fs.existsSync(r.html)) {
+              throw new Error("Missing route file: " + r.html);
+            }
+            const html = fs.readFileSync(r.html, "utf-8");
+            if (!html.includes(`name="root-path" content="${r.rootPath}"`)) {
+              throw new Error(`Invalid root-path meta in ${r.html}`);
+            }
+            if (!html.includes(`data-page="${r.dataPage}"`)) {
+              throw new Error(`Invalid data-page in ${r.html}`);
+            }
+            const expectedScript = `${r.assetPrefix}${r.script}`;
+            if (!html.includes(`src="${expectedScript}"`)) {
+              throw new Error(`Missing page script ${expectedScript} in ${r.html}`);
+            }
+            if (r.dataPage !== "home" && html.includes("pages/home.js")) {
+              throw new Error(`Subpage ${r.html} must not reference pages/home.js`);
+            }
+            const expectedFavicon = `${r.assetPrefix}assets/img/favicon.svg`;
+            if (!html.includes(`href="${expectedFavicon}"`)) {
+              throw new Error(`Missing favicon link ${expectedFavicon} in ${r.html}`);
+            }
+            if (!sitemap.includes(`<loc>${r.loc}</loc>`)) {
+              throw new Error(`Missing canonical URL ${r.loc} in sitemap.xml`);
+            }
+
+            const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+            if (ldMatches.length === 0) {
+              throw new Error(`No JSON-LD found in ${r.html}`);
+            }
+            for (const m of ldMatches) {
+              JSON.parse(m[1]);
+            }
+
+            const staleHtmlLinks = html.match(/(?:href|src)="[^"]*\.html(?:#[^"]*)?"/g) || [];
+            if (staleHtmlLinks.length > 0) {
+              throw new Error(`Stale .html references in ${r.html}: ${staleHtmlLinks.join(", ")}`);
+            }
+          }
+
+          function walkJs(dir) {
+            let files = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, entry.name);
+              if (entry.isDirectory()) files = files.concat(walkJs(p));
+              else if (entry.name.endsWith(".js")) files.push(p);
+            }
+            return files;
+          }
+
+          for (const jsFile of walkJs("assets/js")) {
+            execFileSync("node", ["--check", jsFile], { stdio: "inherit" });
+            const content = fs.readFileSync(jsFile, "utf-8");
+            const cleaned = content
+              .replace(/=== "index\.html"/g, "")
+              .replace(/\/index\\\.html\$\/i?/g, "");
+            const badRefs = cleaned.match(/[a-z0-9-]+\.html/gi) || [];
+            if (badRefs.length > 0) {
+              throw new Error(`Stale .html string in ${jsFile}: ${badRefs.join(", ")}`);
+            }
+          }
+
+          console.log("All 14 routes, favicons, JSON-LD blocks, JS files, and sitemap verified.");
+          '
+
+      - name: Production build & output check
+        run: |
+          npm run build
+          test -f dist/index.html
+          test -f dist/assets/img/favicon.svg
+          test -f dist/assets/css/theme.css
+          test -f dist/contest/general/index.html
+          test -f dist/governance/index.html
+          test -f dist/sitemap.xml

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arithmo-edge.github.io/Contest-Portal/sitemap.xml

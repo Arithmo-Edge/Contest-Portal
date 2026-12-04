@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="root-path" content="../../" />
+    <title>01. General Mode — Velocity &amp; Sequential Arena | Arithmo-Edge</title>
+    <meta
+      name="description"
+      content="Official rulebook for Arithmo-Edge 01. General Mode: 4 rated segments (Initiate to Finalist), zero-dashboard sequential UI, +10/+5 dual-mode scoring, conditional overtime, +30s server increment, and 3-strike security."
+    />
+    <meta
+      name="keywords"
+      content="Arithmo-Edge General Mode, Velocity Sequential Arena, Initiate 1199 ELO, Contender 1799 ELO, Advanced 2399 ELO, Finalist Unlimited ELO, +30s increment, 3-strike tab switch security, Olympiad Edge"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
+    <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/general/" />
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
+    <meta property="og:title" content="01. General Mode — Velocity &amp; Sequential Arena | Arithmo-Edge" />
+    <meta
+      property="og:description"
+      content="100% Free high-speed sequential computational arena across 5 Core Arenas (#01–#05) with 4 rated segments, conditional second-chance overtime, +30s clock increment, and T+30m to T+3h ELO settlement."
+    />
+    <meta property="og:url" content="https://arithmo-edge.github.io/Contest-Portal/contest/general/" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://arithmo-edge.github.io/Contest-Portal/contest/general/" />
+    <meta name="twitter:title" content="01. General Mode — Velocity &amp; Sequential Arena | Arithmo-Edge" />
+    <meta
+      name="twitter:description"
+      content="Complete specification and interactive simulator for Arithmo-Edge 01. General Mode across Initiate, Contender, Advanced, and Finalist segments."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://arithmo-edge.github.io/Contest-Portal/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Contest",
+                "item": "https://arithmo-edge.github.io/Contest-Portal/#contest-directory"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "01. General Mode",
+                "item": "https://arithmo-edge.github.io/Contest-Portal/contest/general/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "01. General Mode — Velocity & Sequential Arena",
+            "description": "Technical specification for Arithmo-Edge 01. General Mode covering the 5 Core Arenas (#01-#05), 4 rated upper-capped segments, dual-mode numeric and MCQ scoring, conditional overtime loop, +30s server increment, 3-strike tab-switch security, and T+30m to T+3h General ELO settlement.",
+            "author": [
+              {
+                "@type": "Person",
+                "name": "Rayaan Tasnim",
+                "alternateName": "@rayaantasnim"
+              },
+              {
+                "@type": "Person",
+                "name": "Jalees Habib",
+                "alternateName": "@jaleeshabib"
+              }
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Olympiad Edge"
+            },
+            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/general/",
+            "sameAs": [
+              "https://github.com/Arithmo-Edge/Contest-Portal"
+            ],
+            "isBasedOn": {
+              "@type": "SoftwareSourceCode",
+              "name": "Arithmo-Edge Contest Portal Repository",
+              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
+              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are the 4 rated segments in Arithmo-Edge General Mode?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "General Mode operates 4 Codeforces-Div style upper-capped segments: Segment 1 Initiate (Max Cap 1199 ELO, 25 Questions, 30 Minutes), Segment 2 Contender (Max Cap 1799 ELO, 20 Questions, 35 Minutes), Segment 3 Advanced (Max Cap 2399 ELO, 18 Questions, 45 Minutes), and Segment 4 Finalist (Unlimited ELO, 15 Questions, 60 Minutes)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does scoring, MCQ unlock, and the Second-Chance Overtime Loop work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "On the 1st Chance (Main Sequence), a direct numeric answer awards +10 points and unlocking 4-option MCQ mode awards +5 points. A wrong submission gives 0 points plus a Codeforces-style Time Penalty and grants 1 Overtime Attempt (2 max total attempts). Skipping on the 1st chance incurs the same Time Penalty and grants 2 Overtime Attempts (3 max total attempts). The Second-Chance Overtime Loop only triggers if time remains on the main clock after finishing all initial questions (+5 points numeric / +2.5 points MCQ on overtime solve). Finishing all questions and overtime attempts early ends the contest immediately."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is there a +30s clock increment on every submission?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Because submissions are verified server-side, competitors receive a chess-style +30 second clock increment upon every submission so server verification latency never penalizes them, while scores update rapidly on the Live Public Standings board."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens under the 3-Strike Tab-Switch Security system?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Strike 1 issues an Official Warning. Strike 2 deducts a -2 points penalty. Strike 3 triggers automatic forced submission ('paper taken away') and immediate contest termination."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do post-contest appeals and General ELO settlement work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No appeals are allowed during the live round. A 3-hour Answer-Key and Ambiguity Appeal window opens immediately after the contest (T+0 to T+3h); if Gemini/SymPy AI and the HQ Team verify an incorrect key or valid alternative answer, all competitors who submitted that valid answer receive full retroactive credit. Isolated General ELO (starting at 200) settles gradually from T+30m to T+3h using final standing and System Expectation (Arena ELO + Overall All-Rounder ELO for single arenas #01-#04, or Overall All-Rounder + Championship ELO for Mixed #05, plus last 6 performance form). Top 3 finishers earn permanent stacking profile medals (xN)."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-page="contest/general/">
+    <div id="ae-navbar-mount"></div>
+    <div id="ae-breadcrumb-mount"></div>
+
+    <main id="contest-general-app"></main>
+
+    <noscript>
+      <section class="ae-noscript" aria-label="01. General Mode Rulebook Summary">
+        <h1>01. General Mode — Velocity &amp; Sequential Arena</h1>
+        <p>
+          100% Free high-speed sequential computational arena across the 5 Core Arenas (#01 Number Theory,
+          #02 Algebra, #03 Geometry, #04 Combinatorics &amp; Permutation, #05 Mixed Mathematical Olympiad).
+          Zero-dashboard interface with one-by-one sequential questions, native touch numpad, Zen Focus Mode,
+          strict hindsight lock (no going back), and deterministic numeric/integer answers only (no proof uploads,
+          no peer-hacking phase).
+        </p>
+        <h2>4 Rated Upper-Capped Segments</h2>
+        <ul>
+          <li>Segment 1 — Initiate: Max Cap 1199 ELO | 25 Questions | 30 Minutes</li>
+          <li>Segment 2 — Contender: Max Cap 1799 ELO | 20 Questions | 35 Minutes</li>
+          <li>Segment 3 — Advanced: Max Cap 2399 ELO | 18 Questions | 45 Minutes</li>
+          <li>Segment 4 — Finalist: Unlimited ELO | 15 Questions | 60 Minutes</li>
+        </ul>
+        <h2>Scoring, Dual-Mode MCQ &amp; Conditional Overtime</h2>
+        <ul>
+          <li>1st Chance (Main Sequence): +10 points direct numeric answer; +5 points (halved) if 4-option MCQ mode is unlocked.</li>
+          <li>Wrong Answer: 0 points + Codeforces-style Time Penalty, grants 1 Overtime Attempt (2 max total attempts).</li>
+          <li>Skip (1st Chance): Same Codeforces-style Time Penalty, grants 2 Overtime Attempts (3 max total attempts).</li>
+          <li>Second-Chance Overtime Loop: Triggers ONLY if time remains on the main clock after finishing all initial questions (+5 points numeric / +2.5 points MCQ on overtime solve). Finishing all questions and overtime attempts early ends the contest immediately.</li>
+        </ul>
+        <h2>Clock Increment, 3-Strike Security &amp; ELO Settlement</h2>
+        <ul>
+          <li>Chess-style +30 second clock increment upon every submission for server verification, updating Live Public Standings.</li>
+          <li>3-Strike Tab-Switch Security: Strike 1 = Official Warning; Strike 2 = -2 points penalty; Strike 3 = Automatic forced submission and immediate contest termination.</li>
+          <li>Registration open until 30 seconds before start (Rated or Unrated toggle).</li>
+          <li>3-hour post-contest Answer-Key &amp; Ambiguity Appeal window (T+0 to T+3h) verified by Gemini/SymPy AI + HQ Team with retroactive credit to all valid solvers.</li>
+          <li>Isolated General ELO (starting at 200) settles from T+30m to T+3h using final standing and System Expectation (Arena ELO + Overall All-Rounder ELO for #01–#04, or Overall All-Rounder + Championship ELO for Mixed #05, plus last 6 performance form). Top 3 earn permanent stacking profile medals (×N).</li>
+        </ul>
+      </section>
+    </noscript>
+
+    <div id="ae-footer-mount"></div>
+
+    <script defer src="../../assets/js/core/data.js"></script>
+    <script defer src="../../assets/js/core/layout.js"></script>
+    <script defer src="../../assets/js/core/render.js"></script>
+    <script defer src="../../assets/js/core/command-palette.js"></script>
+    <script defer src="../../assets/js/pages/contest-general.js"></script>
+  </body>
+</html>

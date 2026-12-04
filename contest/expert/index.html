@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="root-path" content="../../" />
+    <title>02. Expert Mode — Deductive Proof Arena | Arithmo-Edge</title>
+    <meta
+      name="description"
+      content="Official rulebook for Arithmo-Edge 02. Expert Mode: Olympiad-grade deductive proof arena across 4 rated segments (Apprentice to Apex), 10-50 pt 0-7 rubric scoring, attempt decay, Room-based Find the Flaw hacking, and T+12h settlement."
+    />
+    <meta
+      name="keywords"
+      content="Arithmo-Edge Expert Mode, Deductive Proof Arena, Apprentice 1199 ELO, Intermediate 1799 ELO, Vanguard 2399 ELO, Apex Unlimited ELO, ProofGrader AI, SymPy, Room Hacking, Prime Sovereign, Olympiad Edge"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Olympiad Edge — Rayaan Tasnim (@rayaantasnim) &amp; Jalees Habib (@jaleeshabib)" />
+    <link rel="canonical" href="https://arithmo-edge.github.io/Contest-Portal/contest/expert/" />
+
+    <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg" />
+    <link rel="apple-touch-icon" href="../../assets/img/favicon.svg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Arithmo-Edge · Arena &amp; Forge" />
+    <meta property="og:title" content="02. Expert Mode — Deductive Proof Arena | Arithmo-Edge" />
+    <meta
+      property="og:description"
+      content="100% Free Olympiad deductive proof arena with GeoGebra studio, LaTeX/handwritten rolling Last-6 watermark proofs, 0-7 IMO rubric grading, Room-based hacking, and T+12h Expert ELO settlement."
+    />
+    <meta property="og:url" content="https://arithmo-edge.github.io/Contest-Portal/contest/expert/" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://arithmo-edge.github.io/Contest-Portal/contest/expert/" />
+    <meta name="twitter:title" content="02. Expert Mode — Deductive Proof Arena | Arithmo-Edge" />
+    <meta
+      name="twitter:description"
+      content="Explore 02. Expert Mode: 4 rated proof segments, 5-min Contract Lock, 10-50 pt scoring with attempt decay, 5-level tie-breakers, and Room-based Hacking."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://arithmo-edge.github.io/Contest-Portal/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Contest",
+                "item": "https://arithmo-edge.github.io/Contest-Portal/#contest-directory"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "02. Expert Mode",
+                "item": "https://arithmo-edge.github.io/Contest-Portal/contest/expert/"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "02. Expert Mode — Deductive Proof Arena",
+            "description": "Complete specification for Arithmo-Edge 02. Expert Mode covering the 3-column Olympiad workspace, 4 upper-capped proof segments, 5-minute Contest Contract and 1-minute late-entry lock, Checkpoints, 10-50 pt 0-7 rubric scoring with attempt decay, rolling Last-6 ink watermark, 5-level tie-breakers, Room-based Find the Flaw hacking (T+0 to T+6h), Server Grading (T+6h to T+12h), Dual Appeals, Supreme Accountability, and Expert ELO settlement.",
+            "author": [
+              {
+                "@type": "Person",
+                "name": "Rayaan Tasnim",
+                "alternateName": "@rayaantasnim"
+              },
+              {
+                "@type": "Person",
+                "name": "Jalees Habib",
+                "alternateName": "@jaleeshabib"
+              }
+            ],
+            "publisher": {
+              "@type": "Organization",
+              "name": "Olympiad Edge"
+            },
+            "mainEntityOfPage": "https://arithmo-edge.github.io/Contest-Portal/contest/expert/",
+            "sameAs": [
+              "https://github.com/Arithmo-Edge/Contest-Portal"
+            ],
+            "isBasedOn": {
+              "@type": "SoftwareSourceCode",
+              "name": "Arithmo-Edge Contest Portal Repository",
+              "codeRepository": "https://github.com/Arithmo-Edge/Contest-Portal",
+              "sameAs": "https://github.com/Arithmo-Edge/Contest-Portal"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What are the 4 rated segments in Arithmo-Edge Expert Mode?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Expert Mode features 4 upper-capped proof segments: Segment 1 Apprentice (Max Cap 1199 ELO, 15 Problems, 75 Minutes), Segment 2 Intermediate (Max Cap 1799 ELO, 12 Problems, 90 Minutes), Segment 3 Vanguard (Max Cap 2399 ELO, 10 Problems, 120 Minutes), and Segment 4 Apex (Unlimited ELO, 8 Problems, 150 Minutes)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do the 5-minute Contest Contract and late-entry lock work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Registration closes 5 minutes before contest start, revealing the mandatory Contest Contract Page with all problem rules, rubrics, and anti-cheat clauses. Competitors who enter late after the round starts must read the Contract Page for at least 1 full minute before accessing problems, and that 1 minute counts inside their active contest clock."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are Expert Mode proofs scored and how does Attempt Decay work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Setters assign 10 to 50 points per problem based on difficulty, evaluated via an IMO-style 0-7 step-by-step rubric using ProofGrader AI + SymPy and Sentinel Audit. Attempt Decay awards 100% points on the 1st submission, 50% on the 2nd submission, and 1/3 (33.3%) on the 3rd through 5th submissions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Room-based 'Find the Flaw' Hacking and the 12-hour settlement work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "From T+0 to T+6h, competitors split into Rooms to inspect peer proofs and submit Hacks verified instantly by Gemini + 42-Node AI Engine. Successful Hacks grant +5 to +20 pts to the hacker with 0 extra penalty to the victim; Failed Hacks deduct -5 pts from the hacker and award +5 pts to the victim. From T+6h to T+12h, server grading reconciles all proofs, followed by T+12h isolated Expert ELO (starting at 0) settlement. Hack Appeals and Server/Rubric Error Appeals run from T+0 to T+12h with HQ certification (2 officers from Tiers 1-3 or 1 from Tiers 4-5) under Prime Sovereign (Tier 5) supreme oversight."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-page="contest/expert/">
+    <div id="ae-navbar-mount"></div>
+    <div id="ae-breadcrumb-mount"></div>
+
+    <main id="contest-expert-app"></main>
+
+    <noscript>
+      <section class="ae-noscript" aria-label="02. Expert Mode Rulebook Summary">
+        <h1>02. Expert Mode — Deductive Proof Arena</h1>
+        <p>
+          100% Free Olympiad-grade Deductive Proof Arena across the 5 Core Arenas (#01 Number Theory,
+          #02 Algebra, #03 Geometry, #04 Combinatorics &amp; Permutation, #05 Mixed Mathematical Olympiad).
+          Rated or Unrated entry featuring a 3-column Olympiad workspace with A–Z problem navigation,
+          built-in GeoGebra studio, and LaTeX editor or handwritten proof photo upload.
+        </p>
+        <h2>4 Codeforces-Div Style Proof Segments</h2>
+        <ul>
+          <li>Segment 1 — Apprentice: Max Cap 1199 ELO | 15 Problems | 75 Minutes</li>
+          <li>Segment 2 — Intermediate: Max Cap 1799 ELO | 12 Problems | 90 Minutes</li>
+          <li>Segment 3 — Vanguard: Max Cap 2399 ELO | 10 Problems | 120 Minutes</li>
+          <li>Segment 4 — Apex: Unlimited ELO | 8 Problems | 150 Minutes</li>
+        </ul>
+        <h2>Contract, Checkpoints, Scoring &amp; Watermark</h2>
+        <ul>
+          <li>Registration closes 5 minutes before start, revealing the mandatory Contest Contract Page. Late entrants must read the Contract Page for 1 full minute inside their active clock.</li>
+          <li>Mandatory intermediate Checkpoints before final submission; setters configure 2 to 5 max submissions per problem. Codeforces-style resubmission is permitted for mathematical flaws even after quota exhaustion.</li>
+          <li>Problems carry 10 to 50 points graded on an IMO-style 0–7 rubric (ProofGrader AI + SymPy &amp; Sentinel Audit), with Attempt Decay: 1st = 100%, 2nd = 50%, 3rd–5th = 1/3 (33.3%).</li>
+          <li>Handwritten proof photos require an ink @handle watermark verified against the Rolling Last 6 Submissions/Contests. Submissions grant +1 minute increment, and the timer pauses completely during photo upload.</li>
+        </ul>
+        <h2>5-Level Tie-Breaker, Hacking &amp; T+12h Settlement</h2>
+        <ul>
+          <li>Tie-breakers: (1) Fewer 2–5 multi-attempt submissions, (2) Highest-point problem solved, (3) Fastest completion time, (4) Lower current Expert ELO, (5) Joint Standing.</li>
+          <li>T+0 to T+6h Room-Based 'Find the Flaw' Hacking via Gemini + 42-Node AI Engine: Successful Hack = +5 to +20 pts (0 extra penalty for victim); Failed Hack = -5 pts hacker / +5 pts victim.</li>
+          <li>T+6h to T+12h Server Grading &amp; Reconciliation; T+0 to T+12h Hack Appeals &amp; Server/Rubric Error Appeals certified by Gemini + HQ (2 officers Tiers 1–3 or 1 officer Tiers 4–5). Prime Sovereign (Tier 5) decisions are final.</li>
+          <li>5-Strike Tab-Switch Security. Isolated Expert ELO (starting at 0) updates at T+12h; Top 3 earn stacking profile medals (×N).</li>
+        </ul>
+      </section>
+    </noscript>
+
+    <div id="ae-footer-mount"></div>
+
+    <script defer src="../../assets/js/core/data.js"></script>
+    <script defer src="../../assets/js/core/layout.js"></script>
+    <script defer src="../../assets/js/core/render.js"></script>
+    <script defer src="../../assets/js/core/command-palette.js"></script>
+    <script defer src="../../assets/js/pages/contest-expert.js"></script>
+  </body>
+</html>

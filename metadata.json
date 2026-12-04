@@ -1,0 +1,6 @@
+{
+  "name": "Arithmo-Edge: Contest Mechanisms & Problem Setting Rulebook",
+  "description": "Official contest mechanisms, weekly schedule, 20-ELO ecosystem, and problem setting rulebook for Arithmo-Edge, powered by Olympiad Edge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
