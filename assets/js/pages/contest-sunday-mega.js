@@ -149,9 +149,9 @@
         badge: "SPEC 03",
         rows: [
           { label: "Inaugural Launch", value: "February 2027 Full Launch", accent: "amber" },
-          { label: "Gauntlet Clock &amp; UI", value: "60m · Zero-Dashboard Stream" },
+          { label: "Gauntlet Clock & UI", value: "60m · Zero-Dashboard Stream" },
           { label: "AI Authoring Stress-Test", value: "42-Engine Unlimited Stream", accent: "cyan" },
-          { label: "Attempt &amp; Skip Rule", value: "Max 3 Tries · Point-of-No-Return" },
+          { label: "Attempt & Skip Rule", value: "Max 3 Tries · Point-of-No-Return" },
           { label: "Audit Buffer Rule", value: "Total + 1 Backup + Gemini Auto-Fix", accent: "violet" },
           { label: "Legacy Achievement", value: "Gauntlet Pioneer Badge" }
         ]
@@ -224,20 +224,23 @@
       .join("");
 
     var auditIcons = ["forge", "spark", "shield", "trophy"];
+    var auditDiagrams = ["pipeline-steps", "shield-grid", "network-nodes", "tier-pyramid"];
+    var auditAccents = ["amber", "cyan", "violet", "green"];
     var auditHtml = spec.auditPipeline
       .map(function (st, idx) {
+        var accent = auditAccents[idx % auditAccents.length];
         return (
           '<article class="ae-elo-card">' +
           global.AE_RENDER.renderCardSideHeader({
             iconKey: auditIcons[idx % auditIcons.length],
             kicker: st.stage,
             title: st.name,
-            accent: "violet"
+            accent: accent
           }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(st.detail) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("pipeline-steps", "amber") +
+          global.AE_RENDER.renderCardMiniDiagram(auditDiagrams[idx % auditDiagrams.length], accent) +
           "</article>"
         );
       })

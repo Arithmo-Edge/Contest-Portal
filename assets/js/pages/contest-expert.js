@@ -122,9 +122,9 @@
         ariaLabel: "Expert Mode Snapshot",
         badge: "SPEC 02",
         rows: [
-          { label: "Entry &amp; Rating", value: "100% Free · Rated / Unrated", accent: "cyan" },
-          { label: "Contract &amp; Late Lock", value: "T-5m Contract · 1m Late Lock" },
-          { label: "Problem Value &amp; Rubric", value: "10–50 pts · 0–7 IMO Rubric", accent: "violet" },
+          { label: "Entry & Rating", value: "100% Free · Rated / Unrated", accent: "cyan" },
+          { label: "Contract & Late Lock", value: "T-5m Contract · 1m Late Lock" },
+          { label: "Problem Value & Rubric", value: "10–50 pts · 0–7 IMO Rubric", accent: "violet" },
           { label: "Submission Bonus", value: "+1m Increment + Upload Pause" },
           { label: "Tab-Switch Security", value: "5-Strike Tolerance Rule", accent: "amber" },
           { label: "Expert ELO Baseline", value: "Isolated · Starts at 0 (T+12h)" }
@@ -177,17 +177,20 @@
       .join("");
 
     var arenaIcons = ["spark", "elo", "proof", "velocity", "trophy"];
+    var arenaDiagrams = ["radar-matrix", "elo-bars", "network-nodes", "pipeline-steps", "curve-mini"];
+    var arenaAccents = ["violet", "cyan", "green", "violet", "amber"];
     var arenaCards = arenas
       .map(function (a, idx) {
+        var accent = arenaAccents[idx % arenaAccents.length];
         return (
           '<div class="ae-elo-card">' +
           global.AE_RENDER.renderCardSideHeader({
             iconKey: arenaIcons[idx % arenaIcons.length],
             kicker: a.code + " · " + a.scope,
             title: a.name,
-            accent: idx === 4 ? "amber" : "violet"
+            accent: accent
           }) +
-          global.AE_RENDER.renderCardMiniDiagram(idx === 4 ? "curve-mini" : "pipeline-steps", idx === 4 ? "amber" : "violet") +
+          global.AE_RENDER.renderCardMiniDiagram(arenaDiagrams[idx % arenaDiagrams.length], accent) +
           "</div>"
         );
       })
@@ -275,7 +278,7 @@
       '<h2 class="ae-h2">0–7 Olympiad Rubric, Attempt Decay &amp; 5-Level Tie-Breakers</h2>' +
       '<p class="ae-prose">Problem setters assign 10 to 50 points per problem based on difficulty, evaluated by ProofGrader AI + SymPy and Sentinel Audit on an IMO-style 0–7 step-by-step rubric.</p>' +
       "</div>" +
-      '<div class="ae-grid-2x2">' +
+      '<div class="ae-table-stack">' +
       '<div class="ae-table-block">' +
       '<div class="table-swipe-hint" aria-hidden="true">&larr; Swipe table &rarr;</div>' +
       '<div class="table-scroll-wrapper">' +
@@ -318,20 +321,23 @@
 
   function renderPostContestAndAppeals(spec) {
     var phaseIcons = ["hack", "elo", "shield", "trophy"];
+    var phaseDiagrams = ["shield-grid", "pipeline-steps", "radial-gauge", "tier-pyramid"];
+    var phaseAccents = ["amber", "cyan", "violet", "green"];
     var phaseCards = spec.postContestPhases
       .map(function (p, idx) {
+        var accent = phaseAccents[idx % phaseAccents.length];
         return (
           '<article class="ae-elo-card">' +
           global.AE_RENDER.renderCardSideHeader({
             iconKey: phaseIcons[idx % phaseIcons.length],
             kicker: p.window,
             title: p.phase,
-            accent: "amber"
+            accent: accent
           }) +
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.detail) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("pipeline-steps", "violet") +
+          global.AE_RENDER.renderCardMiniDiagram(phaseDiagrams[idx % phaseDiagrams.length], accent) +
           "</article>"
         );
       })

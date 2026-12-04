@@ -129,10 +129,10 @@
         rows: [
           { label: "Merit Setter Gate", value: "1500+ ELO · 6 Clean Matches", accent: "cyan" },
           { label: "Custom Contest Host", value: "$2.49 Forge Host Token (or $2.00 Clash)" },
-          { label: "PlagioGuard Cutoff", value: "&gt;75% Similarity Blocked", accent: "amber" },
-          { label: "Sunday Mega Audit", value: "4-Stage · Total + 1 &amp; Gemini Auto-Fix", accent: "violet" },
+          { label: "PlagioGuard Cutoff", value: ">75% Similarity Blocked", accent: "amber" },
+          { label: "Sunday Mega Audit", value: "4-Stage · Total + 1 & Gemini Auto-Fix", accent: "violet" },
           { label: "COI Protection", value: "Cloudflare Worker Token Lock" },
-          { label: "Wallet &amp; HQ Thresholds", value: "+50/+100/+250/+500 · HQ T1 at +200" }
+          { label: "Wallet & HQ Thresholds", value: "+50/+100/+250/+500 · HQ T1 at +200" }
         ]
       }) +
       "</div>" +
@@ -207,8 +207,11 @@
 
   function renderValidationAndAuditSection(spec) {
     var valIcons = ["shield", "hack", "proof", "elo", "lock"];
+    var valDiagrams = ["shield-grid", "radar-matrix", "pipeline-steps", "elo-bars", "split-ratio"];
+    var valAccents = ["green", "violet", "cyan", "amber", "green"];
     var pillarCards = spec.validationPillars
       .map(function (v, idx) {
+        var accent = valAccents[idx % valAccents.length];
         return (
           '<article class="ae-elo-card">' +
           global.AE_RENDER.renderCardSideHeader({
@@ -216,12 +219,12 @@
             kicker: v.pillar,
             badge: v.threshold,
             title: v.name,
-            accent: "violet"
+            accent: accent
           }) +
           '<p class="ae-prose" style="font-size: 0.86rem;">' +
           global.AE_RENDER.esc(v.detail) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("pipeline-steps", "green") +
+          global.AE_RENDER.renderCardMiniDiagram(valDiagrams[idx % valDiagrams.length], accent) +
           "</article>"
         );
       })

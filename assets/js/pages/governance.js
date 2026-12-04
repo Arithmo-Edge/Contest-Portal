@@ -134,7 +134,7 @@
       "</div>" +
       global.AE_RENDER.renderHeroSpecPanel({
         kicker: "Institutional Safeguards",
-        title: "Charter &amp; Telemetry Summary",
+        title: "Charter & Telemetry Summary",
         ariaLabel: "Governance Charter Blueprint",
         badge: "CHARTER",
         rows: [
@@ -254,8 +254,11 @@
 
   function renderTwentyEloAndSecuritySection(spec) {
     var eloIcons = ["velocity", "proof", "elo", "trophy", "forge", "academy"];
+    var eloDiagrams = ["elo-bars", "radar-matrix", "radial-gauge", "network-nodes", "split-ratio", "tier-pyramid"];
+    var eloAccents = ["green", "cyan", "amber", "violet", "green", "cyan"];
     var eloCards = spec.twentyEloTracks
       .map(function (e, idx) {
+        var accent = eloAccents[idx % eloAccents.length];
         return (
           '<article class="ae-elo-card">' +
           global.AE_RENDER.renderCardSideHeader({
@@ -263,7 +266,7 @@
             kicker: e.tracks,
             badge: e.start,
             title: e.name,
-            accent: idx % 2 === 0 ? "green" : "cyan"
+            accent: accent
           }) +
           '<div class="mono ae-accent-cyan" style="font-size: 0.8rem;">' +
           global.AE_RENDER.esc(e.formula) +
@@ -271,7 +274,7 @@
           '<p class="ae-prose" style="font-size: 0.86rem;">' +
           global.AE_RENDER.esc(e.detail) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram(idx % 2 === 0 ? "elo-bars" : "curve-mini", "green") +
+          global.AE_RENDER.renderCardMiniDiagram(eloDiagrams[idx % eloDiagrams.length], accent) +
           "</article>"
         );
       })

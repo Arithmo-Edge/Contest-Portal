@@ -350,7 +350,7 @@
           { label: "Entry Fee", value: "100% Free (Rated / Unrated)", accent: "cyan" },
           { label: "Answer Format", value: "Deterministic Numeric / Integer" },
           { label: "Navigation Rule", value: "Strict Hindsight Lock" },
-          { label: "Proofs &amp; Hacking", value: "No Proof Uploads · No Peer Hacking" },
+          { label: "Proofs & Hacking", value: "No Proof Uploads · No Peer Hacking" },
           { label: "Submission Clock Bonus", value: "+30s Chess-Style Increment", accent: "amber" },
           { label: "General ELO Baseline", value: "Isolated · Starts at 200", accent: "violet" }
         ]
@@ -402,17 +402,20 @@
       .join("");
 
     var arenaIcons = ["spark", "elo", "proof", "velocity", "trophy"];
+    var arenaDiagrams = ["radar-matrix", "elo-bars", "network-nodes", "pipeline-steps", "curve-mini"];
+    var arenaAccents = ["cyan", "green", "violet", "cyan", "amber"];
     var arenaListHtml = arenas
       .map(function (a, idx) {
+        var accent = arenaAccents[idx % arenaAccents.length];
         return (
           '<div class="ae-elo-card">' +
           global.AE_RENDER.renderCardSideHeader({
             iconKey: arenaIcons[idx % arenaIcons.length],
             kicker: a.code + " · " + a.scope,
             title: a.name,
-            accent: idx === 4 ? "amber" : "cyan"
+            accent: accent
           }) +
-          global.AE_RENDER.renderCardMiniDiagram(idx === 4 ? "curve-mini" : "wave", idx === 4 ? "amber" : "cyan") +
+          global.AE_RENDER.renderCardMiniDiagram(arenaDiagrams[idx % arenaDiagrams.length], accent) +
           "</div>"
         );
       })
@@ -724,8 +727,8 @@
         simState.rated ? "rated" : "unrated"
       ) +
       global.AE_RENDER.statusBadge(
-        "Strike " + simState.tabStrikes + "/3" + (simState.tabStrikes >= 3 ? " · Terminated" : ""),
-        simState.tabStrikes >= 2 ? "strike" : simState.tabStrikes === 1 ? "locked" : "eligible"
+        "Strike " + simState.strikes + "/3" + (simState.strikes >= 3 ? " · Terminated" : ""),
+        simState.strikes >= 2 ? "strike" : simState.strikes === 1 ? "locked" : "eligible"
       ) +
       "</div>" +
       '<p class="ae-prose" style="margin-top: 12px; font-size: 0.875rem;">' +

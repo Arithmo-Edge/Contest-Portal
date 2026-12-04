@@ -123,9 +123,9 @@
           { label: "Player Capacity", value: "2 to 10 Players", accent: "cyan" },
           { label: "Selectable Durations", value: "1 · 5 · 15 · 30 · 60 · 120 min" },
           { label: "1v1 60s No-Match Fallback", value: "Stealth ELO-Mirror Cadence", accent: "violet" },
-          { label: "Scoring &amp; Wrong Penalty", value: "+5 to +50 pts · 0 Negative" },
-          { label: "Joining Other Hosts", value: "100% Free &amp; Unlimited", accent: "amber" },
-          { label: "Anti-Farming Rule", value: "Problem ELO &gt;= Host ELO" }
+          { label: "Scoring & Wrong Penalty", value: "+5 to +50 pts · 0 Negative" },
+          { label: "Joining Other Hosts", value: "100% Free & Unlimited", accent: "amber" },
+          { label: "Anti-Farming Rule", value: "Problem ELO >= Host ELO" }
         ]
       }) +
       "</div>" +
@@ -195,6 +195,7 @@
       })
       .join("");
 
+    var duelDiagrams = ["split-ratio", "payg-pass", "radial-gauge"];
     var paygCards = spec.paygPacks
       .map(function (p, idx) {
         var accent = idx === 0 ? "green" : idx === 1 ? "cyan" : "amber";
@@ -215,7 +216,7 @@
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.rule) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("payg-pass", accent) +
+          global.AE_RENDER.renderCardMiniDiagram(duelDiagrams[idx % duelDiagrams.length], accent) +
           "</article>"
         );
       })

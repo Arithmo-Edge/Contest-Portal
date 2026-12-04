@@ -96,7 +96,7 @@
           { label: "Event Window", value: ev.dates, accent: "amber" },
           { label: "Entry Fee", value: ev.entryFee + " (All Students)", accent: "cyan" },
           { label: "Academic Divisions", value: "4 Standalone Rooms (No Shared Dropdown)" },
-          { label: "Security &amp; Gate", value: "QPRT-4 -> All Papers Passed" },
+          { label: "Security & Gate", value: "QPRT-4 -> All Papers Passed" },
           { label: "Top-10 Awards", value: "Medals (×N) + Printable Certificates", accent: "violet" },
           { label: "Participant Badge", value: ev.badge }
         ]

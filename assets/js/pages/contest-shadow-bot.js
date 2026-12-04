@@ -148,8 +148,8 @@
         rows: [
           { label: "Bot Rating Spectrum", value: "0 – 3200+ ELO (12 Personas)", accent: "violet" },
           { label: "Human-Like Solve Cadence", value: "42s (Spark) -> 7s (Apex)" },
-          { label: "Bot ELO &lt; Live ELO", value: "Mandatory Unrated (Locked)", accent: "amber" },
-          { label: "Bot ELO &gt;= Live ELO", value: "100% Rated (Optional Unrated)", accent: "cyan" },
+          { label: "Bot ELO < Live ELO", value: "Mandatory Unrated (Locked)", accent: "amber" },
+          { label: "Bot ELO >= Live ELO", value: "100% Rated (Optional Unrated)", accent: "cyan" },
           { label: "Free / Plus Band", value: "±200 ELO (Unbounded w/ $1.49 Pass)" },
           { label: "Pro / Singularity Band", value: "Unbounded 0–3200+ ELO" }
         ]
@@ -277,6 +277,7 @@
       })
       .join("");
 
+    var botDiagrams = ["payg-pass", "curve-mini", "radial-gauge"];
     var paygCards = spec.paygPacks
       .map(function (p, idx) {
         var accent = idx === 0 ? "violet" : idx === 1 ? "cyan" : "green";
@@ -297,7 +298,7 @@
           '<p class="ae-prose" style="font-size: 0.88rem;">' +
           global.AE_RENDER.esc(p.rule) +
           "</p>" +
-          global.AE_RENDER.renderCardMiniDiagram("payg-pass", accent) +
+          global.AE_RENDER.renderCardMiniDiagram(botDiagrams[idx % botDiagrams.length], accent) +
           "</article>"
         );
       })

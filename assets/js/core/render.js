@@ -270,6 +270,55 @@
         sec +
         '" stroke-width="1.4"/>' +
         '<circle cx="116" cy="20" r="3" fill="#00ff88"/><line x1="125" y1="20" x2="146" y2="20" stroke="#00ff88" stroke-width="1.8" stroke-linecap="round"/>';
+    } else if (kind === "tier-pyramid") {
+      svgInner =
+        '<polygon points="80,4 114,13 46,13" fill="rgba(0,255,136,0.28)" stroke="#00ff88" stroke-width="1.3"/>' +
+        '<polygon points="42,16 118,16 126,24 34,24" fill="rgba(0,255,136,0.16)" stroke="' + sec + '" stroke-width="1.2"/>' +
+        '<polygon points="30,27 130,27 140,36 20,36" fill="rgba(255,255,255,0.04)" stroke="' + sec + '" stroke-opacity="0.7" stroke-width="1.2"/>' +
+        '<circle cx="80" cy="9" r="2" fill="#00ff88"/>';
+    } else if (kind === "network-nodes") {
+      svgInner =
+        '<g stroke="' + sec + '" stroke-opacity="0.55" stroke-width="1.3">' +
+        '<line x1="22" y1="12" x2="80" y2="20"/><line x1="22" y1="29" x2="80" y2="20"/>' +
+        '<line x1="80" y1="20" x2="138" y2="11"/><line x1="80" y1="20" x2="138" y2="29"/>' +
+        '<line x1="22" y1="12" x2="138" y2="11" stroke-dasharray="3 3" stroke-opacity="0.35"/>' +
+        "</g>" +
+        '<circle cx="22" cy="12" r="4.5" fill="#060913" stroke="#00ff88" stroke-width="1.6"/>' +
+        '<circle cx="22" cy="29" r="4.5" fill="#060913" stroke="' + sec + '" stroke-width="1.6"/>' +
+        '<circle cx="80" cy="20" r="6.5" fill="rgba(0,255,136,0.2)" stroke="#00ff88" stroke-width="1.8"/>' +
+        '<circle cx="138" cy="11" r="4.5" fill="#060913" stroke="' + sec + '" stroke-width="1.6"/>' +
+        '<circle cx="138" cy="29" r="4.5" fill="#060913" stroke="#00ff88" stroke-width="1.6"/>';
+    } else if (kind === "radial-gauge") {
+      svgInner =
+        '<path d="M50 32 A30 30 0 0 1 110 32" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M50 32 A30 30 0 0 1 99 11" fill="none" stroke="#00ff88" stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M99 11 A30 30 0 0 1 110 32" fill="none" stroke="' + sec + '" stroke-width="2" stroke-dasharray="3 2" stroke-linecap="round"/>' +
+        '<line x1="80" y1="32" x2="97" y2="13" stroke="#00ff88" stroke-width="2" stroke-linecap="round"/>' +
+        '<circle cx="80" cy="32" r="3.5" fill="' + sec + '"/>' +
+        '<line x1="12" y1="20" x2="38" y2="20" stroke="' + sec + '" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="2 2"/>' +
+        '<line x1="122" y1="20" x2="148" y2="20" stroke="#00ff88" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="2 2"/>';
+    } else if (kind === "radar-matrix") {
+      svgInner =
+        '<polygon points="80,4 102,15 94,35 66,35 58,15" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.1"/>' +
+        '<polygon points="80,8 96,17 90,31 70,31 64,17" fill="rgba(0,255,136,0.16)" stroke="#00ff88" stroke-width="1.5"/>' +
+        '<line x1="16" y1="20" x2="48" y2="20" stroke="' + sec + '" stroke-width="1.4"/>' +
+        '<line x1="112" y1="20" x2="144" y2="20" stroke="#00ff88" stroke-width="1.4"/>' +
+        '<circle cx="80" cy="8" r="2.2" fill="#00ff88"/><circle cx="96" cy="17" r="2.2" fill="' + sec + '"/><circle cx="64" cy="17" r="2.2" fill="' + sec + '"/>';
+    } else if (kind === "split-ratio") {
+      svgInner =
+        '<rect x="8" y="13" width="54" height="14" rx="3" fill="rgba(0,255,136,0.22)" stroke="#00ff88" stroke-width="1.3"/>' +
+        '<rect x="66" y="13" width="42" height="14" rx="3" fill="' + sec + '" fill-opacity="0.2" stroke="' + sec + '" stroke-width="1.3"/>' +
+        '<rect x="112" y="13" width="40" height="14" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>' +
+        '<line x1="8" y1="33" x2="152" y2="33" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>' +
+        '<circle cx="35" cy="20" r="2.3" fill="#00ff88"/><circle cx="87" cy="20" r="2.3" fill="' + sec + '"/>';
+    } else if (kind === "shield-grid") {
+      svgInner =
+        '<rect x="12" y="8" width="24" height="24" rx="4" fill="rgba(0,255,136,0.1)" stroke="#00ff88" stroke-width="1.2"/>' +
+        '<rect x="44" y="8" width="24" height="24" rx="4" fill="rgba(255,255,255,0.03)" stroke="' + sec + '" stroke-width="1.2"/>' +
+        '<path d="M88 7 L102 12 V21 C102 28 95 33 88 35 C81 33 74 28 74 21 V12 Z" fill="rgba(0,255,136,0.18)" stroke="#00ff88" stroke-width="1.5"/>' +
+        '<polyline points="83,21 87,25 94,17" fill="none" stroke="#00ff88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<line x1="112" y1="14" x2="148" y2="14" stroke="' + sec + '" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<line x1="112" y1="24" x2="138" y2="24" stroke="rgba(255,255,255,0.3)" stroke-width="1.6" stroke-linecap="round"/>';
     } else {
       svgInner =
         '<path d="M4 26 Q24 10 44 22 T84 16 T124 14 T156 8" fill="none" stroke="#00ff88" stroke-width="1.8" stroke-linecap="round"/>' +
@@ -282,7 +331,7 @@
     }
     return (
       '<div class="ae-card-mini-diagram" aria-hidden="true">' +
-      '<svg viewBox="0 0 160 40" preserveAspectRatio="none">' +
+      '<svg viewBox="0 0 160 40" preserveAspectRatio="xMidYMid meet">' +
       svgInner +
       "</svg>" +
       "</div>"
@@ -966,9 +1015,11 @@
           '<div class="ae-faq-panel" id="' +
           esc(panelId) +
           '">' +
+          '<div class="ae-faq-panel-inner">' +
           "<p>" +
           esc(item.answer) +
           "</p>" +
+          "</div>" +
           "</div>" +
           "</article>"
         );
