@@ -91,19 +91,22 @@ function multiPageSubfolderPlugin(): Plugin {
         }
       }
 
-      for (const file of ['robots.txt', 'sitemap.xml']) {
+      for (const file of ['robots.txt', 'sitemap.xml', 'googlef88d19b67a8f9099.html']) {
         const srcFile = path.resolve(ROOT_DIR, file);
         const targetFile = path.resolve(distDir, file);
         if (fs.existsSync(srcFile) && fs.statSync(srcFile).isFile()) {
           fs.copyFileSync(srcFile, targetFile);
         }
       }
+
+      fs.writeFileSync(path.resolve(distDir, '.nojekyll'), '');
     },
   };
 }
 
 export default defineConfig(() => {
   return {
+    base: './',
     appType: 'mpa' as const,
     plugins: [react(), tailwindcss(), multiPageSubfolderPlugin()],
     resolve: {
