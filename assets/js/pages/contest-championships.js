@@ -490,7 +490,7 @@
       '<div class="ae-filter-label">Sum of 5 Arena ELOs: <span class="mono ae-accent-cyan" id="ae-ar-sum-val">' +
       uiState.arenaFiveSum +
       "</span></div>" +
-      '<input type="range" id="ae-ar-sum" min="2500" max="15000" step="100" value="' +
+      '<input type="range" id="ae-ar-sum" min="300" max="15000" step="100" value="' +
       uiState.arenaFiveSum +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Sum of 5 Arena ELOs" />' +
       "</div>" +
@@ -519,7 +519,7 @@
       overallInfo.arenaSum +
       "</span>" +
       '<span class="ae-kpi-label">5 Core Arena Sum</span>' +
-      '<span class="ae-kpi-sub">100% weight</span>' +
+      '<span class="ae-kpi-sub">100% weight · 70/30 Exp/Gen per Arena</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-amber" data-count-key="champ-ar-champ" data-count-to="' +

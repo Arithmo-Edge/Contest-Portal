@@ -28,9 +28,9 @@
     var arenaElos = [];
     var arenaSum = 0;
     for (var i = 0; i < 5; i++) {
-      var avg = Math.round(((simState.gen[i] + simState.exp[i]) / 2) * 10) / 10;
-      arenaElos.push(avg);
-      arenaSum += avg;
+      var weighted = Math.round((0.7 * simState.exp[i] + 0.3 * simState.gen[i]) * 10) / 10;
+      arenaElos.push(weighted);
+      arenaSum += weighted;
     }
     arenaSum = Math.round(arenaSum * 10) / 10;
 
@@ -114,7 +114,7 @@
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-cyan">20 ELOs</span>' +
       '<span class="ae-kpi-label">Rating Telemetry Tracks</span>' +
-      '<span class="ae-kpi-sub">5 Gen · 5 Exp · 5 Arena · Overall · Champ · Contrib · HQ · Academy</span>' +
+      '<span class="ae-kpi-sub">5 Gen · 5 Exp · 5 Arena (70/30) · Overall · Champ · Contrib · HQ · Academy</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-violet">5 Tiers</span>' +
@@ -343,7 +343,7 @@
           "</span></div>" +
           "</div>" +
           "</div>" +
-          '<div class="ae-spec-key">General (200 start): <span id="ae-gov-gen-val-' +
+          '<div class="ae-spec-key">General (30% · 200 start): <span id="ae-gov-gen-val-' +
           idx +
           '">' +
           simState.gen[idx] +
@@ -355,7 +355,7 @@
           '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="' +
           global.AE_RENDER.esc(d + " General ELO") +
           '" />' +
-          '<div class="ae-spec-key">Expert (0 start): <span id="ae-gov-exp-val-' +
+          '<div class="ae-spec-key">Expert (70% · 0 start): <span id="ae-gov-exp-val-' +
           idx +
           '">' +
           simState.exp[idx] +
@@ -378,7 +378,7 @@
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Interactive Rulebook Sandbox</div>' +
       '<h2 class="ae-h2">20-ELO Composite &amp; HQ Ladder Simulator</h2>' +
-      '<p class="ae-prose">Adjust your 5 General ELOs, 5 Expert ELOs, Championship ELO (35%), Member Academy ELO (50% Overall / 10% Contribution), and HQ status to compute Track 16 Overall All-Rounder ELO, Forge eligibility, and HQ Merit Tier rewards.</p>' +
+      '<p class="ae-prose">Adjust your 5 General ELOs (30% weight, 200 start), 5 Expert ELOs (70% weight, 0 start), Championship ELO (35%), Member Academy ELO (50% Overall / 10% Contribution), and HQ status to compute Tracks 11–15 Arena ELOs ((0.70 &times; Expert) + (0.30 &times; General), 60 seed), Track 16 Overall All-Rounder ELO, Forge eligibility, and HQ Merit Tier rewards.</p>' +
       "</div>" +
       '<div class="ae-finder-grid">' +
       '<div class="ae-panel ae-finder-form ae-finder-form--sticky">' +
@@ -459,7 +459,7 @@
       global.AE_RENDER.statusBadge("QPRT-4 Verified Telemetry", "eligible") +
       "</div>" +
       '<ul class="ae-blueprint-list" style="margin-top: 12px;">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Tracks 11–15 (Sum of 5 Arena ELOs)</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="gov-arena" data-count-to="' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Tracks 11–15 (Sum of 5 Arena ELOs · 70/30)</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="gov-arena" data-count-to="' +
       comp.arenaSum +
       '" data-count-decimals="1" data-count-suffix=" pts">' +
       comp.arenaSum +
@@ -678,7 +678,7 @@
           kicker: "Composite Integrity",
           tag: "20 Isolated Tracks",
           title: "Track 16 Composite Weighting Without Cross-Contamination",
-          detail: "General (1–5) and Expert (6–10) tracks combine into the 5 Core Arenas (11–15), while Championship (35%) and Academy (50%) feed Track 16 without distorting specialist brackets.",
+          detail: "Expert (6–10) and General (1–5) tracks combine via Olympiad-prioritized 70/30 weighting ((0.70 × Expert) + (0.30 × General), starting at 60) into the 5 Core Arenas (11–15), while Championship (35%) and Academy (50%) feed Track 16 without distorting specialist brackets.",
           bullets: [
             "Specialist ELOs stay pure inside each Arena",
             "World Cup Top 128 seeds directly from Track 16",

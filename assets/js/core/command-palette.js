@@ -257,8 +257,8 @@
     {
       type: "Mechanic",
       title: "Complete 20-ELO Telemetry & 5-Tier HQ Merit Ladder",
-      subtitle: "Governance · Track 1–20 rating formulas & Core Sentinel to Prime Sovereign progression",
-      keywords: "20-elo telemetry track 16 overall all-rounder hq merit ladder",
+      subtitle: "Governance · Track 1–20 formulas (70/30 Arena ELO) & Core Sentinel to Prime Sovereign progression",
+      keywords: "20-elo telemetry track 16 overall all-rounder 70/30 0.70 expert 0.30 general arena elo 60 hq merit ladder",
       href: "governance/#governance-twenty-elo",
       accent: "cyan"
     }

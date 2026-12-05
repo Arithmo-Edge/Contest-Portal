@@ -621,7 +621,7 @@
     var expectFormula =
       simState.arenaCode === "#05"
         ? "Overall All-Rounder ELO + Championship ELO + Last 6 Form"
-        : simState.arenaCode + " Arena ELO + Overall All-Rounder ELO + Last 6 Form";
+        : simState.arenaCode + " Arena ELO (0.70×Exp + 0.30×Gen) + Overall All-Rounder ELO + Last 6 Form";
 
     var strikeLabel =
       simState.strikes === 0
@@ -854,7 +854,7 @@
           bullets: [
             "No peer hacking during General rounds (auto-graded precision)",
             "Arena #05 uses Overall All-Rounder + Championship + Last 6",
-            "Arenas #01–#04 use specific Arena ELO + All-Rounder + Last 6"
+            "Arenas #01–#04 use specific Arena ELO (0.70×Exp + 0.30×Gen) + All-Rounder + Last 6"
           ],
           diagram: "pipeline-steps",
           accent: "amber"

@@ -346,7 +346,7 @@
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Interactive Rulebook Sandbox</div>' +
       '<h2 class="ae-h2">Annual World Cup 128 &rarr; 4 Progression Explorer &amp; Qualification Simulator</h2>' +
-      '<p class="ae-prose">Inspect any of the 6 halving elimination rounds and dial your 5 Core Arena ELOs, Championship ELO (35%), and Member Academy ELO (50%) to check your Overall All-Rounder standing against Top 128 qualification.</p>' +
+      '<p class="ae-prose">Inspect any of the 6 halving elimination rounds and dial your 5 Core Arena ELOs (each (0.70 &times; Expert) + (0.30 &times; General), 60 seed), Championship ELO (35%), and Member Academy ELO (50%) to check your Overall All-Rounder standing against Top 128 qualification.</p>' +
       "</div>" +
       '<div class="ae-finder-grid">' +
       '<div class="ae-panel ae-finder-form ae-finder-form--sticky">' +
@@ -361,28 +361,28 @@
       '<div class="ae-grid-2x2" style="gap: 10px;">' +
       '<div><div class="ae-spec-key">#01 NT: <span id="ae-wc-nt-val">' +
       uiState.ntElo +
-      '</span></div><input type="range" id="ae-wc-nt" min="500" max="3200" step="25" value="' +
+      '</span></div><input type="range" id="ae-wc-nt" min="60" max="3200" step="10" value="' +
       uiState.ntElo +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Number Theory ELO" /></div>' +
       '<div><div class="ae-spec-key">#02 Alg: <span id="ae-wc-alg-val">' +
       uiState.algElo +
-      '</span></div><input type="range" id="ae-wc-alg" min="500" max="3200" step="25" value="' +
+      '</span></div><input type="range" id="ae-wc-alg" min="60" max="3200" step="10" value="' +
       uiState.algElo +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Algebra ELO" /></div>' +
       '<div><div class="ae-spec-key">#03 Geo: <span id="ae-wc-geo-val">' +
       uiState.geoElo +
-      '</span></div><input type="range" id="ae-wc-geo" min="500" max="3200" step="25" value="' +
+      '</span></div><input type="range" id="ae-wc-geo" min="60" max="3200" step="10" value="' +
       uiState.geoElo +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Geometry ELO" /></div>' +
       '<div><div class="ae-spec-key">#04 Comb: <span id="ae-wc-comb-val">' +
       uiState.combElo +
-      '</span></div><input type="range" id="ae-wc-comb" min="500" max="3200" step="25" value="' +
+      '</span></div><input type="range" id="ae-wc-comb" min="60" max="3200" step="10" value="' +
       uiState.combElo +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Combinatorics ELO" /></div>' +
       "</div>" +
       '<div style="margin-top: 6px;"><div class="ae-spec-key">#05 Mixed Olympiad: <span id="ae-wc-mix-val">' +
       uiState.mixElo +
-      '</span></div><input type="range" id="ae-wc-mix" min="500" max="3200" step="25" value="' +
+      '</span></div><input type="range" id="ae-wc-mix" min="60" max="3200" step="10" value="' +
       uiState.mixElo +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Mixed Mathematical Olympiad ELO" /></div>' +
       "</div>" +

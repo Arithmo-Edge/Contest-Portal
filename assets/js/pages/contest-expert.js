@@ -492,7 +492,7 @@
     var expectFormula =
       calcState.arenaCode === "#05"
         ? "Overall All-Rounder ELO + Championship ELO"
-        : calcState.arenaCode + " Arena ELO + Overall All-Rounder ELO";
+        : calcState.arenaCode + " Arena ELO (0.70×Exp + 0.30×Gen) + Overall All-Rounder ELO";
 
     return (
       '<section class="ae-section" id="expert-calculator">' +
@@ -707,7 +707,7 @@
         {
           tag: "ELO Seed 0",
           question: "Why does Expert Mode ELO start at 0 rather than inheriting my General Mode ELO?",
-          answer: "Proof writing requires rigor distinct from rapid numeric/MCQ solving. Starting Expert Tracks 6–10 at 0 ensures Arena Specialist standing combines both disciplines fairly without inflating or penalizing either track."
+          answer: "Proof writing requires rigor distinct from rapid numeric/MCQ solving. Starting Expert Tracks 6–10 at 0 ensures Arena Specialist standing combines both disciplines via Olympiad-prioritized 70/30 weighting ((0.70 × Expert) + (0.30 × General), starting at 60) without inflating or penalizing either track."
         },
         {
           tag: "Attempt Decay",

@@ -1487,9 +1487,9 @@
         {
           tracks: "Tracks 11–15",
           name: "5 Arena ELOs",
-          start: "Starts at 100",
-          formula: "(General + Expert) / 2 per domain",
-          detail: "Exact arithmetic midpoint of General ELO and Expert ELO for each of the 5 Core Arenas."
+          start: "Starts at 60",
+          formula: "(0.70 × Expert) + (0.30 × General) per domain",
+          detail: "Olympiad-prioritized 70/30 weighted rating of Expert ELO and General ELO for each of the 5 Core Arenas (initial seed: (0.70 × 0) + (0.30 × 200) = 60)."
         },
         {
           tracks: "Track 16",
