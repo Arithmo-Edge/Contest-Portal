@@ -1494,9 +1494,9 @@
         {
           tracks: "Track 16",
           name: "Overall All-Rounder ELO",
-          start: "Composite Global Track",
+          start: "Starts at 300 (Composite)",
           formula: "Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO",
-          detail: "Master composite rating determining Forge merit eligibility (1500+) and Top 128 Annual World Cup seeding."
+          detail: "Master composite rating starting at 300 on Day 1 (5 × 60 Arena ELO sum), determining Forge merit eligibility (1500+) and Top 128 Annual World Cup seeding."
         },
         {
           tracks: "Track 17",

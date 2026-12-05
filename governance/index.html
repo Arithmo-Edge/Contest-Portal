@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="Governance, 20-ELO Telemetry &amp; Integrity Charter | Arithmo-Edge" />
     <meta
       name="twitter:description"
-      content="Simulate the full 20-ELO mathematical ecosystem (5 Arena ELOs via 70% Expert + 30% General starting at 60, Championship 35%, Academy 50%) and check HQ Merit Ladder tiers."
+      content="Simulate the full 20-ELO mathematical ecosystem (5 Arena ELOs via 70% Expert + 30% General starting at 60, Track 16 Overall All-Rounder starting at 300, Championship 35%, Academy 50%) and check HQ Merit Ladder tiers."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -119,7 +119,7 @@
               { "@type": "DefinedTerm", "termCode": "Tracks 1–5", "name": "5 Core General ELOs", "description": "Starts at 200 across NT, Algebra, Geometry, Combinatorics, Mixed." },
               { "@type": "DefinedTerm", "termCode": "Tracks 6–10", "name": "5 Core Expert ELOs", "description": "Starts at 0 across NT, Algebra, Geometry, Combinatorics, Mixed." },
               { "@type": "DefinedTerm", "termCode": "Tracks 11–15", "name": "5 Arena ELOs", "description": "Starts at 60 · Computed as (0.70 × Expert) + (0.30 × General) per domain." },
-              { "@type": "DefinedTerm", "termCode": "Track 16", "name": "Overall All-Rounder ELO", "description": "Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO." },
+              { "@type": "DefinedTerm", "termCode": "Track 16", "name": "Overall All-Rounder ELO", "description": "Starts at 300 (5 × 60 Arena sum) · Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO." },
               { "@type": "DefinedTerm", "termCode": "Track 17", "name": "Championship ELO", "description": "Starts at 0 against 500 backend seed; calibrates Contests #1–#6; 35% feeds Overall All-Rounder ELO." },
               { "@type": "DefinedTerm", "termCode": "Track 18", "name": "Contribution ELO", "description": "Starts at 0 (Non-HQ only) from authoring + audits + 10% Member Academy spillover; freezes at HQ induction." },
               { "@type": "DefinedTerm", "termCode": "Track 19", "name": "HQ ELO", "description": "Starts at 100 (Inducted HQ only) under Strict Positional Chronology." },
@@ -158,7 +158,7 @@
                 "name": "How does the 20-ELO system calculate Overall All-Rounder ELO?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Tracks 1–5 are the 5 Core General ELOs (starting at 200), Tracks 6–10 are the 5 Core Expert ELOs (starting at 0), and Tracks 11–15 are the 5 Arena ELOs computed as (0.70 × Expert) + (0.30 × General) per domain (starting at (0.70 × 0) + (0.30 × 200) = 60). Track 16 Overall All-Rounder ELO equals Sum(5 Arena ELOs) + 35% of Championship ELO (Track 17) + 50% of Member Academy ELO (Track 20), alongside Contribution ELO (Track 18) and HQ ELO (Track 19)."
+                  "text": "Tracks 1–5 are the 5 Core General ELOs (starting at 200), Tracks 6–10 are the 5 Core Expert ELOs (starting at 0), and Tracks 11–15 are the 5 Arena ELOs computed as (0.70 × Expert) + (0.30 × General) per domain (starting at (0.70 × 0) + (0.30 × 200) = 60). Track 16 Overall All-Rounder ELO starts at 300 (5 × 60) and equals Sum(5 Arena ELOs) + 35% of Championship ELO (Track 17) + 50% of Member Academy ELO (Track 20), alongside Contribution ELO (Track 18) and HQ ELO (Track 19)."
                 }
               },
               {
@@ -210,7 +210,7 @@
           <li>Tracks 1–5: 5 Core General ELOs (starts at 200)</li>
           <li>Tracks 6–10: 5 Core Expert ELOs (starts at 0)</li>
           <li>Tracks 11–15: 5 Arena ELOs = (0.70 &times; Expert) + (0.30 &times; General) (starts at 60)</li>
-          <li>Track 16: Overall All-Rounder ELO = Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO</li>
+          <li>Track 16: Overall All-Rounder ELO (starts at 300) = Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO</li>
           <li>Track 17: Championship ELO (starts at 0 vs 500 seed; 35% -&gt; Overall)</li>
           <li>Track 18: Contribution ELO (starts at 0, non-HQ only; +10% Member Academy spillover)</li>
           <li>Track 19: HQ ELO (starts at 100, inducted HQ only; Strict Positional Chronology)</li>

@@ -378,7 +378,7 @@
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Interactive Rulebook Sandbox</div>' +
       '<h2 class="ae-h2">20-ELO Composite &amp; HQ Ladder Simulator</h2>' +
-      '<p class="ae-prose">Adjust your 5 General ELOs (30% weight, 200 start), 5 Expert ELOs (70% weight, 0 start), Championship ELO (35%), Member Academy ELO (50% Overall / 10% Contribution), and HQ status to compute Tracks 11–15 Arena ELOs ((0.70 &times; Expert) + (0.30 &times; General), 60 seed), Track 16 Overall All-Rounder ELO, Forge eligibility, and HQ Merit Tier rewards.</p>' +
+      '<p class="ae-prose">Adjust your 5 General ELOs (30% weight, 200 start), 5 Expert ELOs (70% weight, 0 start), Championship ELO (35%), Member Academy ELO (50% Overall / 10% Contribution), and HQ status to compute Tracks 11–15 Arena ELOs ((0.70 &times; Expert) + (0.30 &times; General), 60 seed), Track 16 Overall All-Rounder ELO (300 Day-1 seed from 5 &times; 60), Forge eligibility, and HQ Merit Tier rewards.</p>' +
       "</div>" +
       '<div class="ae-finder-grid">' +
       '<div class="ae-panel ae-finder-form ae-finder-form--sticky">' +
@@ -678,7 +678,7 @@
           kicker: "Composite Integrity",
           tag: "20 Isolated Tracks",
           title: "Track 16 Composite Weighting Without Cross-Contamination",
-          detail: "Expert (6–10) and General (1–5) tracks combine via Olympiad-prioritized 70/30 weighting ((0.70 × Expert) + (0.30 × General), starting at 60) into the 5 Core Arenas (11–15), while Championship (35%) and Academy (50%) feed Track 16 without distorting specialist brackets.",
+          detail: "Expert (6–10) and General (1–5) tracks combine via Olympiad-prioritized 70/30 weighting ((0.70 × Expert) + (0.30 × General), starting at 60) into the 5 Core Arenas (11–15), giving Track 16 a Day-1 baseline of 300 (5 × 60) while Championship (35%) and Academy (50%) feed Track 16 without distorting specialist brackets.",
           bullets: [
             "Specialist ELOs stay pure inside each Arena",
             "World Cup Top 128 seeds directly from Track 16",

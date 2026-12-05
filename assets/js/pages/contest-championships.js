@@ -519,7 +519,7 @@
       overallInfo.arenaSum +
       "</span>" +
       '<span class="ae-kpi-label">5 Core Arena Sum</span>' +
-      '<span class="ae-kpi-sub">100% weight · 70/30 Exp/Gen per Arena</span>' +
+      '<span class="ae-kpi-sub">100% weight · 300 Day-1 floor (5 &times; 60)</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-amber" data-count-key="champ-ar-champ" data-count-to="' +
@@ -1098,7 +1098,7 @@
     var sumSlider = doc.getElementById("ae-ar-sum");
     if (sumSlider) {
       sumSlider.addEventListener("input", function () {
-        uiState.arenaFiveSum = parseInt(this.value, 10) || 2500;
+        uiState.arenaFiveSum = parseInt(this.value, 10) || 300;
         updateAllRounderInPlace();
       });
     }

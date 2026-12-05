@@ -596,7 +596,7 @@
           phase: "Track 16 Snapshot",
           badge: "Top 128 Free",
           title: "Composite Overall All-Rounder Cut",
-          detail: "Qualification combines 5 Core Arena ELOs (100%) + 35% Championship ELO + 50% Member Academy ELO; Top 128 enter 100% free.",
+          detail: "Qualification combines 5 Core Arena ELOs (100%, 300 Day-1 baseline from 5 × 60) + 35% Championship ELO + 50% Member Academy ELO; Top 128 enter 100% free.",
           iconKey: "elo",
           accent: "cyan"
         },
