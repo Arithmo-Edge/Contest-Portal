@@ -136,8 +136,7 @@
       '<div class="ae-kicker">Rotational Calendar</div>' +
       '<h2 class="ae-h2">Weekly Rotational Schedule Matrix</h2>' +
       '<p class="ae-prose">' +
-      "Arithmo-Edge structures competitive mathematical activity across a deterministic weekly rhythm, " +
-      "pairing frequent Mon–Thu Domain Rounds with the guaranteed Friday Mixed Olympiad, Saturday special event windows, and Periodic Sunday Mega Contests." +
+      "Arithmo-Edge structures competitive activity across a deterministic weekly rhythm—launching Dec 16–19 with Mixed (#05) in General Mode Only, unlocking Expert Mode + Forge #10 on Dec 20, hosting BdMO Warm-Up Dec 21–22, and unlocking Mon–Thu Domain Rounds (#01–#04) sequentially from Mid-Jan to Mar 2027." +
       "</p>" +
       "</div>" +
       '<div class="ae-table-block">' +
@@ -334,7 +333,8 @@
       { imageKey: "home.pillar.0", iconKey: "archive", accent: "cyan" },
       { imageKey: "home.pillar.1", iconKey: "hack", accent: "amber" },
       { imageKey: "home.pillar.2", iconKey: "forge", accent: "green" },
-      { imageKey: "home.pillar.3", iconKey: "shield", accent: "violet" }
+      { imageKey: "home.pillar.3", iconKey: "shield", accent: "violet" },
+      { imageKey: "home.pillar.4", iconKey: "timeline", accent: "cyan" }
     ];
     var pillarCardsHtml = data.rulebookPillars
       .map(function (item, idx) {
@@ -383,7 +383,7 @@
       "</div>" +
       '<div class="ae-section-header" style="margin-top: 52px; margin-bottom: 20px;">' +
       '<div class="ae-kicker">Rulebook Subsystems</div>' +
-      '<h2 class="ae-h2">Practice, Hacking, Forge &amp; Governance</h2>' +
+      '<h2 class="ae-h2">Practice, Hacking, Forge, Governance &amp; Version Control</h2>' +
       "</div>" +
       '<div class="ae-pillar-grid">' +
       pillarCardsHtml +
@@ -466,7 +466,7 @@
         {
           tag: "20 ELO Tracks",
           question: "Can a loss in Expert Mode or Inter-Academy Clashes drop my General Mode ELO?",
-          answer: "No. All 20 ELO tracks are isolated by design. Tracks 1–5 (General), Tracks 6–10 (Expert), Track 17 (Championship), Track 18 (Contribution), Track 19 (HQ), and Track 20 (Academy) never overwrite one another, while Track 16 combines your 5 Core Arena ELOs plus 35% Championship and 50% Academy weight."
+          answer: "No. All 20 ELO tracks are isolated by design. Tracks 1–5 (General), Tracks 6–10 (Expert), Track 17 (Championship), Track 18 (Contribution), Track 19 (HQ), and Track 20 (Academy) never overwrite one another, while Tracks 11–15 compute Arena ELO as (0.70 × Expert) + (0.30 × General) (starting at 60) and Track 16 starts at 300 (5 × 60) from your 5 Core Arena ELOs plus 35% Championship and 50% Academy weight."
         },
         {
           tag: "Anti-Farming",
@@ -477,6 +477,11 @@
           tag: "Portal #13",
           question: "Does solving an archived contest in Virtual Practice disqualify me from future Ranked Duels?",
           answer: "Yes for that exact problem—Portal #13 logs every archived attempt so Ranked Duel's Unseen Pool Filter excludes problems you have already practiced, ensuring competitive duels always test fresh material."
+        },
+        {
+          tag: "Rollout Waves",
+          question: "How do arenas and modes roll out between Dec 16, 2026 and March 2027?",
+          answer: "Dec 16–19 (V1.0–V1.3) runs Mixed (#05) in General Mode Only plus 2–10p Duels, 15m URL Rivals, and 12 Shadow Bots. Dec 20 (V2.0) unlocks Expert Mode (TRK-10) + Portal #10 Forge, activating full 70/30 Arena ELO. Dec 21–22 hosts the BdMO Warm-Up Championship (December stays Mixed-only). Starting Mid-January 2027 (V3.0), single-domain Arenas #01–#04 unlock one by one over a 2-month window, followed by V4.0+ Sunday Mega #01 in Feb 2027."
         }
       ]
     });

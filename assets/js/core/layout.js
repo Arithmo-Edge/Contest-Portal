@@ -94,6 +94,13 @@
       route: "governance/",
       desc: "20-ELO ecosystem, QPRT-4 anti-cheat & HQ merit ladder",
       icon: "shield"
+    },
+    {
+      id: "version-control",
+      label: "Version Control",
+      route: "version-control/",
+      desc: "Release waves, contest format shifts & sequential arena unlocks",
+      icon: "timeline"
     }
   ];
 
@@ -106,7 +113,9 @@
       forge:
         '<polygon points="12 2 19 7 19 17 12 22 5 17 5 7 12 2"></polygon><circle cx="12" cy="12" r="3"></circle>',
       shield:
-        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>'
+        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>',
+      timeline:
+        '<circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><line x1="6" y1="8.5" x2="6" y2="15.5"></line><line x1="11" y1="6" x2="21" y2="6"></line><line x1="11" y1="18" x2="21" y2="18"></line>'
     };
     var body = paths[iconKey] || paths.shield;
     return (

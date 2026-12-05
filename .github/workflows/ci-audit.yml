@@ -32,7 +32,7 @@ jobs:
       - name: TypeScript & ESLint check
         run: npm run lint
 
-      - name: Audit 14 subfolder HTML routes, JSON-LD, favicons, JS syntax, and sitemap
+      - name: Audit 15 subfolder HTML routes, JSON-LD, favicons, JS syntax, and sitemap
         run: |
           node -e '
           const fs = require("fs");
@@ -53,7 +53,8 @@ jobs:
             { html: "virtual-practice/index.html", rootPath: "../", assetPrefix: "../", dataPage: "virtual-practice/", script: "assets/js/pages/virtual-practice.js", loc: "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/" },
             { html: "hacking/index.html", rootPath: "../", assetPrefix: "../", dataPage: "hacking/", script: "assets/js/pages/hacking.js", loc: "https://arithmo-edge.github.io/Contest-Portal/hacking/" },
             { html: "problem-setting/index.html", rootPath: "../", assetPrefix: "../", dataPage: "problem-setting/", script: "assets/js/pages/problem-setting.js", loc: "https://arithmo-edge.github.io/Contest-Portal/problem-setting/" },
-            { html: "governance/index.html", rootPath: "../", assetPrefix: "../", dataPage: "governance/", script: "assets/js/pages/governance.js", loc: "https://arithmo-edge.github.io/Contest-Portal/governance/" }
+            { html: "governance/index.html", rootPath: "../", assetPrefix: "../", dataPage: "governance/", script: "assets/js/pages/governance.js", loc: "https://arithmo-edge.github.io/Contest-Portal/governance/" },
+            { html: "version-control/index.html", rootPath: "../", assetPrefix: "../", dataPage: "version-control/", script: "assets/js/pages/version-control.js", loc: "https://arithmo-edge.github.io/Contest-Portal/version-control/" }
           ];
 
           if (!fs.existsSync("assets/img/favicon.ico")) {
@@ -124,7 +125,7 @@ jobs:
             }
           }
 
-          console.log("All 14 routes, favicons, JSON-LD blocks, JS files, and sitemap verified.");
+          console.log("All 15 routes, favicons, JSON-LD blocks, JS files, and sitemap verified.");
           '
 
       - name: Production build & output check
@@ -135,4 +136,5 @@ jobs:
           test -f dist/assets/css/theme.css
           test -f dist/contest/general/index.html
           test -f dist/governance/index.html
+          test -f dist/version-control/index.html
           test -f dist/sitemap.xml

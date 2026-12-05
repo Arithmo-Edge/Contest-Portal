@@ -153,7 +153,8 @@
           { label: "AI Authoring Stress-Test", value: "42-Engine Unlimited Stream", accent: "cyan" },
           { label: "Attempt & Skip Rule", value: "Max 3 Tries · Point-of-No-Return" },
           { label: "Audit Buffer Rule", value: "Total + 1 Backup + Gemini Auto-Fix", accent: "violet" },
-          { label: "Legacy Achievement", value: "Gauntlet Pioneer Badge" }
+          { label: "Legacy Achievement", value: "Gauntlet Pioneer Badge" },
+          { label: "Release Wave", value: "V4.0+ (Feb 2027 Full Launch)" }
         ]
       }) +
       "</div>" +
@@ -808,6 +809,11 @@
           tag: "Voting Rule",
           question: "Who gets to vote on the custom Sunday Mega theme?",
           answer: "Verified Top-100 ranked competitors propose and vote on custom Sunday Mega format variations whenever a non-Gauntlet community Sunday Mega is scheduled."
+        },
+        {
+          tag: "V4.0+ Wave",
+          question: "Why does Sunday Mega #01 launch in February 2027 instead of December 2026?",
+          answer: "December 2026 focuses on V1.0 Pure General (#05 Mixed), V2.0 Expert Mode + Portal #10 Forge (Dec 20), and the Dec 21–22 BdMO Warm-Up Championship, while Mid-Jan–Mar 2027 rolls out single-domain #01–#04 arenas. V4.0+ in Feb 2027 unleashes the full 42-Engine AI Sunday Mega #01: The Infinite Gauntlet."
         }
       ]
     });

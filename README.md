@@ -15,7 +15,7 @@ The portal uses an extensionless **Subfolder-Index Multi-Page Architecture** tai
 Contest-Portal/
 ├── index.html                          # Depth 0 — Rulebook Hub & Format Finder
 ├── robots.txt
-├── sitemap.xml                         # Canonical trailing-slash URLs for all 14 routes
+├── sitemap.xml                         # Canonical trailing-slash URLs for all 15 routes
 ├── vite.config.ts                      # MPA subfolder middleware & static bundle copier
 ├── .github/
 │   └── workflows/
@@ -32,7 +32,7 @@ Contest-Portal/
 │       │   ├── layout.js               # Depth-aware header, dropdown, mobile drawer & reveal engine
 │       │   ├── render.js               # Shared UI components, custom selects & table builders
 │       │   └── command-palette.js      # Global Ctrl+K / Cmd+K rulebook search palette
-│       └── pages/                      # 14 guarded page renderers & interactive simulators
+│       └── pages/                      # 15 guarded page renderers & interactive simulators
 ├── contest/
 │   ├── general/index.html              # 01. General Mode
 │   ├── expert/index.html               # 02. Expert Mode
@@ -46,12 +46,13 @@ Contest-Portal/
 ├── virtual-practice/index.html         # 10. Virtual Practice Arena
 ├── hacking/index.html                  # 11. Find-the-Flaw Hacking Protocol
 ├── problem-setting/index.html          # 12. Problem Setting & Portal #10 Forge
-└── governance/index.html               # 13. Governance, 20-ELO Telemetry & QPRT-4 Charter
+├── governance/index.html               # 13. Governance, 20-ELO Telemetry & QPRT-4 Charter
+└── version-control/index.html          # 14. Version Control & Rollout Waves
 ```
 
 ---
 
-## Clean Endpoint Directory (14 Routes)
+## Clean Endpoint Directory (15 Routes)
 
 | # | Route | Depth | `data-page` | Purpose |
 | :--- | :--- | :---: | :--- | :--- |
@@ -69,6 +70,7 @@ Contest-Portal/
 | 11 | `/hacking/` | 1 | `hacking/` | Find-the-Flaw challenge window & bounty/penalty audit |
 | 12 | `/problem-setting/` | 1 | `problem-setting/` | Portal #10 Forge `1500+` pathways, 5-pillar validation & audits |
 | 13 | `/governance/` | 1 | `governance/` | 5-Tier HQ Merit Ladder, 20-ELO architecture & QPRT-4 security |
+| 14 | `/version-control/` | 1 | `version-control/` | Release waves (V1.0–V4.0+), Dec 16–22 rollout & sequential domain unlocks |
 
 ---
 

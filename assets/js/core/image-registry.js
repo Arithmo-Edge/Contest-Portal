@@ -107,6 +107,7 @@
     "home.pillar.1": "C1",
     "home.pillar.2": "M8",
     "home.pillar.3": "N1",
+    "home.pillar.4": "C9",
 
     // 01. General Mode (3)
     "general.hero": "C8",
@@ -212,7 +213,12 @@
     "governance.tier.3": "A1",
     "governance.tier.4": "M7",
     "governance.deep.0": "N6",
-    "governance.deep.1": "C6"
+    "governance.deep.1": "C6",
+
+    // Version Control (3)
+    "version-control.hero": "A8",
+    "version-control.deep.0": "W8",
+    "version-control.deep.1": "N3"
   };
 
   function resolve(slotOrAssetKey) {

@@ -98,7 +98,8 @@
           { label: "Academic Divisions", value: "4 Standalone Rooms (No Shared Dropdown)" },
           { label: "Security & Gate", value: "QPRT-4 -> All Papers Passed" },
           { label: "Top-10 Awards", value: "Medals (×N) + Printable Certificates", accent: "violet" },
-          { label: "Participant Badge", value: ev.badge }
+          { label: "Participant Badge", value: ev.badge },
+          { label: "December Scope", value: "V2.1+ · Mixed & Seasonal Only (No #01–#04)" }
         ]
       }) +
       "</div>" +
@@ -490,7 +491,7 @@
       '<div class="ae-filter-label">Sum of 5 Arena ELOs: <span class="mono ae-accent-cyan" id="ae-ar-sum-val">' +
       uiState.arenaFiveSum +
       "</span></div>" +
-      '<input type="range" id="ae-ar-sum" min="2500" max="15000" step="100" value="' +
+      '<input type="range" id="ae-ar-sum" min="300" max="15000" step="100" value="' +
       uiState.arenaFiveSum +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Sum of 5 Arena ELOs" />' +
       "</div>" +
@@ -519,7 +520,7 @@
       overallInfo.arenaSum +
       "</span>" +
       '<span class="ae-kpi-label">5 Core Arena Sum</span>' +
-      '<span class="ae-kpi-sub">100% weight</span>' +
+      '<span class="ae-kpi-sub">100% weight · 300 Day-1 floor (5 &times; 60)</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-amber" data-count-key="champ-ar-champ" data-count-to="' +
@@ -1098,7 +1099,7 @@
     var sumSlider = doc.getElementById("ae-ar-sum");
     if (sumSlider) {
       sumSlider.addEventListener("input", function () {
-        uiState.arenaFiveSum = parseInt(this.value, 10) || 2500;
+        uiState.arenaFiveSum = parseInt(this.value, 10) || 300;
         updateAllRounderInPlace();
       });
     }
@@ -1235,6 +1236,11 @@
           tag: "Stacking Medals",
           question: "Do Top-10 Stacking Medals carry across different seasonal cycles?",
           answer: "Yes. Every Top-10 finish across National and Seasonal Championships increments your permanent Medal (×N) counter alongside downloadable cryptographic certificates."
+        },
+        {
+          tag: "Dec Rollout",
+          question: "Do isolated single-subject domain arenas run during December alongside BdMO Warm-Up?",
+          answer: "No. Following the Dec 20 (V2.0) unlock of Expert Mode and Portal #10 Arithmo Forge, the Dec 21–22 BdMO Special Warm-Up Championship and the rest of December run strictly Mixed Olympiad (#05) and seasonal formats; #01–#04 domain arenas unlock sequentially Mid-Jan–Mar 2027."
         }
       ]
     });

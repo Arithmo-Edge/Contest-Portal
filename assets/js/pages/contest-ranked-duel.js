@@ -125,7 +125,8 @@
           { label: "1v1 60s No-Match Fallback", value: "Stealth ELO-Mirror Cadence", accent: "violet" },
           { label: "Scoring & Wrong Penalty", value: "+5 to +50 pts · 0 Negative" },
           { label: "Joining Other Hosts", value: "100% Free & Unlimited", accent: "amber" },
-          { label: "Anti-Farming Rule", value: "Problem ELO >= Host ELO" }
+          { label: "Anti-Farming Rule", value: "Problem ELO >= Host ELO" },
+          { label: "Release Availability", value: "Day 1 · Dec 16, 2026 (V1.0 · #05 Dec / #01–#04 Jan–Mar)" }
         ]
       }) +
       "</div>" +
@@ -555,6 +556,11 @@
           tag: "PAYG Timing",
           question: "When does the 24-Hour 10-Player Room Pass ($1.99) countdown begin?",
           answer: "Its 24-hour clock starts at the moment of activation/first room launch, allowing unlimited 10-player lobbies during that entire 24-hour window."
+        },
+        {
+          tag: "Day 1 V1.0",
+          question: "Is Ranked Arena Duel live from Dec 16, 2026 during the Pure General Phase?",
+          answer: "Yes. Ranked Arena Duels (2–10p, 1–120m) launch on Day 1 (Dec 16, 2026, V1.0–V1.3) alongside Mixed Olympiad (#05) General Mode, 15m URL Direct Rival, 12 Shadow Bots, and Public Standings (#07), expanding across #01–#04 domain pools from Mid-January 2027."
         }
       ]
     });

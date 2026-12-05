@@ -11,7 +11,7 @@
   var lastFocusedEl = null;
 
   var SEARCH_INDEX = [
-    // Pages (All 14 Rulebook Routes)
+    // Pages (All 15 Rulebook Routes)
     {
       type: "Page",
       title: "Home — Weekly Rotational Schedule & 9-Format Directory",
@@ -123,6 +123,14 @@
       keywords: "governance 20-elo hq merit ladder qprt-4 badges co-founders",
       href: "governance/",
       accent: "violet"
+    },
+    {
+      type: "Page",
+      title: "Version Control — Release Waves & Sequential Arena Unlocks",
+      subtitle: "Dec 16–19 General+#05, Dec 20 Expert+Forge #10, Dec 21–22 BdMO & Mid-Jan–Mar 2027 unlocks",
+      keywords: "version control release waves timeline dec 16 dec 20 bdmo mid-jan march 2027 forge expert unlocks",
+      href: "version-control/",
+      accent: "cyan"
     },
 
     // Key Rulebook Concepts & Section Jump Targets
@@ -257,10 +265,34 @@
     {
       type: "Mechanic",
       title: "Complete 20-ELO Telemetry & 5-Tier HQ Merit Ladder",
-      subtitle: "Governance · Track 1–20 rating formulas & Core Sentinel to Prime Sovereign progression",
-      keywords: "20-elo telemetry track 16 overall all-rounder hq merit ladder",
+      subtitle: "Governance · Track 1–20 formulas (70/30 Arena ELO, Track 16 starts at 300) & HQ ladder",
+      keywords: "20-elo telemetry track 16 overall all-rounder starts at 300 70/30 0.70 expert 0.30 general arena elo 60 hq merit ladder",
       href: "governance/#governance-twenty-elo",
       accent: "cyan"
+    },
+    {
+      type: "Rollout",
+      title: "V1.0–V1.3 (Dec 16–19, 2026) · Pure General & Mixed #05 Phase",
+      subtitle: "Version Control · Core #00, Mixed #05 General Only (TRK-05 Seed 200), Duels, URL Rival & Shadow Bots",
+      keywords: "v1.0 v1.3 dec 16 dec 19 pure general mixed #05 trk-05 seed 200 standings #07",
+      href: "version-control/#rollout-waves",
+      accent: "cyan"
+    },
+    {
+      type: "Rollout",
+      title: "V2.0 (Dec 20, 2026) · Expert Mode & Portal #10 Forge Unlock",
+      subtitle: "Version Control · TRK-10 Seed 0, 70/30 Arena ELO (Seed 60), 6h Hack + 6h Grade & Arithmo Forge",
+      keywords: "v2.0 dec 20 expert mode trk-10 forge #10 70/30 arena elo seed 60 track 16 300",
+      href: "version-control/#rollout-waves",
+      accent: "violet"
+    },
+    {
+      type: "Rollout",
+      title: "V2.1+ (Dec 21–31, 2026) & V3.0 (Mid-Jan–Mar 2027) Sequential Unlocks",
+      subtitle: "Version Control · Dec 21–22 BdMO Warm-Up (TRK-17 Seed 500) & 2-month sequential #01–#04 unlocks",
+      keywords: "v2.1 v3.0 dec 21 dec 22 bdmo warm-up mixed-only december mid-jan march 2027 sequential #01 #02 #03 #04",
+      href: "version-control/#domain-unlock-schedule",
+      accent: "amber"
     }
   ];
 

@@ -352,7 +352,8 @@
           { label: "Navigation Rule", value: "Strict Hindsight Lock" },
           { label: "Proofs & Hacking", value: "No Proof Uploads · No Peer Hacking" },
           { label: "Submission Clock Bonus", value: "+30s Chess-Style Increment", accent: "amber" },
-          { label: "General ELO Baseline", value: "Isolated · Starts at 200", accent: "violet" }
+          { label: "General ELO Baseline", value: "Isolated · Starts at 200", accent: "violet" },
+          { label: "Release Rollout", value: "Dec 16 V1.0 (#05) · #01–#04 Mid-Jan 2027" }
         ]
       }) +
       "</div>" +
@@ -621,7 +622,7 @@
     var expectFormula =
       simState.arenaCode === "#05"
         ? "Overall All-Rounder ELO + Championship ELO + Last 6 Form"
-        : simState.arenaCode + " Arena ELO + Overall All-Rounder ELO + Last 6 Form";
+        : simState.arenaCode + " Arena ELO (0.70×Exp + 0.30×Gen) + Overall All-Rounder ELO + Last 6 Form";
 
     var strikeLabel =
       simState.strikes === 0
@@ -786,9 +787,9 @@
         {
           step: "01",
           phase: "Segment Selection",
-          badge: "12–120 Min",
-          title: "Pick Arena (#01–#05) & Segment Tier",
-          detail: "Enter any Monday–Saturday slot in your chosen segment (Beginner, Intermediate, Advanced, Master, or Open) with zero entry cost.",
+          badge: "Dec 16 V1.0+",
+          title: "Pick Active Arena (#05 Dec; #01–#04 Mid-Jan 2027) & Segment",
+          detail: "General Mode launches Day 1 (Dec 16) with Mixed Mathematical Olympiad (#05) at zero entry cost; single-domain #01–#04 rounds unlock sequentially Mid-Jan–Mar 2027.",
           iconKey: "clock",
           accent: "cyan"
         },
@@ -854,7 +855,7 @@
           bullets: [
             "No peer hacking during General rounds (auto-graded precision)",
             "Arena #05 uses Overall All-Rounder + Championship + Last 6",
-            "Arenas #01–#04 use specific Arena ELO + All-Rounder + Last 6"
+            "Arenas #01–#04 use specific Arena ELO (0.70×Exp + 0.30×Gen) + All-Rounder + Last 6"
           ],
           diagram: "pipeline-steps",
           accent: "amber"
@@ -883,6 +884,11 @@
           tag: "Segment Scope",
           question: "Can a Grandmaster enter a Beginner segment rated for General ELO?",
           answer: "Competing outside your qualified rating band or below floor defaults the entry to Mandatory Unrated so beginner segments stay fair and free of smurf farming."
+        },
+        {
+          tag: "Dec 16 Rollout",
+          question: "Which arenas run in General Mode during December 2026 vs 2027?",
+          answer: "From Dec 16–19, 2026 (V1.0–V1.3), General Mode is the sole live track running Mixed Mathematical Olympiad (#05, TRK-05 Seed 200) alongside Duels, URL Rivals, and Shadow Bots. Throughout December only Mixed (#05) and seasonal rounds run; #01–#04 single-domain arenas unlock sequentially over a 2-month window starting Mid-January 2027."
         }
       ]
     });
