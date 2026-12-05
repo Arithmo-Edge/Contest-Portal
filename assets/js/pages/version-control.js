@@ -243,6 +243,13 @@
     );
   }
 
+  function metricPillTone(accent) {
+    if (accent === "green" || accent === "emerald") return "emerald";
+    if (accent === "violet") return "violet";
+    if (accent === "amber") return "amber";
+    return "cyan";
+  }
+
   function renderComparisonSection(spec) {
     var filterOptions = [
       { id: "all", label: "All 5 Release Waves" },
@@ -275,58 +282,94 @@
       return true;
     });
 
-    var phaseRows = visiblePhases
+    var phaseCards = visiblePhases
       .map(function (ph) {
+        var dateTone = metricPillTone(ph.accent);
+        var trackTone = ph.id === "v1-0-general-mixed" ? "cyan" : "violet";
         return (
-          "<tr>" +
-          '<td class="ae-day-label">' +
+          '<article class="ae-split-card">' +
+          '<div class="ae-split-card-left">' +
+          '<h3 class="ae-split-card-title">' +
           global.AE_RENDER.esc(ph.version + " · " + ph.name) +
-          "</td>" +
-          '<td class="mono ' +
-          global.AE_RENDER.accentTextClass(ph.accent) +
-          '" style="white-space: nowrap;">' +
+          "</h3>" +
+          '<span class="ae-metric-pill ae-metric-pill--' +
+          dateTone +
+          ' ae-split-pill">' +
           global.AE_RENDER.esc(ph.dates) +
-          "</td>" +
-          "<td>" +
+          "</span>" +
+          "</div>" +
+          '<div class="ae-split-card-right">' +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">ACTIVE ARENAS</span>' +
+          '<div class="ae-split-value">' +
           global.AE_RENDER.esc(ph.activeArenas) +
-          "</td>" +
-          "<td>" +
+          "</div>" +
+          "</div>" +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">CONTEST FORMATS</span>' +
+          '<div class="ae-split-value">' +
           global.AE_RENDER.esc(ph.activeFormats) +
-          "</td>" +
-          '<td class="mono" style="font-size: 0.78rem;">' +
+          "</div>" +
+          "</div>" +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">ACTIVE ELO TRACKS</span>' +
+          '<span class="ae-metric-pill ae-metric-pill--' +
+          trackTone +
+          ' ae-split-badge">' +
           global.AE_RENDER.esc(ph.activeTracks) +
-          "</td>" +
-          "<td>" +
+          "</span>" +
+          "</div>" +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">ARITHMO FORGE (#10)</span>' +
+          '<div class="ae-split-value">' +
           global.AE_RENDER.esc(ph.forgeState) +
-          "</td>" +
-          "</tr>"
+          "</div>" +
+          "</div>" +
+          "</div>" +
+          "</article>"
         );
       })
       .join("");
 
-    var domainRows = spec.domainUnlockSchedule
+    var domainCards = spec.domainUnlockSchedule
       .map(function (d) {
         return (
-          "<tr>" +
-          '<td class="ae-day-label">' +
+          '<article class="ae-split-card">' +
+          '<div class="ae-split-card-left">' +
+          '<h3 class="ae-split-card-title">' +
           global.AE_RENDER.esc(d.arena) +
-          "</td>" +
-          '<td class="mono ae-accent-cyan" style="white-space: nowrap;">' +
+          "</h3>" +
+          '<span class="ae-metric-pill ae-metric-pill--cyan ae-split-pill">' +
           global.AE_RENDER.esc(d.unlockWindow) +
-          "</td>" +
-          "<td>" +
+          "</span>" +
+          "</div>" +
+          '<div class="ae-split-card-right">' +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">GENERAL TRACK</span>' +
+          '<div class="ae-split-value">' +
           global.AE_RENDER.esc(d.generalLaunch) +
-          "</td>" +
-          "<td>" +
+          "</div>" +
+          "</div>" +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">EXPERT TRACK</span>' +
+          '<div class="ae-split-value">' +
           global.AE_RENDER.esc(d.expertLaunch) +
-          "</td>" +
-          '<td class="mono ae-accent-amber">' +
+          "</div>" +
+          "</div>" +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">70/30 ARENA SEED</span>' +
+          '<span class="ae-metric-pill ae-metric-pill--amber ae-split-badge">' +
           global.AE_RENDER.esc(d.arenaSeed) +
-          "</td>" +
-          "<td>" +
+          "</span>" +
+          "</div>" +
+          '<div class="ae-split-cell">' +
+          '<span class="ae-split-micro-label">ROLLOUT POLICY NOTE</span>' +
+          '<div class="ae-split-value">' +
           global.AE_RENDER.esc(d.notes) +
-          "</td>" +
-          "</tr>"
+          "</div>" +
+          "</div>" +
+          "</div>" +
+          "</article>"
         );
       })
       .join("");
@@ -344,24 +387,9 @@
       filterButtons +
       "</div>" +
       "</div>" +
-      '<div class="ae-table-block" style="margin-bottom: 34px;">' +
-      '<div class="table-swipe-hint" aria-hidden="true">&larr; Swipe table &rarr;</div>' +
-      '<div class="table-scroll-wrapper">' +
-      '<table class="ae-schedule-table">' +
-      "<thead>" +
-      "<tr>" +
-      '<th scope="col">Release Wave</th>' +
-      '<th scope="col">Rollout Dates</th>' +
-      '<th scope="col">Active Arenas</th>' +
-      '<th scope="col">Contest Formats</th>' +
-      '<th scope="col">Active ELO Tracks</th>' +
-      '<th scope="col">Arithmo Forge (#10)</th>' +
-      "</tr>" +
-      "</thead>" +
-      '<tbody id="ae-vc-matrix-body">' +
-      phaseRows +
-      "</tbody>" +
-      "</table>" +
+      '<div class="ae-table-block" style="margin-bottom: 40px;">' +
+      '<div class="ae-split-card-list" id="ae-vc-matrix-body">' +
+      phaseCards +
       "</div>" +
       "</div>" +
       '<div class="ae-section-header" id="domain-unlock-schedule">' +
@@ -370,23 +398,8 @@
       '<p class="ae-prose">December runs strictly Mixed Olympiad (#05) and seasonal championships; the 4 single-domain Subject Arenas unlock one by one sequentially across a 2-month window starting Mid-January 2027.</p>' +
       "</div>" +
       '<div class="ae-table-block">' +
-      '<div class="table-swipe-hint" aria-hidden="true">&larr; Swipe table &rarr;</div>' +
-      '<div class="table-scroll-wrapper">' +
-      '<table class="ae-schedule-table">' +
-      "<thead>" +
-      "<tr>" +
-      '<th scope="col">Core Arena</th>' +
-      '<th scope="col">Unlock Window</th>' +
-      '<th scope="col">General Track</th>' +
-      '<th scope="col">Expert Track</th>' +
-      '<th scope="col">70/30 Arena Seed</th>' +
-      '<th scope="col">Rollout Policy Note</th>' +
-      "</tr>" +
-      "</thead>" +
-      "<tbody>" +
-      domainRows +
-      "</tbody>" +
-      "</table>" +
+      '<div class="ae-split-card-list">' +
+      domainCards +
       "</div>" +
       "</div>" +
       "</div>" +
