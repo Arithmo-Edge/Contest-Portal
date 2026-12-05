@@ -124,7 +124,8 @@
           { label: "Room Size & Durations", value: "2–10 Friends · 1–120 Mins" },
           { label: "Default Rating State", value: "Unrated (Consent Rated Opt-In)" },
           { label: "Free Tier Host Quota", value: "5 Direct Challenges / Month", accent: "violet" },
-          { label: "Joining Invited Friends", value: "100% Free Always" }
+          { label: "Joining Invited Friends", value: "100% Free Always" },
+          { label: "Release Availability", value: "Day 1 · Dec 16, 2026 (V1.0 Launch)" }
         ]
       }) +
       "</div>" +
@@ -565,6 +566,11 @@
           tag: "PAYG Room",
           question: "Can a Free-tier host invite 10 friends using the $1.99 24-Hour Room Pass?",
           answer: "Yes. Activating a 24-Hour Room Pass temporarily lifts your room cap to 10 players regardless of your underlying subscription tier."
+        },
+        {
+          tag: "Day 1 V1.0",
+          question: "Does the 15-minute URL Direct Rival Challenge launch on Dec 16, 2026?",
+          answer: "Yes. The 15-minute URL Direct Rival Challenge launches on Day 1 (Dec 16, 2026, V1.0–V1.3) alongside Mixed Olympiad (#05) General Mode, 2–10p Arena Duels, 12 Shadow Bots, and Public Standings (#07)."
         }
       ]
     });

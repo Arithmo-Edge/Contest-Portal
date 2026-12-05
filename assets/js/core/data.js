@@ -42,7 +42,7 @@
       ],
       totalContests: 9,
       eloTrackCount: 20,
-      totalRoutes: 14
+      totalRoutes: 15
     },
 
     navigation: [
@@ -51,15 +51,16 @@
       { id: "virtual-practice", label: "Virtual Practice", route: "virtual-practice/", href: resolveRoute("virtual-practice/"), type: "link" },
       { id: "hacking", label: "Hacking", route: "hacking/", href: resolveRoute("hacking/"), type: "link" },
       { id: "problem-setting", label: "Problem Setting", route: "problem-setting/", href: resolveRoute("problem-setting/"), type: "link" },
-      { id: "governance", label: "Governance", route: "governance/", href: resolveRoute("governance/"), type: "link" }
+      { id: "governance", label: "Governance", route: "governance/", href: resolveRoute("governance/"), type: "link" },
+      { id: "version-control", label: "Version Control", route: "version-control/", href: resolveRoute("version-control/"), type: "link" }
     ],
 
     coreArenas: [
-      { code: "#01", name: "Number Theory", scope: "Single-Arena Domain" },
-      { code: "#02", name: "Algebra", scope: "Single-Arena Domain" },
-      { code: "#03", name: "Geometry", scope: "Single-Arena Domain" },
-      { code: "#04", name: "Combinatorics & Permutation", scope: "Single-Arena Domain" },
-      { code: "#05", name: "Mixed Mathematical Olympiad", scope: "All-Domain Mixed" }
+      { code: "#01", name: "Number Theory", scope: "Single-Arena Domain · Sequential Unlock (Mid-Jan–Mar 2027)" },
+      { code: "#02", name: "Algebra", scope: "Single-Arena Domain · Sequential Unlock (Mid-Jan–Mar 2027)" },
+      { code: "#03", name: "Geometry", scope: "Single-Arena Domain · Sequential Unlock (Mid-Jan–Mar 2027)" },
+      { code: "#04", name: "Combinatorics & Permutation", scope: "Single-Arena Domain · Sequential Unlock (Mid-Jan–Mar 2027)" },
+      { code: "#05", name: "Mixed Mathematical Olympiad", scope: "All-Domain Mixed · Active Day 1 (Dec 16, 2026)" }
     ],
 
     contests: [
@@ -82,10 +83,10 @@
         cadenceGroup: "weekly",
         eloScope: "Isolated General ELO (starts at 200)",
         summary:
-          "100% Free high-speed sequential computational arena across the 5 Core Arenas (#01–#05). Features 4 Codeforces-Div style upper-capped segments, zero-dashboard Zen Focus UI, hindsight lock, +30s submission increment, and conditional overtime.",
+          "100% Free high-speed sequential computational arena launching Day 1 (Dec 16, 2026 V1.0) with Flagship Mixed Olympiad (#05), expanding sequentially to single-domain rounds (#01–#04) across Mid-Jan–Mar 2027. Features 4 upper-capped segments, Zen Focus UI, hindsight lock, and +30s increment.",
         highlights: [
           "4 rated segments: Initiate (<=1199), Contender (<=1799), Advanced (<=2399), Finalist (Unlimited)",
-          "Deterministic numeric/integer answers with optional halved-point 4-option MCQ unlock",
+          "Dec 16–19 Pure General & Mixed (#05) launch; #01–#04 unlock sequentially Mid-Jan–Mar 2027",
           "3-Strike Tab-Switch Security, +30s server increment, and T+30m to T+3h ELO settlement"
         ]
       },
@@ -108,11 +109,11 @@
         cadenceGroup: "weekly",
         eloScope: "Advanced Domain & Expert ELO Tracks",
         summary:
-          "Upper-tier division running high-rigor Codeforces-Div style Domain Rounds (#01–#04) and advanced Friday Guaranteed Mixed Olympiad (#05) tracks for seasoned problem solvers.",
+          "Upper-tier deductive proof arena unlocking Dec 20, 2026 (V2.0) alongside Portal #10 Arithmo Forge—activating TRK-10 (Seed 0) and full 70/30 Arena ELO (Seed 60) across Friday Mixed (#05) in Dec and sequential #01–#04 Domain Rounds from Mid-Jan 2027.",
         highlights: [
-          "High-complexity problems in Mon–Thu Domain Rounds (#01–#04)",
-          "Calibrated for upper-tier specialists in the 20-ELO ecosystem",
-          "Strict proof-integrity and anti-guess scoring discipline"
+          "Unlocks Dec 20 (V2.0) with 0–7 IMO rubric, 2–5 decay, +1m increment & upload pause",
+          "6h Room-based Find-the-Flaw hacking + 6h reconciliation (T+12h settlement)",
+          "Mixed (#05) runs all of December; #01–#04 unlock sequentially Mid-Jan–Mar 2027"
         ]
       },
       {
@@ -134,11 +135,11 @@
         cadenceGroup: "periodic",
         eloScope: "Composite & Multi-Domain ELO",
         summary:
-          "Periodic Sunday flagship contest bringing together extended multi-domain problem sets across the full competitive pyramid for high-significance ELO calibration.",
+          "Periodic Sunday flagship contest launching in V4.0+ (February 2027) with Sunday Mega #01: The Infinite Gauntlet—uniting extended multi-domain 42-Engine AI streams, Total + 1 Forge #10 audits, and high-leverage Championship ELO.",
         highlights: [
-          "Scheduled in the Periodic Sunday Mega Contest window",
-          "Combines breadth and depth across mathematical domains",
-          "Serves as a major platform-wide benchmark round"
+          "Full V4.0+ flagship launch in Feb 2027 (Sunday Mega #01: The Infinite Gauntlet)",
+          "4-Stage Total + 1 Backup audit pipeline via Portal #10 Arithmo Forge",
+          "Feeds Championship ELO (TRK-17) and +35% into Overall All-Rounder ELO"
         ]
       },
       {
@@ -153,18 +154,18 @@
         accent: "cyan",
         cadence: "On-Demand Matchmaking",
         cadenceShort: "On-Demand",
-        opponent: "1v1 Matched Rival",
+        opponent: "2–10P Matched Pool",
         teamMode: "solo",
         difficultyTier: "adaptive",
         goalTags: ["duel", "rating", "speed"],
         cadenceGroup: "on-demand",
         eloScope: "Arena Duel & Domain ELO",
         summary:
-          "Real-time rated 1v1 matchmaking arena pairing competitors of comparable rating into synchronized head-to-head problem solving duels.",
+          "Real-time rated 2–10 player global matchmaking (1–120 minutes) active from Day 1 (Dec 16, 2026 V1.0), pairing competitors into synchronized unseen + 42-Engine AI duels with 60s stealth ELO-mirror fallback.",
         highlights: [
-          "Automated ELO-matched 1v1 pairing",
-          "Live head-to-head scoreboard resolution",
-          "Available outside scheduled weekly round windows"
+          "Day 1 (Dec 16 V1.0) launch: 2–10P rooms across 1–120 minutes",
+          "Live head-to-head scoreboard with +5 to +50 pts & 0 negative marks",
+          "Enforces Hard Anti-Farming ELO floor & Public Standings (#07)"
         ]
       },
       {
@@ -186,11 +187,11 @@
         cadenceGroup: "on-demand",
         eloScope: "Direct Challenge / Configurable Rating",
         summary:
-          "Direct link challenge system enabling any user to generate a dedicated contest URL and invite a chosen rival into an immediate head-to-head match.",
+          "Direct 15-minute private invite link system active from Day 1 (Dec 16, 2026 V1.0), enabling 2–10 friends to duel with zero quota deduction on unaccepted expiry and optional mutual-consent Rated mode.",
         highlights: [
-          "Shareable direct-challenge URL generation",
-          "Targeted domain and mode configuration between rivals",
-          "Ideal for structured peer sparring and training matches"
+          "Day 1 (Dec 16 V1.0) launch: 15-min shareable URL & @handle rooms",
+          "Zero quota or token deduction if invite expires unaccepted",
+          "Unrated sparring default with mutual-consent Rated mode"
         ]
       },
       {
@@ -205,18 +206,18 @@
         accent: "violet",
         cadence: "24/7 Asynchronous",
         cadenceShort: "Always Open",
-        opponent: "Calibrated Shadow Bot",
+        opponent: "12 Calibrated Shadow Bots",
         teamMode: "solo",
         difficultyTier: "tiered",
         goalTags: ["practice", "speed", "domain-mastery"],
         cadenceGroup: "on-demand",
         eloScope: "Gauntlet Benchmark & Pace Calibration",
         summary:
-          "Asynchronous solo gauntlet against calibrated Shadow Bot pacing profiles, enabling repeatable timed pressure testing without waiting for live opponents.",
+          "Asynchronous 24/7 solo gauntlet active from Day 1 (Dec 16, 2026 V1.0) against 12 calibrated Shadow Bots (42s Spark BOT to 7s Apex BOT) with Anti-Farming Rated Shield.",
         highlights: [
-          "Calibrated Shadow Bot opponent pacing profiles",
-          "Always-available timed benchmarking across skill bands",
-          "Pairs directly with Virtual Practice training cycles"
+          "Day 1 (Dec 16 V1.0) launch: 12 calibrated AI Shadow Bots (0–3200+ ELO)",
+          "Below Live ELO locks to Unrated; >= Live ELO defaults to 100% Rated",
+          "Pairs directly with Ranked Arena Duel pacing & Virtual Practice"
         ]
       },
       {
@@ -238,11 +239,11 @@
         cadenceGroup: "seasonal",
         eloScope: "Championship Standings & Title Tracks",
         summary:
-          "Formal seasonal and national title competitions hosted during reserved Saturday championship slots and seasonal calendar cycles.",
+          "100% Free seasonal and national flagship championships launching V2.1+ with the Dec 21–22, 2026 BdMO Special Warm-Up Championship across 4 standalone categories and 500-seed Championship ELO (TRK-17); December runs strictly Mixed (#05) & seasonal showcases.",
         highlights: [
-          "Hosted in dedicated Saturday & Seasonal event windows",
-          "Formal title progression and regional/seasonal brackets",
-          "Governed by strict Olympiad Edge integrity rules"
+          "Inaugural Dec 21–22 BdMO Warm-Up: Primary 60m, Junior 75m, Secondary 100m, HS 120m",
+          "Isolated TRK-17 Championship ELO (500 hidden seed, 35% All-Rounder weight)",
+          "Strictly Mixed Olympiad (#05) & seasonal rounds in Dec; no isolated #01–#04"
         ]
       },
       {
@@ -306,10 +307,11 @@
         eventType: "Frequent Codeforces-Div Style Domain Rounds",
         accent: "cyan",
         description:
-          "High-frequency domain-isolated rounds (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation) across General Mode and Expert Mode.",
+          "High-frequency domain-isolated rounds (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation) unlocking one by one sequentially over a 2-month window (Mid-January–March 2027); December runs Mixed Olympiad (#05) and seasonal contests only.",
         relatedLinks: [
           { label: "01. General Mode", href: resolveRoute("contest/general/") },
-          { label: "02. Expert Mode", href: resolveRoute("contest/expert/") }
+          { label: "02. Expert Mode", href: resolveRoute("contest/expert/") },
+          { label: "Version Control", href: resolveRoute("version-control/") }
         ]
       },
       {
@@ -318,7 +320,7 @@
         eventType: "Guaranteed Mixed Olympiad",
         accent: "violet",
         description:
-          "The guaranteed weekly Mixed Mathematical Olympiad (#05) uniting balanced problem sets across General and Expert tracks.",
+          "The guaranteed weekly Mixed Mathematical Olympiad (#05): active Day 1 (Dec 16, 2026) in General Mode only, uniting with Expert Mode on Dec 20 (V2.0) and serving as the exclusive scheduled format throughout December.",
         relatedLinks: [
           { label: "01. General Mode", href: resolveRoute("contest/general/") },
           { label: "02. Expert Mode", href: resolveRoute("contest/expert/") }
@@ -330,7 +332,7 @@
         eventType: "Rest Day & Seasonal / Sponsored Events",
         accent: "amber",
         description:
-          "Official weekly recovery window reserved for National & Seasonal Championships, Inter-Academy Clashes, and sponsored special events.",
+          "Official weekly recovery window reserved for National & Seasonal Championships (launching Dec 21–22 BdMO Warm-Up), Inter-Academy Clashes, and sponsored special events.",
         relatedLinks: [
           { label: "07. National & Seasonal", href: resolveRoute("contest/championships/") },
           { label: "08. Inter-Academy Clashes", href: resolveRoute("contest/academy-clashes/") }
@@ -342,7 +344,7 @@
         eventType: "Periodic Sunday Mega Contest",
         accent: "amber",
         description:
-          "Periodic extended marathon contest bringing together the entire competitive pool for deep multi-domain ELO calibration.",
+          "Periodic extended marathon contest launching in V4.0+ (February 2027) with Sunday Mega #01: The Infinite Gauntlet for deep multi-domain ELO calibration.",
         relatedLinks: [
           { label: "03. Sunday Mega Contest", href: resolveRoute("contest/sunday-mega/") }
         ]
@@ -426,6 +428,14 @@
         kicker: "Integrity & Oversight",
         summary:
           "Anti-cheating enforcement, dispute resolution, rating audit policies, and Olympiad Edge stewardship led by the co-founders."
+      },
+      {
+        title: "Version Control",
+        route: "version-control/",
+        href: resolveRoute("version-control/"),
+        kicker: "Rollout & Release Waves",
+        summary:
+          "Release wave changelog detailing Dec 16–19 Pure General & Mixed (#05), Dec 20 Expert & Forge #10 unlock, Dec 21–22 BdMO Warm-Up, and Mid-Jan–Mar 2027 sequential domain unlocks."
       }
     ],
 
@@ -1593,6 +1603,193 @@
           clockRule: "60m Gauntlet · Unseen Pool Sync",
           ratingEffect: "Mandatory Unrated",
           detail: "Simulate historic Sunday Mega flagship sets and Portal #13 Arithmo Database adapted problems with full solution walkthroughs after completion."
+        }
+      ]
+    },
+
+    versionControlSpec: {
+      title: "Platform Rollout Timeline & Version Control",
+      subtitle:
+        "Canonical release wave architecture tracking how Arithmo-Edge evolves from Pure General & Mixed (#05) on Dec 16–19, 2026 through Expert Mode + Forge #10 on Dec 20, BdMO Warm-Up on Dec 21–22, 2-month sequential Domain Arena unlocks (#01–#04) in Mid-Jan–Mar 2027, and full 42-Engine AI, Academy Clashes, and World Cup deployment.",
+      phases: [
+        {
+          id: "v1-0-general-mixed",
+          version: "V1.0 – V1.3",
+          dates: "Dec 16 – Dec 19, 2026",
+          name: "Pure General & Mixed Phase",
+          accent: "cyan",
+          status: "Launch Baseline",
+          badge: "Day 1 · General Only",
+          activePortals: "Core Portal (#00) + Public Standings (#07) + Mixed Olympiad (#05)",
+          activeArenas: "#05 Mixed Mathematical Olympiad ONLY (No isolated #01–#04)",
+          activeFormats: "General Mode (TRK-05), 2–10p Arena Duels (1–120m), 15-min URL Direct Rival, 12 Shadow Bots",
+          activeTracks: "TRK-05 (Mixed General ELO, Seed 200)",
+          expertState: "Locked until Dec 20 (Zero proof grading)",
+          forgeState: "Locked until Dec 20 (HQ-authored launch rounds)",
+          summary:
+            "Launches Core Portal (#00) and Flagship Mixed Mathematical Olympiad (#05) ONLY in speed/numeric/MCQ General Mode (TRK-05, Seed 200), alongside 2–10p Arena Duels (1–120m), 15-min URL Direct Rival rooms, 12 Shadow Bots, and live Public Standings (#07).",
+          deltas: [
+            "Core Portal (#00) & Public Standings (#07) go live for global competition",
+            "Only Mixed Olympiad (#05) runs in General Mode (TRK-05, Seed 200); Expert proof grading remains locked until Dec 20",
+            "On-demand 2–10p Ranked Arena Duels (1–120m), 15-min URL Direct Rivals, and 12 Shadow Bots launch Day 1",
+            "3-Strike Tab-Switch Security, +30s server clock increment, and 3-hour Answer-Key appeals active"
+          ]
+        },
+        {
+          id: "v2-0-expert-forge",
+          version: "V2.0",
+          dates: "Dec 20, 2026",
+          name: "Expert System + Arithmo Forge #10 Unlock",
+          accent: "violet",
+          status: "Core Rating Activation",
+          badge: "70/30 ELO + Forge #10",
+          activePortals: "Core Portal (#00), Public Standings (#07), Arithmo Forge (#10)",
+          activeArenas: "#05 Mixed Mathematical Olympiad (General + Expert)",
+          activeFormats: "Expert Mode (TRK-10) + General Mode (#05) + 5-Pillar Forge Problem Authoring",
+          activeTracks: "TRK-05 (200), TRK-10 (0), TRK-15 (70/30 Seed 60), TRK-16 (300 baseline), TRK-18/19",
+          expertState: "Unlocked (0–7 IMO rubric, 2–5 decay, +1m + upload pause, 6h Hack + 6h grade = T+12h)",
+          forgeState: "Portal #10 Arithmo Forge Launches (5-Pillar validation & Total + 1 audits)",
+          summary:
+            "Unlocks Expert Mode (TRK-10, Seed 0) with 0–7 Olympiad rubric grading, 2–5 attempt decay, +1m increment + upload pause, and 6h Find-the-Flaw + 6h server grading (T+12h settlement)—activating full 70/30 Arena ELO (0.70 × Expert + 0.30 × General, Seed 60) while launching Portal #10 Arithmo Forge ahead of championships.",
+          deltas: [
+            "Expert Mode (TRK-10, Seed 0) activates with 5-min Contract Lock, 1m late-entry lock, and 5-Strike protection",
+            "Full 70/30 Arena ELO formula activates: (0.70 × Expert) + (0.30 × General), Seed 60 (Track #16 Day-1 baseline 300)",
+            "6h Room-based Find-the-Flaw Hacking (T+0–6h) + 6h Server Reconciliation (T+6h–12h) = T+12h settlement",
+            "Portal #10 Arithmo Forge opens with 5-Pillar automated validation (PlagioGuard >75%, RedTeam, SymPy, DifficultyCalibrator, Attestation)"
+          ]
+        },
+        {
+          id: "v2-1-bdmo-december",
+          version: "V2.1+",
+          dates: "Dec 21 – Dec 31, 2026",
+          name: "BdMO Warm-Up & Seasonal Mixed Championships",
+          accent: "amber",
+          status: "December Championship Wave",
+          badge: "BdMO · TRK-17 Seed 500",
+          activePortals: "Core Portal (#00), Standings (#07), Forge (#10), Seasonal Championship Rooms",
+          activeArenas: "Strictly Mixed Olympiad (#05) & Seasonal Contests (Zero isolated #01–#04)",
+          activeFormats: "BdMO Special Warm-Up Championship (Dec 21–22) + Mixed (#05) General/Expert + On-Demand",
+          activeTracks: "TRK-05, TRK-10, TRK-15 (60), TRK-16 (300), TRK-17 Championship ELO (0 vs 500 backend seed, 35% weight)",
+          expertState: "Active in Mixed (#05) + Secondary/HS Championship proof rooms",
+          forgeState: "Active for human-authored QPRT-4 Championship & seasonal sets",
+          summary:
+            "Hosts the inaugural BdMO Special Warm-Up Championship on Dec 21–22 across Primary (60m), Junior (75m), Secondary (100m), and Higher Secondary (120m) standalone rooms, calibrating 500-seed Championship ELO (TRK-17). Throughout all of December, only Mixed Olympiad (#05) and custom seasonal contests run—no isolated single-subject domain arenas run in December.",
+          deltas: [
+            "Dec 21–22: Inaugural BdMO Special Warm-Up Championship (Primary 60m, Junior 75m, Secondary 100m, Higher Secondary 120m)",
+            "Activates Track #17 Championship ELO (visible 0 vs hidden 500 backend calibration seed; 35% weight into Track #16)",
+            "QPRT-4 Anti-Cheat, 'All Papers Passed' gate, Top-10 stacking medals (×N) & printable certificates go live",
+            "December Policy Lock: Strictly Mixed Olympiad (#05) + seasonal/custom rounds only; #01–#04 domain arenas remain held until Mid-January"
+          ]
+        },
+        {
+          id: "v3-0-domain-rollout",
+          version: "V3.0",
+          dates: "Mid-Jan – Mar 2027",
+          name: "2-Month Sequential Domain Arena Rollout",
+          accent: "green",
+          status: "Domain Expansion Wave",
+          badge: "Sequential #01–#04 Unlocks",
+          activePortals: "Core Portal (#00), Standings (#07), Forge (#10), Portal #13 Archive",
+          activeArenas: "#05 Mixed + Sequential Unlock of #01 NT, #02 Algebra, #03 Geometry, #04 Combinatorics",
+          activeFormats: "Full Mon–Thu Domain Rounds (#01–#04) + Fri Mixed (#05) across General & Expert + Virtual Practice",
+          activeTracks: "TRK-01..15 (All 5 General, 5 Expert & 5 70/30 Arena ELOs), TRK-16 (300 Day-1 sum = 5 × 60), TRK-17..19",
+          expertState: "Active across all 5 Core Arenas as each domain unlocks",
+          forgeState: "Expanded to domain-specific Mon–Thu Forge authoring queues",
+          summary:
+            "Starting Mid-January 2027, the 4 single-subject Domain Arenas (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation) unlock one by one sequentially over a 2-month window—completing the full Mon–Thu Domain Round schedule and all 15 Core General/Expert/Arena rating tracks.",
+          deltas: [
+            "Sequential 2-month rollout starting Mid-January 2027: #01 Number Theory -> #02 Algebra -> #03 Geometry -> #04 Combinatorics & Permutation",
+            "Activates isolated domain tracks TRK-01..04 (General, Seed 200) and TRK-06..09 (Expert, Seed 0)",
+            "Activates all 5 70/30 Core Arena tracks TRK-11..15 ((0.70 × Expert) + (0.30 × General), Seed 60 each; 5 × 60 = 300 Track #16 Day-1 sum)",
+            "Establishes full Mon–Thu (#01–#04) + Friday Guaranteed Mixed (#05) rotational cadence"
+          ]
+        },
+        {
+          id: "v4-0-ecosystem-full",
+          version: "V4.0+",
+          dates: "Feb 2027+ Full Scale",
+          name: "42-Engine AI, Academy Clashes & Annual World Cup",
+          accent: "cyan",
+          status: "Full Ecosystem Horizon",
+          badge: "42-Engine · Portal #09 · World Cup",
+          activePortals: "All Portals (#00, #07, #09 Academy Arena, #10 Forge, #12 HQ War-Room, #13 Database)",
+          activeArenas: "All 5 Core Arenas (#01–#05) + Infinite Gauntlet Stream + Institutional Lockout Brackets",
+          activeFormats: "Sunday Mega #01: Infinite Gauntlet (Feb 2027), Portal #09 Inter-Academy Clashes, Annual World Cup (128 -> 4)",
+          activeTracks: "All 20 ELO Tracks (TRK-01..20 incl. Dual-Layer Academy ELO 50%/10% spillover & Track #16 300 baseline)",
+          expertState: "Full weekly Expert Mode + Hybrid World Cup & Academy Proof/Lockout integration",
+          forgeState: "Full 4-Stage Total + 1 Sunday Mega pipeline + Portal #09 custom/internal authoring",
+          summary:
+            "Completes Arithmo-Edge's full 20-ELO ecosystem: launches Sunday Mega #01: The Infinite Gauntlet in Feb 2027 on the 42-Engine AI core, opens Portal #09 Inter-Academy Clashes with Dual-Handle isolation and Track #20 Academy ELO, and seeds the Top 128 Annual World Cup elimination funnel from Track #16.",
+          deltas: [
+            "Feb 2027 Full Launch: Sunday Mega #01: The Infinite Gauntlet (60m Zero-Dashboard 42-Engine AI stream, 3 tries, Point-of-No-Return skip)",
+            "Portal #09 (Arithmo Academy Arena) unlocks with KYB verification, @username-academyname dual handles, Fastest First-Solve Lockout & TRK-20",
+            "TRK-20 Member Academy ELO feeds 50% into Track #16 Overall All-Rounder ELO & 10% into Track #18 Contribution ELO",
+            "Annual World Cup seeds Top 128 Overall All-Rounders (5×70/30 Arenas + 35% Champ + 50% Academy) into 128 -> Final 4 elimination"
+          ]
+        }
+      ],
+      domainUnlockSchedule: [
+        {
+          arena: "#05 Mixed Mathematical Olympiad",
+          unlockWindow: "Dec 16, 2026 (V1.0 Day 1)",
+          generalLaunch: "Dec 16, 2026 (TRK-05, Seed 200)",
+          expertLaunch: "Dec 20, 2026 (TRK-10, Seed 0)",
+          arenaSeed: "60 (0.70×0 + 0.30×200)",
+          notes: "Only active arena throughout December alongside Dec 21–22 BdMO Warm-Up Championship."
+        },
+        {
+          arena: "#01 Number Theory",
+          unlockWindow: "Sequential Wave 1 · Mid-Jan 2027",
+          generalLaunch: "Mid-Jan 2027 (TRK-01, Seed 200)",
+          expertLaunch: "Mid-Jan 2027 (TRK-06, Seed 0)",
+          arenaSeed: "60 (TRK-11 · 70/30)",
+          notes: "First single-domain Subject Arena unlocked in the 2-month Mid-Jan–Mar 2027 rollout."
+        },
+        {
+          arena: "#02 Algebra",
+          unlockWindow: "Sequential Wave 2 · Late Jan / Feb 2027",
+          generalLaunch: "Wave 2 2027 (TRK-02, Seed 200)",
+          expertLaunch: "Wave 2 2027 (TRK-07, Seed 0)",
+          arenaSeed: "60 (TRK-12 · 70/30)",
+          notes: "Second sequential domain unlock expanding Mon–Thu Codeforces-Div style rounds."
+        },
+        {
+          arena: "#03 Geometry",
+          unlockWindow: "Sequential Wave 3 · Feb 2027",
+          generalLaunch: "Wave 3 2027 (TRK-03, Seed 200)",
+          expertLaunch: "Wave 3 2027 (TRK-08, Seed 0)",
+          arenaSeed: "60 (TRK-13 · 70/30)",
+          notes: "Third sequential domain unlock pairing computational geometry with GeoGebra Expert proofs."
+        },
+        {
+          arena: "#04 Combinatorics & Permutation",
+          unlockWindow: "Sequential Wave 4 · Mar 2027",
+          generalLaunch: "Mar 2027 (TRK-04, Seed 200)",
+          expertLaunch: "Mar 2027 (TRK-09, Seed 0)",
+          arenaSeed: "60 (TRK-14 · 70/30)",
+          notes: "Completes all 5 Core Arenas (#01–#05) and full Day-1 Track #16 baseline sum (5 × 60 = 300)."
+        }
+      ],
+      faqs: [
+        {
+          tag: "Dec 16–19 Lock",
+          question: "Why is Expert Mode proof grading locked during Dec 16–19, 2026 (V1.0–V1.3)?",
+          answer: "V1.0–V1.3 isolates launch telemetry around General Mode (#05 Mixed Olympiad, TRK-05 Seed 200), 2–10p Arena Duels, 15-min URL Direct Rivals, 12 Shadow Bots, and Public Standings (#07). On Dec 20 (V2.0), Expert Mode (TRK-10 Seed 0) and Portal #10 Arithmo Forge unlock simultaneously, activating full 70/30 Arena ELO ((0.70 × Expert) + (0.30 × General), Seed 60)."
+        },
+        {
+          tag: "December Scope",
+          question: "Do single-subject Domain Arenas (#01–#04) run during December 2026?",
+          answer: "No. Throughout all of December 2026, only Mixed Mathematical Olympiad (#05) and custom seasonal championships (such as the Dec 21–22 BdMO Special Warm-Up Championship) run. The 4 single-domain Subject Arenas (#01 Number Theory, #02 Algebra, #03 Geometry, #04 Combinatorics & Permutation) unlock sequentially one by one over a 2-month window starting Mid-January 2027."
+        },
+        {
+          tag: "ELO Calibration",
+          question: "How do Track #16 (300) and Track #17 (500) behave across these rollout waves?",
+          answer: "When Expert Mode unlocks on Dec 20, each 70/30 Core Arena starts at (0.70 × 0) + (0.30 × 200) = 60, establishing Track #16 Overall All-Rounder ELO at a Day-1 baseline of 300 (5 × 60). Track #17 Championship ELO launches Dec 21–22 for the BdMO Warm-Up with a visible 0 start against its 500 invisible backend calibration seed, feeding 35% into Track #16."
+        },
+        {
+          tag: "Forge & Feb 2027",
+          question: "Why does Portal #10 Arithmo Forge launch on Dec 20 ahead of Sunday Mega in Feb 2027?",
+          answer: "Launching Portal #10 Arithmo Forge on Dec 20 (V2.0) gives setters, HQ Officers, and Gemini/SymPy validation pipelines full authoring lead time for the Dec 21–22 BdMO Warm-Up, seasonal Mixed rounds, the Mid-Jan–Mar 2027 sequential domain rollout, and the Feb 2027 full launch of Sunday Mega #01: The Infinite Gauntlet on the 42-Engine AI core."
         }
       ]
     }

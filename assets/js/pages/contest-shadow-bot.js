@@ -151,7 +151,8 @@
           { label: "Bot ELO < Live ELO", value: "Mandatory Unrated (Locked)", accent: "amber" },
           { label: "Bot ELO >= Live ELO", value: "100% Rated (Optional Unrated)", accent: "cyan" },
           { label: "Free / Plus Band", value: "±200 ELO (Unbounded w/ $1.49 Pass)" },
-          { label: "Pro / Singularity Band", value: "Unbounded 0–3200+ ELO" }
+          { label: "Pro / Singularity Band", value: "Unbounded 0–3200+ ELO" },
+          { label: "Release Availability", value: "Day 1 · Dec 16, 2026 (V1.0 · All 12 Bots Live)" }
         ]
       }) +
       "</div>" +
@@ -614,6 +615,11 @@
           tag: "Humanized AI",
           question: "Do Shadow Bots solve Olympiad proofs instantaneously?",
           answer: "No. Each persona tier models realistic think-time distributions and cadence curves calibrated from historical benchmark runs so races feel genuinely competitive."
+        },
+        {
+          tag: "Day 1 V1.0",
+          question: "Are all 12 Shadow Bots active during the Dec 16–19 Pure General Phase?",
+          answer: "Yes. All 12 calibrated Shadow Bots (#01 Spark BOT through #12 Apex BOT) launch on Day 1 (Dec 16, 2026, V1.0) under General Mode rules, with December running Mixed (#05) pools and #01–#04 single-domain pools unlocking sequentially Mid-Jan–Mar 2027."
         }
       ]
     });

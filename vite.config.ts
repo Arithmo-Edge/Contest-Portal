@@ -23,6 +23,7 @@ function multiPageSubfolderPlugin(): Plugin {
     'hacking',
     'problem-setting',
     'governance',
+    'version-control',
   ];
 
   function attachMiddleware(middlewares: Connect.Server, rootDir: string): void {
@@ -82,6 +83,7 @@ function multiPageSubfolderPlugin(): Plugin {
         'hacking',
         'problem-setting',
         'governance',
+        'version-control',
       ];
       for (const dir of staticDirs) {
         const srcDir = path.resolve(ROOT_DIR, dir);

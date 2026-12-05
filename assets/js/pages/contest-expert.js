@@ -127,7 +127,8 @@
           { label: "Problem Value & Rubric", value: "10–50 pts · 0–7 IMO Rubric", accent: "violet" },
           { label: "Submission Bonus", value: "+1m Increment + Upload Pause" },
           { label: "Tab-Switch Security", value: "5-Strike Tolerance Rule", accent: "amber" },
-          { label: "Expert ELO Baseline", value: "Isolated · Starts at 0 (T+12h)" }
+          { label: "Expert ELO Baseline", value: "Isolated · Starts at 0 (T+12h)" },
+          { label: "Release Unlock", value: "Dec 20, 2026 (V2.0) · #05 Dec / #01–#04 Jan–Mar" }
         ]
       }) +
       "</div>" +
@@ -614,9 +615,9 @@
   function renderExpertTimelineSection() {
     return global.AE_RENDER.renderTimelineSection({
       id: "expert-workflow",
-      kicker: "Tuesday/Friday Proof Lifecycle",
+      kicker: "V2.0 Unlock (Dec 20, 2026) · Proof Lifecycle",
       heading: "From 5-Minute Honor Contract to T+12h Isolated Expert ELO",
-      intro: "Olympiad-grade proof competitions run through structured commitment, pause-protected ink uploads, and dual AI/peer verification.",
+      intro: "Unlocks Dec 20, 2026 (V2.0) alongside Portal #10 Arithmo Forge to activate full 70/30 Arena ELO. Rounds run through structured commitment, pause-protected ink uploads, and dual AI/peer verification.",
       steps: [
         {
           step: "01",
@@ -718,6 +719,11 @@
           tag: "Upload Pause",
           question: "Is there any limit on how long the Upload Pause Protocol freezes my timer?",
           answer: "Upload Pause protects active file transfer and QPRT-4 ink verification windows within reason; repeated abuse or switching away to external tabs during active drafting remains governed by anti-cheat telemetry."
+        },
+        {
+          tag: "V2.0 Unlock",
+          question: "Why is Expert Mode locked during Dec 16–19 and when does 70/30 Arena ELO activate?",
+          answer: "V1.0–V1.3 (Dec 16–19) runs Pure General Mode (#05 Mixed, TRK-05 Seed 200) so speed baselines stabilize first. Expert Mode (TRK-10, Seed 0) unlocks Dec 20, 2026 (V2.0) alongside Portal #10 Forge, activating full 70/30 Arena ELO (Seed 60, Track #16 Day-1 baseline 300) for Mixed #05 in Dec and sequential #01–#04 domain arenas from Mid-Jan 2027."
         }
       ]
     });

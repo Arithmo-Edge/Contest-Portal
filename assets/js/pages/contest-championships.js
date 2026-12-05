@@ -98,7 +98,8 @@
           { label: "Academic Divisions", value: "4 Standalone Rooms (No Shared Dropdown)" },
           { label: "Security & Gate", value: "QPRT-4 -> All Papers Passed" },
           { label: "Top-10 Awards", value: "Medals (×N) + Printable Certificates", accent: "violet" },
-          { label: "Participant Badge", value: ev.badge }
+          { label: "Participant Badge", value: ev.badge },
+          { label: "December Scope", value: "V2.1+ · Mixed & Seasonal Only (No #01–#04)" }
         ]
       }) +
       "</div>" +
@@ -1235,6 +1236,11 @@
           tag: "Stacking Medals",
           question: "Do Top-10 Stacking Medals carry across different seasonal cycles?",
           answer: "Yes. Every Top-10 finish across National and Seasonal Championships increments your permanent Medal (×N) counter alongside downloadable cryptographic certificates."
+        },
+        {
+          tag: "Dec Rollout",
+          question: "Do isolated single-subject domain arenas run during December alongside BdMO Warm-Up?",
+          answer: "No. Following the Dec 20 (V2.0) unlock of Expert Mode and Portal #10 Arithmo Forge, the Dec 21–22 BdMO Special Warm-Up Championship and the rest of December run strictly Mixed Olympiad (#05) and seasonal formats; #01–#04 domain arenas unlock sequentially Mid-Jan–Mar 2027."
         }
       ]
     });

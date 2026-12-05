@@ -132,7 +132,8 @@
           { label: "PlagioGuard Cutoff", value: ">75% Similarity Blocked", accent: "amber" },
           { label: "Sunday Mega Audit", value: "4-Stage · Total + 1 & Gemini Auto-Fix", accent: "violet" },
           { label: "COI Protection", value: "Cloudflare Worker Token Lock" },
-          { label: "Wallet & HQ Thresholds", value: "+50/+100/+250/+500 · HQ T1 at +200" }
+          { label: "Wallet & HQ Thresholds", value: "+50/+100/+250/+500 · HQ T1 at +200" },
+          { label: "Portal #10 Launch", value: "Dec 20, 2026 (V2.0 · Pre-BdMO)", accent: "cyan" }
         ]
       }) +
       "</div>" +
@@ -496,9 +497,9 @@
   function renderForgeTimelineSection() {
     return global.AE_RENDER.renderTimelineSection({
       id: "forge-pipeline-timeline",
-      kicker: "4-Stage Total + 1 Pipeline",
+      kicker: "V2.0 Launch (Dec 20, 2026) · Total + 1 Pipeline",
       heading: "From Merit Gate Unlock to Blind Live Ratification",
-      intro: "Every problem authored in Portal #10 (Arithmo Forge) clears strict automated and human verification gates before reaching live competition.",
+      intro: "Portal #10 (Arithmo Forge) launches Dec 20, 2026 (V2.0) ahead of the Dec 21–22 BdMO Warm-Up Championship. Every authored problem clears automated and human verification gates before live deployment.",
       steps: [
         {
           step: "01",
@@ -600,6 +601,11 @@
           tag: "Academy $2.00",
           question: "How is Saturday $2.00 Inter-Academy Custom Setting different from Portal #10 standalone setting?",
           answer: "Academy Custom Setting ($2.00) lets verified Academy Admins upload or curate problems specifically for Saturday B2B Clashes or Portal #13 internal academy scrimmages, subject to COI locks on their own squad's match."
+        },
+        {
+          tag: "Dec 20 Launch",
+          question: "Why does Portal #10 Arithmo Forge launch on Dec 20 instead of Day 1 (Dec 16)?",
+          answer: "Dec 16–19 (V1.0–V1.3) stabilizes Pure General Mixed (#05) speed rounds and ELO telemetry first. Portal #10 Forge opens Dec 20, 2026 (V2.0) alongside Expert Mode so setters and HQ teams can validate 5-pillar problems for the Dec 21–22 BdMO Special Warm-Up Championship, 2027 sequential domain arenas, and Feb 2027 Sunday Mega rounds."
         }
       ]
     });
