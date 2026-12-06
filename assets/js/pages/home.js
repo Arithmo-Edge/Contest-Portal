@@ -466,7 +466,7 @@
         {
           tag: "20 ELO Tracks",
           question: "Can a loss in Expert Mode or Inter-Academy Clashes drop my General Mode ELO?",
-          answer: "No. All 20 ELO tracks are isolated by design. Tracks 1–5 (General), Tracks 6–10 (Expert), Track 17 (Championship), Track 18 (Contribution), Track 19 (HQ), and Track 20 (Academy) never overwrite one another, while Tracks 11–15 compute Arena ELO as (0.70 × Expert) + (0.30 × General) (starting at 60) and Track 16 starts at 300 (5 × 60) from your 5 Core Arena ELOs plus 35% Championship and 50% Academy weight."
+          answer: "No. All 20 ELO tracks are non-monotonic and isolated by design. Tracks 1–5 (General, Seed 200), Tracks 6–10 (Expert, Seed 0), Track 17 (Championship, Seed 0 with 500-baseline provisional calibration), Track 18 (Contribution, General members only), Track 19 (HQ Merit, HQ staff only), and Track 20 (Academy) never overwrite one another. Tracks 11–15 compute Weighted (70/30) Arena ELO as Math.round((0.70 × Expert) + (0.30 × General)) (Seed 60), and Track 16 starts at 240.00 via RMS over your 5 Core Arena ELOs plus 0.075 × (Championship + Active Member Academy ELO)."
         },
         {
           tag: "Anti-Farming",

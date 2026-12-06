@@ -100,7 +100,7 @@
             "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/#event",
             "name": "Arithmo-Edge Annual World Cup",
             "sport": "Competitive Olympiad Mathematics",
-            "description": "Flagship annual elimination championship bringing together the Top 128 solvers from the Overall All-Rounder ELO leaderboard (Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO) for 100% Free zero-segment progressive halving elimination across 6 rounds (128 -> 64 -> 32 -> 16 -> 8 -> Final 4).",
+            "description": "Flagship annual elimination championship bringing together the Top 128 solvers from the non-monotonic TRK-16 Overall All-Rounder ELO leaderboard (round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2)) for 100% Free zero-segment progressive halving elimination across 6 rounds (128 -> 64 -> 32 -> 16 -> 8 -> Final 4).",
             "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
             "eventStatus": "https://schema.org/EventScheduled",
             "isAccessibleForFree": true,
@@ -196,7 +196,7 @@
                 "name": "How do solvers qualify for the Annual World Cup?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "At the end of the competitive year, the Top 128 solvers on the Overall All-Rounder ELO leaderboard (Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO) automatically qualify with 100% Free entry."
+                  "text": "At the end of the competitive year, the Top 128 solvers on the non-monotonic TRK-16 Overall All-Rounder ELO leaderboard (round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2)) automatically qualify with 100% Free entry."
                 }
               },
               {
@@ -231,8 +231,8 @@
       <section class="ae-noscript" aria-label="09. Annual World Cup Rulebook Summary">
         <h1>09. Annual World Cup — Top 128 Global Elimination Championship</h1>
         <p>
-          At the end of the competitive year, the Top 128 solvers on the Overall All-Rounder ELO leaderboard
-          (Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO) automatically qualify with 100% Free entry.
+          At the end of the competitive year, the Top 128 solvers on the non-monotonic TRK-16 Overall All-Rounder ELO leaderboard
+          (round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 * (Championship_ELO + Active_Member_Academy_ELO), 2)) automatically qualify with 100% Free entry.
         </p>
         <h2>Zero-Segment Progressive Halving Elimination (128 &rarr; 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; Final 4)</h2>
         <ul>

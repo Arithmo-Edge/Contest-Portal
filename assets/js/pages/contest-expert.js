@@ -127,7 +127,7 @@
           { label: "Problem Value & Rubric", value: "10–50 pts · 0–7 IMO Rubric", accent: "violet" },
           { label: "Submission Bonus", value: "+1m Increment + Upload Pause" },
           { label: "Tab-Switch Security", value: "5-Strike Tolerance Rule", accent: "amber" },
-          { label: "Expert ELO Baseline", value: "Isolated · Starts at 0 (T+12h)" },
+          { label: "Expert ELO Baseline", value: "Non-monotonic · Starts at 0 (T+12h)" },
           { label: "Release Unlock", value: "Dec 20, 2026 (V2.0) · #05 Dec / #01–#04 Jan–Mar" }
         ]
       }) +
@@ -617,7 +617,7 @@
       id: "expert-workflow",
       kicker: "V2.0 Unlock (Dec 20, 2026) · Proof Lifecycle",
       heading: "From 5-Minute Honor Contract to T+12h Isolated Expert ELO",
-      intro: "Unlocks Dec 20, 2026 (V2.0) alongside Portal #10 Arithmo Forge to activate full 70/30 Arena ELO. Rounds run through structured commitment, pause-protected ink uploads, and dual AI/peer verification.",
+      intro: "Unlocks Dec 20, 2026 (V2.0) alongside Portal #10 Arithmo Forge to activate full Weighted (70/30) Arena ELO. Rounds run through structured commitment, pause-protected ink uploads, and dual AI/peer verification.",
       steps: [
         {
           step: "01",
@@ -708,7 +708,7 @@
         {
           tag: "ELO Seed 0",
           question: "Why does Expert Mode ELO start at 0 rather than inheriting my General Mode ELO?",
-          answer: "Proof writing requires rigor distinct from rapid numeric/MCQ solving. Starting Expert Tracks 6–10 at 0 ensures Arena Specialist standing combines both disciplines via Olympiad-prioritized 70/30 weighting ((0.70 × Expert) + (0.30 × General), starting at 60) without inflating or penalizing either track."
+          answer: "Proof writing requires rigor distinct from rapid numeric/MCQ solving. Starting non-monotonic Expert Tracks 6–10 at 0 ensures Weighted (70/30) Arena ELO (Math.round((0.70 × Expert) + (0.30 × General)), Seed 60, with Provisional Boost over the first 3–4 contests) combines both disciplines fairly without inflating or penalizing either track."
         },
         {
           tag: "Attempt Decay",
@@ -722,8 +722,8 @@
         },
         {
           tag: "V2.0 Unlock",
-          question: "Why is Expert Mode locked during Dec 16–19 and when does 70/30 Arena ELO activate?",
-          answer: "V1.0–V1.3 (Dec 16–19) runs Pure General Mode (#05 Mixed, TRK-05 Seed 200) so speed baselines stabilize first. Expert Mode (TRK-10, Seed 0) unlocks Dec 20, 2026 (V2.0) alongside Portal #10 Forge, activating full 70/30 Arena ELO (Seed 60, Track #16 Day-1 baseline 300) for Mixed #05 in Dec and sequential #01–#04 domain arenas from Mid-Jan 2027."
+          question: "Why is Expert Mode locked during Dec 16–19 and when does Weighted (70/30) Arena ELO activate?",
+          answer: "V1.0–V1.3 (Dec 16–19) runs Pure General Mode (#05 Mixed, TRK-05 Seed 200) so speed baselines stabilize first. Expert Mode (TRK-10, Seed 0) unlocks Dec 20, 2026 (V2.0) alongside Portal #10 Forge, activating full Weighted (70/30) Arena ELO (Seed 60, Track #16 RMS baseline 240.00) for Mixed #05 in Dec and sequential #01–#04 domain arenas from Mid-Jan 2027."
         }
       ]
     });

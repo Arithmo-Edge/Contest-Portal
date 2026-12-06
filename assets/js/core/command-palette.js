@@ -71,8 +71,8 @@
     {
       type: "Page",
       title: "07. National & Seasonal Championships — BdMO Warm-Up",
-      subtitle: "Dec 21–22, 2026 standalone divisions, 500-Seed curve & 35% All-Rounder weight",
-      keywords: "national seasonal championships bdmo warm-up 500 seed dec 21 22 2026",
+      subtitle: "Dec 21–22, 2026 standalone divisions, Seed 0 (500-baseline provisional) & 0.075× All-Rounder weight",
+      keywords: "national seasonal championships bdmo warm-up 500 baseline provisional 0.075 dec 21 22 2026",
       href: "contest/championships/",
       accent: "amber"
     },
@@ -200,17 +200,17 @@
     },
     {
       type: "Mechanic",
-      title: "BdMO Warm-Up 500-Seed Calibration Curve",
-      subtitle: "07. Championships · Interactive SVG ELO progression across Pre-Round to Contest 6",
-      keywords: "bdmo warm-up 500-seed calibration curve svg championship elo 35%",
+      title: "BdMO Warm-Up 500-Baseline Provisional Curve",
+      subtitle: "07. Championships · Interactive SVG ELO progression (Seed 0, 500 provisional first 6 contests, 0.075×)",
+      keywords: "bdmo warm-up 500 provisional calibration curve svg championship elo 0.075",
       href: "contest/championships/#championship-elo-curve",
       accent: "amber"
     },
     {
       type: "Mechanic",
       title: "20th Academy ELO Formula & Portal #09 Lockout",
-      subtitle: "08. Inter-Academy Clashes · Group + Member ELO formulas & 50%/10% spillover calculator",
-      keywords: "20th academy elo portal 09 group member formula rising premier sovereign",
+      subtitle: "08. Inter-Academy Clashes · Group + Member ELO formulas & 0.075× Active Membership bonus",
+      keywords: "20th academy elo portal 09 group member formula 0.075 active freeze rising premier sovereign",
       href: "contest/academy-clashes/#academy-elo-router",
       accent: "violet"
     },
@@ -265,8 +265,8 @@
     {
       type: "Mechanic",
       title: "Complete 20-ELO Telemetry & 5-Tier HQ Merit Ladder",
-      subtitle: "Governance · Track 1–20 formulas (70/30 Arena ELO, Track 16 starts at 300) & HQ ladder",
-      keywords: "20-elo telemetry track 16 overall all-rounder starts at 300 70/30 0.70 expert 0.30 general arena elo 60 hq merit ladder",
+      subtitle: "Governance · Non-monotonic Tracks 1–20 (Weighted 70/30, RMS TRK-16 Seed 240.00) & 100 Canonical Ranks",
+      keywords: "20-elo telemetry non-monotonic track 16 overall all-rounder rms 240 weighted 70/30 0.70 expert 0.30 general arena elo 60 100 ranks hq merit ladder",
       href: "governance/#governance-twenty-elo",
       accent: "cyan"
     },
@@ -281,15 +281,15 @@
     {
       type: "Rollout",
       title: "V2.0 (Dec 20, 2026) · Expert Mode & Portal #10 Forge Unlock",
-      subtitle: "Version Control · TRK-10 Seed 0, 70/30 Arena ELO (Seed 60), 6h Hack + 6h Grade & Arithmo Forge",
-      keywords: "v2.0 dec 20 expert mode trk-10 forge #10 70/30 arena elo seed 60 track 16 300",
+      subtitle: "Version Control · TRK-10 Seed 0, Weighted 70/30 Arena ELO (Seed 60), RMS Track #16 (240.00) & Forge #10",
+      keywords: "v2.0 dec 20 expert mode trk-10 forge #10 weighted 70/30 arena elo seed 60 track 16 240 rms",
       href: "version-control/#rollout-waves",
       accent: "violet"
     },
     {
       type: "Rollout",
       title: "V2.1+ (Dec 21–31, 2026) & V3.0 (Mid-Jan–Mar 2027) Sequential Unlocks",
-      subtitle: "Version Control · Dec 21–22 BdMO Warm-Up (TRK-17 Seed 500) & 2-month sequential #01–#04 unlocks",
+      subtitle: "Version Control · Dec 21–22 BdMO Warm-Up (TRK-17 Seed 0 / 500 provisional) & sequential #01–#04 unlocks",
       keywords: "v2.1 v3.0 dec 21 dec 22 bdmo warm-up mixed-only december mid-jan march 2027 sequential #01 #02 #03 #04",
       href: "version-control/#domain-unlock-schedule",
       accent: "amber"

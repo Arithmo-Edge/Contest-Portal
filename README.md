@@ -69,8 +69,8 @@ Contest-Portal/
 | 10 | `/virtual-practice/` | 1 | `virtual-practice/` | PAYG credit model, ghost replays & practice cost simulator |
 | 11 | `/hacking/` | 1 | `hacking/` | Find-the-Flaw challenge window & bounty/penalty audit |
 | 12 | `/problem-setting/` | 1 | `problem-setting/` | Portal #10 Forge `1500+` pathways, 5-pillar validation & audits |
-| 13 | `/governance/` | 1 | `governance/` | 5-Tier HQ Merit Ladder, 20-ELO architecture & QPRT-4 security |
-| 14 | `/version-control/` | 1 | `version-control/` | Release waves (V1.0–V4.0+), Dec 16–22 rollout & sequential domain unlocks |
+| 13 | `/governance/` | 1 | `governance/` | 5-Tier HQ Merit Ladder, non-monotonic 20-ELO architecture (100 Ranks) & QPRT-4 |
+| 14 | `/version-control/` | 1 | `version-control/` | Release waves (V1.0–V4.0+), Dec 16–22 rollout & sequential domain unlocks through Mar 2027 |
 
 ---
 

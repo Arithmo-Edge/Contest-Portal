@@ -139,7 +139,7 @@
         highlights: [
           "Full V4.0+ flagship launch in Feb 2027 (Sunday Mega #01: The Infinite Gauntlet)",
           "4-Stage Total + 1 Backup audit pipeline via Portal #10 Arithmo Forge",
-          "Feeds Championship ELO (TRK-17) and +35% into Overall All-Rounder ELO"
+          "Feeds non-monotonic Championship ELO (TRK-17, Seed 0) and 0.075× weight into TRK-16 Overall All-Rounder ELO"
         ]
       },
       {
@@ -239,10 +239,10 @@
         cadenceGroup: "seasonal",
         eloScope: "Championship Standings & Title Tracks",
         summary:
-          "100% Free seasonal and national flagship championships launching V2.1+ with the Dec 21–22, 2026 BdMO Special Warm-Up Championship across 4 standalone categories and 500-seed Championship ELO (TRK-17); December runs strictly Mixed (#05) & seasonal showcases.",
+          "100% Free seasonal and national flagship championships launching V2.1+ with the Dec 21–22, 2026 BdMO Special Warm-Up Championship across 4 standalone categories and TRK-17 Championship ELO (Seed 0, 500-baseline provisional calibration for first 6 contests); December runs strictly Mixed (#05) & seasonal showcases.",
         highlights: [
           "Inaugural Dec 21–22 BdMO Warm-Up: Primary 60m, Junior 75m, Secondary 100m, HS 120m",
-          "Isolated TRK-17 Championship ELO (500 hidden seed, 35% All-Rounder weight)",
+          "Isolated non-monotonic TRK-17 Championship ELO (Seed 0, 500-baseline provisional first 6 contests, 0.075× All-Rounder weight)",
           "Strictly Mixed Olympiad (#05) & seasonal rounds in Dec; no isolated #01–#04"
         ]
       },
@@ -365,15 +365,15 @@
     ],
 
     eloEcosystem: {
-      headline: "The 20-ELO Ecosystem Architecture",
+      headline: "The 20-ELO Non-Monotonic Ecosystem Architecture",
       summary:
-        "Rather than compressing all mathematical skill into a single monolithic number, Arithmo-Edge operates a 20-ELO ecosystem where independent rating tracks isolate domain mastery and arena format performance.",
+        "Rather than compressing all mathematical skill into a single rating, Arithmo-Edge operates a non-monotonic 20-ELO ecosystem featuring 100 Canonical ELO Ranks & Divisions (60 Arena Tiers across 5 core arenas + 40 Non-Arena Tiers) so every track can rise or fall based on performance, accuracy, or system audits.",
       pillars: [
         {
           index: "01",
-          title: "Domain-Isolated Ratings",
+          title: "Domain-Isolated Weighted (70/30) Ratings",
           detail:
-            "Mon–Thu Codeforces-Div style Domain Rounds (#01–#04) update targeted domain ELOs independently so specialization is measured accurately without cross-topic distortion."
+            "Mon–Thu Codeforces-Div style Domain Rounds (#01–#04) update targeted General (Seed 200) and Expert (Seed 0) tracks independently, feeding Weighted (70/30) Arena ELOs (Seed 60, Provisional Boost in first 3–4 contests with strict anti-smurfing protections)."
         },
         {
           index: "02",
@@ -389,9 +389,9 @@
         },
         {
           index: "04",
-          title: "Fair Qualification Routing",
+          title: "RMS All-Rounder Qualification Routing",
           detail:
-            "National & Seasonal Championships, Inter-Academy Clashes, and the Annual World Cup use verified ELO tracks to seed divisions and enforce competitive parity."
+            "National & Seasonal Championships, Inter-Academy Clashes, and the Annual World Cup use non-monotonic ELO tracks and the RMS TRK-16 Overall All-Rounder ELO (Seed 240.00, 10 Tiers) to seed divisions and enforce competitive parity."
         }
       ]
     },
@@ -661,7 +661,7 @@
         {
           window: "T+12h Settlement",
           phase: "Supreme Accountability & Isolated Expert ELO",
-          detail: "Prime Sovereign (Tier 5) decisions are final; Tiers 1–4 decisions appeal to Prime Sovereigns (negligent/biased HQ officers lose HQ ELO, drop Tier, or face permanent expulsion). Isolated Expert ELO (starting at 0) updates via standing & System Expectation (Arena + Overall All-Rounder ELO for #01–#04, or Overall All-Rounder + Championship ELO for Mixed #05). Top 3 earn stacking medals (×N)."
+          detail: "Prime Sovereign (Tier 5) decisions are final; Tiers 1–4 decisions appeal to Prime Sovereigns. System audits can slash errant officers' non-monotonic HQ Merit ELO (TRK-19), while ONLY the Prime Sovereign holds authority to promote, demote, or expel HQ members. Isolated non-monotonic Expert ELO (starting at 0) updates via standing & System Expectation (Arena + Overall All-Rounder ELO for #01–#04, or Overall All-Rounder + Championship ELO for Mixed #05). Top 3 earn stacking medals (×N)."
         }
       ]
     },
@@ -708,8 +708,8 @@
           detail: "Registration closes 5 minutes before start to display the edition's custom Contract Page. Latecomers must read the Contract Page for at least 1 full minute (counted inside their active clock) before unlocking problem #1."
         },
         {
-          label: "Championship ELO + 35% All-Rounder Bonus",
-          detail: "System Expectation uses Overall All-Rounder ELO + Championship ELO. Results update Championship ELO and feed a 35% bonus into Overall All-Rounder ELO. Top 3 earn GitHub-style stacking medals (e.g. Sunday Mega Champion (1st) ×4)."
+          label: "Championship ELO + 0.075× All-Rounder Weight",
+          detail: "System Expectation uses Overall All-Rounder ELO + Championship ELO. Results update non-monotonic TRK-17 Championship ELO (Seed 0 with 500-baseline provisional calibration for first 6 contests) and contribute 0.075× weight into TRK-16 Overall All-Rounder ELO. Top 3 earn GitHub-style stacking medals (e.g. Sunday Mega Champion (1st) ×4)."
         }
       ],
       auditPipeline: [
@@ -721,7 +721,7 @@
         {
           stage: "Stage 2",
           name: "Gemini AI Audit & Auto-Fix",
-          detail: "Gemini audits first: minor numerical or solution flaws are auto-fixed rather than discarded. Fundamentally invalid problems are dropped and slightly reduce the setter's Contribution ELO (or HQ ELO). If no problem is dropped, the backup problem is automatically included."
+          detail: "Gemini audits first: minor numerical or solution flaws are auto-fixed rather than discarded. Fundamentally invalid problems are dropped and slightly reduce the setter's non-monotonic Contribution ELO (TRK-18) or HQ Merit ELO (TRK-19). If no problem is dropped, the backup problem is automatically included."
         },
         {
           stage: "Stage 3",
@@ -1008,12 +1008,12 @@
         }
       ],
       calibrationCurve: [
-        { step: "Pre-Round", elo: 0, label: "Pre-Round: 0", note: "Visible Championship ELO starts at 0 against hidden 500 System Expectation Seed." },
-        { step: "Contest #1", elo: 118, label: "Contest #1: 118", note: "Initial calibration climb (+118) after clearing All Papers Passed gate." },
-        { step: "Contest #2", elo: 245, label: "Contest #2: 245", note: "Progressive convergence toward hidden 500 System Expectation Seed." },
-        { step: "Contest #3", elo: 362, label: "Contest #3: 362", note: "Mid-cycle stabilization across Championship standings." },
-        { step: "Contest #4", elo: 448, label: "Contest #4: 448", note: "Approaching full 500-seed expectation equilibrium." },
-        { step: "Contest #6", elo: 564, label: "Contest #6: 564 Calibrated", note: "Calibrated Championship ELO feeding 197.4 pts (35%) into Overall All-Rounder ELO." }
+        { step: "Pre-Round", elo: 0, label: "Pre-Round: 0 (500 Provisional Base)", note: "Actual Championship ELO starting seed is 0 while backend applies Codeforces-style 500-baseline provisional calibration for the first 6 contests." },
+        { step: "Contest #1", elo: 118, label: "Contest #1: 118", note: "Initial provisional climb (+118) after clearing All Papers Passed gate." },
+        { step: "Contest #2", elo: 245, label: "Contest #2: 245", note: "Progressive climb during the 6-contest 500-baseline provisional calibration window." },
+        { step: "Contest #3", elo: 362, label: "Contest #3: 362", note: "Mid-cycle provisional calibration across Championship standings." },
+        { step: "Contest #4", elo: 448, label: "Contest #4: 448", note: "Approaching completion of the 500-baseline provisional calibration threshold." },
+        { step: "Contest #6", elo: 564, label: "Contest #6: 564 Calibrated", note: "Crossed 500+ & completed 6 contests (reverting to standard deltas); contributes +42.3 pts (0.075 × 564) into TRK-16 Overall All-Rounder ELO." }
       ]
     },
 
@@ -1080,8 +1080,8 @@
         },
         {
           label: "Member Academy ELO (Individual Institutional Rating)",
-          formula: "50% -> Overall All-Rounder ELO · 10% -> Contribution ELO",
-          detail: "Individual rating earned from institutional clash performance. Exactly 50% of Member Academy ELO feeds directly into Overall All-Rounder ELO, and 10% feeds into Contribution ELO."
+          formula: "0.075× -> TRK-16 Overall All-Rounder ELO (Active Membership Only)",
+          detail: "Non-monotonic individual rating earned from institutional clash performance. Contributes 0.075× weight directly into TRK-16 Overall All-Rounder ELO ONLY while academy membership is active, and freezes immediately upon leaving or removal (zero Contribution ELO spillover)."
         }
       ],
       settingAndTickets: [
@@ -1109,7 +1109,7 @@
         },
         {
           label: "Dual-Rating Settlement (Member Academy + Overall All-Rounder)",
-          detail: "Internal contests award 2 ratings simultaneously: (1) Member Academy ELO (System Expectation based on current Academy ELO) and (2) Overall All-Rounder ELO (dynamic System Expectation based on live All-Rounder ELO)."
+          detail: "Internal contests award 2 non-monotonic ratings simultaneously: (1) Member Academy ELO (TRK-20, active-only 0.075× weight) and (2) Overall All-Rounder ELO (TRK-16, RMS Seed 240.00)."
         },
         {
           label: "Automatic Portal #13 (Arithmo Database) Ingestion",
@@ -1127,7 +1127,7 @@
       qualificationAndAwards: [
         {
           label: "Top 128 Global All-Rounder Seeding (100% Free)",
-          detail: "At the end of the competitive year, the Top 128 solvers on the Overall All-Rounder ELO leaderboard (Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO) automatically qualify with 100% Free entry."
+          detail: "At the end of the competitive year, the Top 128 solvers on the TRK-16 Overall All-Rounder ELO leaderboard (240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 × (Championship_ELO + Active_Member_Academy_ELO)) automatically qualify with 100% Free entry."
         },
         {
           label: "Zero-Segment Open Championship Field",
@@ -1324,8 +1324,8 @@
           id: "merit-custom",
           tag: "Pathway 01 · Merit-Unlocked",
           name: "Merit-Unlocked Non-HQ Custom Setter",
-          requirement: "1500+ Overall All-Rounder ELO & 6 Clean Rated Matches",
-          detail: "Requires 1500+ Overall All-Rounder ELO (5 Arenas + 35% Championship + 50% Member Academy) AND 6 consecutive clean rated matches with zero anti-cheat flags—no invitation needed. Hosting a standalone custom contest uses the $2.49 Forge Contest Host Token."
+          requirement: "1500+ Overall All-Rounder ELO (TRK-16) & 6 Clean Rated Matches",
+          detail: "Requires 1500+ TRK-16 Overall All-Rounder ELO (RMS Seed 240.00 + Weighted 70/30 Arenas + 0.075 × (Championship + Active Member Academy)) AND 6 consecutive clean rated matches with zero anti-cheat flags—no invitation needed. Hosting a standalone custom contest uses the $2.49 Forge Contest Host Token."
         },
         {
           id: "guest-setter",
@@ -1359,12 +1359,12 @@
           detail: "Any author, tester, or auditor involved in a round is automatically blocked from competing in that round via Cloudflare Worker token isolation, serving instead as a non-competing judge or appeal reviewer."
         },
         {
-          label: "Contribution ELO Milestones & Wallet Credits",
-          detail: "Non-HQ setters earn Contribution ELO, unlocking free Arithmo Wallet credits at +50, +100, +250, and +500 milestones, plus HQ Tier 1 (Core Sentinel) eligibility at +200 Contribution ELO and 6 consecutive clean matches."
+          label: "Contribution ELO (TRK-18 · Non-Monotonic)",
+          detail: "Regular non-HQ members earn non-monotonic TRK-18 Contribution ELO (mutually exclusive with TRK-19 HQ Merit ELO)—increasing on valid authoring, audits, and valid post-contest 'Find the Flaw' hacks while decreasing on failed hacks or dropped problems without triggering Blackhole flags—unlocking wallet credits at +50, +100, +250, and +500 milestones, plus HQ Tier 1 eligibility at +200."
         },
         {
-          label: "Direct HQ ELO Rewards",
-          detail: "Internal HQ setters, test-solvers, and problem architects earn direct HQ ELO for authored rounds, blind test-solves, and high-reliability editorial audits."
+          label: "Dynamic HQ Merit ELO (TRK-19 · Non-Monotonic)",
+          detail: "Internal HQ staff hold non-monotonic TRK-19 HQ Merit ELO (Seed 100, mutually exclusive with TRK-18) for authored rounds, blind test-solves, and high-reliability editorial audits, subject to system slashes for poor problem-setting or abuse of power."
         }
       ],
       validationPillars: [
@@ -1408,7 +1408,7 @@
           },
           {
             stage: "Stage 2 · Gemini AI Audit & Auto-Fix",
-            detail: "Gemini audits first: minor numerical or solution errors are auto-fixed rather than discarded, while a fundamentally invalid problem is dropped and slightly reduces setter Contribution ELO (or HQ ELO). If zero problems drop, the +1 backup problem automatically enters the live round."
+            detail: "Gemini audits first: minor numerical or solution errors are auto-fixed rather than discarded, while a fundamentally invalid problem is dropped and reduces setter Contribution ELO (TRK-18) or HQ Merit ELO (TRK-19). If zero problems drop, the +1 backup problem automatically enters the live round."
           },
           {
             stage: "Stage 3 · Independent HQ Human Audit",
@@ -1438,103 +1438,103 @@
           detail: "To join HQ, a candidate must clear all 3 gates: (1) +200 Contribution ELO, (2) 6 consecutive clean rated matches, and (3) Prime Sovereign endorsement."
         },
         {
-          label: "Contribution vs HQ ELO Separation",
-          detail: "Non-HQ contributors earn Contribution ELO (unlocking free Arithmo Wallet credits at +50, +100, +250, +500). Once inducted into HQ at 100 HQ ELO, Contribution ELO stops and all authoring, auditing, and judging earn HQ ELO under Strict Positional Chronology."
+          label: "Mutual Exclusion: TRK-18 vs Dynamic TRK-19 HQ Merit ELO",
+          detail: "All 20 tracks are non-monotonic. Regular members hold TRK-18 Contribution ELO only (no TRK-19); inducted HQ staff hold TRK-19 HQ Merit ELO only (Seed 100, TRK-18 freezes). The system can slash TRK-19 HQ Merit ELO for poor problem-setting or abuse of power, while ONLY the Prime Sovereign holds authority to promote, demote, or expel HQ members."
         }
       ],
       hqLadder: [
         {
           tier: "Tier 01 · Core Sentinel",
           threshold: 100,
-          thresholdLabel: "100+ HQ ELO",
+          thresholdLabel: "100+ HQ Merit ELO",
           reward: "Free Plus",
           powers: "Drafts Forge problems, blind test-solves, and reviews Tier-1 appeals."
         },
         {
           tier: "Tier 02 · Problem Architect",
           threshold: 300,
-          thresholdLabel: "300+ HQ ELO",
+          thresholdLabel: "300+ HQ Merit ELO",
           reward: "Free Pro",
           powers: "Calibrates difficulty/point scales (10–50 pts), writes official editorials, and audits Dual-Mode MCQ options."
         },
         {
           tier: "Tier 03 · Round Coordinator",
           threshold: 500,
-          thresholdLabel: "500+ HQ ELO",
+          thresholdLabel: "500+ HQ Merit ELO",
           reward: "Free Pro+",
           powers: "Manages live clarifications, upload grace queues, and the 'All Papers Passed' gate."
         },
         {
           tier: "Tier 04 · Chief Arbiter",
           threshold: 750,
-          thresholdLabel: "750+ HQ ELO",
+          thresholdLabel: "750+ HQ Merit ELO",
           reward: "Singularity + HQ AI",
           powers: "Invites guest setters, accesses Portal #12 (HQ War-Room), grants Stage-4 Sunday Mega ratification, and adjudicates escalations."
         },
         {
           tier: "Tier 05 · Prime Sovereign",
           threshold: 1000,
-          thresholdLabel: "1000+ HQ ELO · Top 3",
+          thresholdLabel: "1000+ HQ Merit ELO · Top 3",
           reward: "All Unlimited",
-          powers: "Final cryptographic contest ratification, QPRT-4 security enforcement, HQ induction approvals, and Supreme Final Appeal authority (complaints vs Tiers 1–4; errant officers lose HQ ELO, drop Tier, or face permanent expulsion)."
+          powers: "Final cryptographic contest ratification, QPRT-4 security enforcement, HQ induction approvals, Supreme Final Appeal authority, and exclusive authority to promote, demote, or expel HQ members (system audits can slash errant officers' non-monotonic HQ Merit ELO)."
         }
       ],
       twentyEloTracks: [
         {
           tracks: "Tracks 1–5",
-          name: "5 Core General ELOs",
-          start: "Starts at 200",
+          name: "5 Arena General ELOs",
+          start: "Seed 200 · Non-Monotonic",
           formula: "NT, Algebra, Geometry, Combinatorics, Mixed",
-          detail: "Measures speed-accuracy across Monday–Friday General Mode rounds, Ranked Arena Duels, URL Rivals, and Shadow Bot Gauntlets."
+          detail: "Dynamic non-monotonic rating measuring speed-accuracy across Monday–Friday General Mode rounds, Ranked Arena Duels, URL Rivals, and Shadow Bot Gauntlets."
         },
         {
           tracks: "Tracks 6–10",
-          name: "5 Core Expert ELOs",
-          start: "Starts at 0",
+          name: "5 Arena Expert ELOs",
+          start: "Seed 0 · Non-Monotonic",
           formula: "NT, Algebra, Geometry, Combinatorics, Mixed",
-          detail: "Measures deep deductive Olympiad proof performance in Expert Mode across the 5 mathematical arenas."
+          detail: "Dynamic non-monotonic rating measuring deep deductive Olympiad proof performance in Expert Mode across the 5 core arenas."
         },
         {
           tracks: "Tracks 11–15",
-          name: "5 Arena ELOs",
-          start: "Starts at 60",
-          formula: "(0.70 × Expert) + (0.30 × General) per domain",
-          detail: "Olympiad-prioritized 70/30 weighted rating of Expert ELO and General ELO for each of the 5 Core Arenas (initial seed: (0.70 × 0) + (0.30 × 200) = 60)."
+          name: "5 Arena Weighted ELOs",
+          start: "Seed 60 · Non-Monotonic",
+          formula: "Weighted (70/30): Math.round((0.70 × Expert) + (0.30 × General))",
+          detail: "Weighted (70/30) domain rating with initial Seed 60, 12 tiers per arena (60 Arena Tiers of 100 Canonical Ranks), Codeforces-style Provisional Boost during the first 3–4 contests, and strict anti-smurfing protections."
         },
         {
           tracks: "Track 16",
           name: "Overall All-Rounder ELO",
-          start: "Starts at 300 (Composite)",
-          formula: "Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO",
-          detail: "Master composite rating starting at 300 on Day 1 (5 × 60 Arena ELO sum), determining Forge merit eligibility (1500+) and Top 128 Annual World Cup seeding."
+          start: "Seed 240.00 (RMS) · Non-Monotonic",
+          formula: "round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 × (Championship + Active_Member_Academy), 2)",
+          detail: "RMS composite rating across 10 Tiers (0–599 to 3000+, part of 40 Non-Arena Tiers), governing global standings, Forge eligibility (1500+), and Top 128 Annual World Cup qualification."
         },
         {
           tracks: "Track 17",
           name: "Championship ELO",
-          start: "Starts at 0 (500 Backend Seed)",
-          formula: "Calibrates Contests #1–#6 · 35% -> Overall All-Rounder",
-          detail: "Isolated seasonal & flagship contest ELO with 35% feeding directly into Overall All-Rounder ELO."
+          start: "Seed 0 (500-Baseline Provisional) · Non-Monotonic",
+          formula: "500-baseline provisional first 6 contests · 0.075× -> TRK-16",
+          detail: "Actual starting seed is 0 while backend applies Codeforces-style 500-baseline provisional calibration for the first 6 contests (reverting to standard deltas at 500+ or after 6 contests); contributes 0.075× weight into TRK-16."
         },
         {
           tracks: "Track 18",
           name: "Contribution ELO",
-          start: "Starts at 0 (Non-HQ Only)",
-          formula: "Authoring + Audits + 10% Member Academy Spillover",
-          detail: "Unlocks wallet credits (+50, +100, +250, +500) and HQ Tier 1 Gate (+200); freezes upon HQ induction."
+          start: "Seed 0 (General Members Only) · Non-Monotonic",
+          formula: "Mutually exclusive with TRK-19 · Hacks + Audits + Authoring",
+          detail: "During contests/hack phases 'Find the Flaw' hacks affect contest points; post-contest outcomes increase TRK-18 on valid hacks and decrease it on failed hacks without triggering Blackhole flags (zero Member Academy spillover)."
         },
         {
           tracks: "Track 19",
-          name: "HQ ELO",
-          start: "Starts at 100 (Inducted HQ Only)",
-          formula: "Strict Positional Chronology",
-          detail: "Governs progression across Tier 01 Core Sentinel through Tier 05 Prime Sovereign."
+          name: "HQ Merit ELO",
+          start: "Seed 100 (HQ Staff Only) · Non-Monotonic",
+          formula: "Mutually exclusive with TRK-18 · System audit slashes + Prime Sovereign governance",
+          detail: "Dynamic HQ governance track (100+ to 1000+ Tiers): system can slash HQ Merit ELO for poor problem-setting or abuse of power, while ONLY the Prime Sovereign holds authority to promote, demote, or expel HQ members."
         },
         {
           tracks: "Track 20",
           name: "Dual-Layer Academy ELO",
-          start: "Group + Member Institutional Rating",
-          formula: "Group = Avg(Top 50%) + Group Clash + Sum(Top 3) · Member: 50% Overall + 10% Contrib",
-          detail: "Group Academy ELO seeds Portal #09 divisions (<=5,499 / <=8,999 / Unlimited); Member Academy ELO feeds 50% Overall + 10% Contribution."
+          start: "Group + Member · Non-Monotonic",
+          formula: "Group = Avg(Top 50%) + Group Clash + Sum(Top 3) · Member: 0.075× -> TRK-16 (Active Only)",
+          detail: "Group Academy ELO seeds Portal #09 divisions (<=5,499 / <=8,999 / Unlimited); Member Academy ELO contributes 0.075× bonus to TRK-16 ONLY while academy membership is active and freezes immediately upon leaving or removal (40 Non-Arena Tiers + 60 Arena Tiers = 100 Canonical Ranks)."
         }
       ],
       securityAndBadges: [
@@ -1642,18 +1642,18 @@
           name: "Expert System + Arithmo Forge #10 Unlock",
           accent: "violet",
           status: "Core Rating Activation",
-          badge: "70/30 ELO + Forge #10",
+          badge: "Weighted (70/30) + Forge #10",
           activePortals: "Core Portal (#00), Public Standings (#07), Arithmo Forge (#10)",
           activeArenas: "#05 Mixed Mathematical Olympiad (General + Expert)",
           activeFormats: "Expert Mode (TRK-10) + General Mode (#05) + 5-Pillar Forge Problem Authoring",
-          activeTracks: "TRK-05 (200), TRK-10 (0), TRK-15 (70/30 Seed 60), TRK-16 (300 baseline), TRK-18/19",
+          activeTracks: "TRK-05 (200), TRK-10 (0), TRK-15 (Weighted 70/30 Seed 60), TRK-16 (240.00 RMS baseline), TRK-18/19 (Mutually Exclusive)",
           expertState: "Unlocked (0–7 IMO rubric, 2–5 decay, +1m + upload pause, 6h Hack + 6h grade = T+12h)",
           forgeState: "Portal #10 Arithmo Forge Launches (5-Pillar validation & Total + 1 audits)",
           summary:
-            "Unlocks Expert Mode (TRK-10, Seed 0) with 0–7 Olympiad rubric grading, 2–5 attempt decay, +1m increment + upload pause, and 6h Find-the-Flaw + 6h server grading (T+12h settlement)—activating full 70/30 Arena ELO (0.70 × Expert + 0.30 × General, Seed 60) while launching Portal #10 Arithmo Forge ahead of championships.",
+            "Unlocks Expert Mode (TRK-10, Seed 0) with 0–7 Olympiad rubric grading, 2–5 attempt decay, +1m increment + upload pause, and 6h Find-the-Flaw + 6h server grading (T+12h settlement)—activating full Weighted (70/30) Arena ELO (Math.round(0.70 × Expert + 0.30 × General), Seed 60) while launching Portal #10 Arithmo Forge ahead of championships.",
           deltas: [
             "Expert Mode (TRK-10, Seed 0) activates with 5-min Contract Lock, 1m late-entry lock, and 5-Strike protection",
-            "Full 70/30 Arena ELO formula activates: (0.70 × Expert) + (0.30 × General), Seed 60 (Track #16 Day-1 baseline 300)",
+            "Full Weighted (70/30) Arena ELO activates: Math.round((0.70 × Expert) + (0.30 × General)), Seed 60 (TRK-16 RMS baseline 240.00)",
             "6h Room-based Find-the-Flaw Hacking (T+0–6h) + 6h Server Reconciliation (T+6h–12h) = T+12h settlement",
             "Portal #10 Arithmo Forge opens with 5-Pillar automated validation (PlagioGuard >75%, RedTeam, SymPy, DifficultyCalibrator, Attestation)"
           ]
@@ -1665,18 +1665,18 @@
           name: "BdMO Warm-Up & Seasonal Mixed Championships",
           accent: "amber",
           status: "December Championship Wave",
-          badge: "BdMO · TRK-17 Seed 500",
+          badge: "BdMO · TRK-17 Seed 0 (500 Provisional)",
           activePortals: "Core Portal (#00), Standings (#07), Forge (#10), Seasonal Championship Rooms",
           activeArenas: "Strictly Mixed Olympiad (#05) & Seasonal Contests (Zero isolated #01–#04)",
           activeFormats: "BdMO Special Warm-Up Championship (Dec 21–22) + Mixed (#05) General/Expert + On-Demand",
-          activeTracks: "TRK-05, TRK-10, TRK-15 (60), TRK-16 (300), TRK-17 Championship ELO (0 vs 500 backend seed, 35% weight)",
+          activeTracks: "TRK-05, TRK-10, TRK-15 (60), TRK-16 (240.00 RMS), TRK-17 Championship ELO (Seed 0, 500-baseline provisional first 6 contests, 0.075× weight)",
           expertState: "Active in Mixed (#05) + Secondary/HS Championship proof rooms",
           forgeState: "Active for human-authored QPRT-4 Championship & seasonal sets",
           summary:
-            "Hosts the inaugural BdMO Special Warm-Up Championship on Dec 21–22 across Primary (60m), Junior (75m), Secondary (100m), and Higher Secondary (120m) standalone rooms, calibrating 500-seed Championship ELO (TRK-17). Throughout all of December, only Mixed Olympiad (#05) and custom seasonal contests run—no isolated single-subject domain arenas run in December.",
+            "Hosts the inaugural BdMO Special Warm-Up Championship on Dec 21–22 across Primary (60m), Junior (75m), Secondary (100m), and Higher Secondary (120m) standalone rooms, activating non-monotonic TRK-17 Championship ELO (Seed 0 with 500-baseline provisional calibration for the first 6 contests). Throughout all of December, only Mixed Olympiad (#05) and custom seasonal contests run—no isolated single-subject domain arenas run in December.",
           deltas: [
             "Dec 21–22: Inaugural BdMO Special Warm-Up Championship (Primary 60m, Junior 75m, Secondary 100m, Higher Secondary 120m)",
-            "Activates Track #17 Championship ELO (visible 0 vs hidden 500 backend calibration seed; 35% weight into Track #16)",
+            "Activates non-monotonic Track #17 Championship ELO (Seed 0 with 500-baseline provisional calibration for first 6 contests; 0.075× weight into Track #16)",
             "QPRT-4 Anti-Cheat, 'All Papers Passed' gate, Top-10 stacking medals (×N) & printable certificates go live",
             "December Policy Lock: Strictly Mixed Olympiad (#05) + seasonal/custom rounds only; #01–#04 domain arenas remain held until Mid-January"
           ]
@@ -1692,7 +1692,7 @@
           activePortals: "Core Portal (#00), Standings (#07), Forge (#10), Portal #13 Archive",
           activeArenas: "#05 Mixed + Sequential Unlock of #01 NT, #02 Algebra, #03 Geometry, #04 Combinatorics",
           activeFormats: "Full Mon–Thu Domain Rounds (#01–#04) + Fri Mixed (#05) across General & Expert + Virtual Practice",
-          activeTracks: "TRK-01..15 (All 5 General, 5 Expert & 5 70/30 Arena ELOs), TRK-16 (300 Day-1 sum = 5 × 60), TRK-17..19",
+          activeTracks: "TRK-01..15 (All 5 General, 5 Expert & 5 Weighted 70/30 Arena ELOs), TRK-16 (240.00 RMS baseline), TRK-17..19",
           expertState: "Active across all 5 Core Arenas as each domain unlocks",
           forgeState: "Expanded to domain-specific Mon–Thu Forge authoring queues",
           summary:
@@ -1700,31 +1700,31 @@
           deltas: [
             "Sequential 2-month rollout starting Mid-January 2027: #01 Number Theory -> #02 Algebra -> #03 Geometry -> #04 Combinatorics & Permutation",
             "Activates isolated domain tracks TRK-01..04 (General, Seed 200) and TRK-06..09 (Expert, Seed 0)",
-            "Activates all 5 70/30 Core Arena tracks TRK-11..15 ((0.70 × Expert) + (0.30 × General), Seed 60 each; 5 × 60 = 300 Track #16 Day-1 sum)",
+            "Activates all 5 Weighted (70/30) Core Arena tracks TRK-11..15 (Math.round(0.70 × Expert + 0.30 × General), Seed 60; RMS TRK-16 Seed 240.00)",
             "Establishes full Mon–Thu (#01–#04) + Friday Guaranteed Mixed (#05) rotational cadence"
           ]
         },
         {
           id: "v4-0-ecosystem-full",
           version: "V4.0+",
-          dates: "Feb 2027+ Full Scale",
+          dates: "Feb – End of March 2027",
           name: "42-Engine AI, Academy Clashes & Annual World Cup",
           accent: "cyan",
           status: "Full Ecosystem Horizon",
           badge: "42-Engine · Portal #09 · World Cup",
-          activePortals: "All Portals (#00, #07, #09 Academy Arena, #10 Forge, #12 HQ War-Room, #13 Database)",
+          activePortals: "All 14 Federated Portals (#00–#13 incl. #07 Standings, #09 Academy Arena, #10 Forge, #12 HQ War-Room, #13 Database)",
           activeArenas: "All 5 Core Arenas (#01–#05) + Infinite Gauntlet Stream + Institutional Lockout Brackets",
           activeFormats: "Sunday Mega #01: Infinite Gauntlet (Feb 2027), Portal #09 Inter-Academy Clashes, Annual World Cup (128 -> 4)",
-          activeTracks: "All 20 ELO Tracks (TRK-01..20 incl. Dual-Layer Academy ELO 50%/10% spillover & Track #16 300 baseline)",
+          activeTracks: "All 20 Non-Monotonic ELO Tracks (TRK-01..20 · 100 Canonical Ranks: 60 Arena + 40 Non-Arena Tiers)",
           expertState: "Full weekly Expert Mode + Hybrid World Cup & Academy Proof/Lockout integration",
           forgeState: "Full 4-Stage Total + 1 Sunday Mega pipeline + Portal #09 custom/internal authoring",
           summary:
-            "Completes Arithmo-Edge's full 20-ELO ecosystem: launches Sunday Mega #01: The Infinite Gauntlet in Feb 2027 on the 42-Engine AI core, opens Portal #09 Inter-Academy Clashes with Dual-Handle isolation and Track #20 Academy ELO, and seeds the Top 128 Annual World Cup elimination funnel from Track #16.",
+            "Completes Arithmo-Edge's full non-monotonic 20-ELO ecosystem through End of March 2027: launches Sunday Mega #01: The Infinite Gauntlet in Feb 2027 on the 42-Engine AI core, opens Portal #09 Inter-Academy Clashes with Dual-Handle isolation and Track #20 Academy ELO, and seeds the Top 128 Annual World Cup elimination funnel from RMS Track #16.",
           deltas: [
             "Feb 2027 Full Launch: Sunday Mega #01: The Infinite Gauntlet (60m Zero-Dashboard 42-Engine AI stream, 3 tries, Point-of-No-Return skip)",
             "Portal #09 (Arithmo Academy Arena) unlocks with KYB verification, @username-academyname dual handles, Fastest First-Solve Lockout & TRK-20",
-            "TRK-20 Member Academy ELO feeds 50% into Track #16 Overall All-Rounder ELO & 10% into Track #18 Contribution ELO",
-            "Annual World Cup seeds Top 128 Overall All-Rounders (5×70/30 Arenas + 35% Champ + 50% Academy) into 128 -> Final 4 elimination"
+            "TRK-20 Member Academy ELO contributes 0.075× bonus into Track #16 ONLY while membership is active (freezes immediately on leave/removal; zero TRK-18 spillover)",
+            "Annual World Cup seeds Top 128 Overall All-Rounders via TRK-16 RMS formula (Seed 240.00 + Weighted 70/30 Arenas + 0.075 × (Champ + Active Academy))"
           ]
         }
       ],
@@ -1734,7 +1734,7 @@
           unlockWindow: "Dec 16, 2026 (V1.0 Day 1)",
           generalLaunch: "Dec 16, 2026 (TRK-05, Seed 200)",
           expertLaunch: "Dec 20, 2026 (TRK-10, Seed 0)",
-          arenaSeed: "60 (0.70×0 + 0.30×200)",
+          arenaSeed: "60 (Weighted 70/30: 0.70×0 + 0.30×200)",
           notes: "Only active arena throughout December alongside Dec 21–22 BdMO Warm-Up Championship."
         },
         {
@@ -1742,7 +1742,7 @@
           unlockWindow: "Sequential Wave 1 · Mid-Jan 2027",
           generalLaunch: "Mid-Jan 2027 (TRK-01, Seed 200)",
           expertLaunch: "Mid-Jan 2027 (TRK-06, Seed 0)",
-          arenaSeed: "60 (TRK-11 · 70/30)",
+          arenaSeed: "60 (TRK-11 · Weighted 70/30)",
           notes: "First single-domain Subject Arena unlocked in the 2-month Mid-Jan–Mar 2027 rollout."
         },
         {
@@ -1750,7 +1750,7 @@
           unlockWindow: "Sequential Wave 2 · Late Jan / Feb 2027",
           generalLaunch: "Wave 2 2027 (TRK-02, Seed 200)",
           expertLaunch: "Wave 2 2027 (TRK-07, Seed 0)",
-          arenaSeed: "60 (TRK-12 · 70/30)",
+          arenaSeed: "60 (TRK-12 · Weighted 70/30)",
           notes: "Second sequential domain unlock expanding Mon–Thu Codeforces-Div style rounds."
         },
         {
@@ -1758,7 +1758,7 @@
           unlockWindow: "Sequential Wave 3 · Feb 2027",
           generalLaunch: "Wave 3 2027 (TRK-03, Seed 200)",
           expertLaunch: "Wave 3 2027 (TRK-08, Seed 0)",
-          arenaSeed: "60 (TRK-13 · 70/30)",
+          arenaSeed: "60 (TRK-13 · Weighted 70/30)",
           notes: "Third sequential domain unlock pairing computational geometry with GeoGebra Expert proofs."
         },
         {
@@ -1766,15 +1766,15 @@
           unlockWindow: "Sequential Wave 4 · Mar 2027",
           generalLaunch: "Mar 2027 (TRK-04, Seed 200)",
           expertLaunch: "Mar 2027 (TRK-09, Seed 0)",
-          arenaSeed: "60 (TRK-14 · 70/30)",
-          notes: "Completes all 5 Core Arenas (#01–#05) and full Day-1 Track #16 baseline sum (5 × 60 = 300)."
+          arenaSeed: "60 (TRK-14 · Weighted 70/30)",
+          notes: "Completes all 5 Core Arenas (#01–#05) feeding Track #16 RMS Overall All-Rounder ELO (Seed 240.00)."
         }
       ],
       faqs: [
         {
           tag: "Dec 16–19 Lock",
           question: "Why is Expert Mode proof grading locked during Dec 16–19, 2026 (V1.0–V1.3)?",
-          answer: "V1.0–V1.3 isolates launch telemetry around General Mode (#05 Mixed Olympiad, TRK-05 Seed 200), 2–10p Arena Duels, 15-min URL Direct Rivals, 12 Shadow Bots, and Public Standings (#07). On Dec 20 (V2.0), Expert Mode (TRK-10 Seed 0) and Portal #10 Arithmo Forge unlock simultaneously, activating full 70/30 Arena ELO ((0.70 × Expert) + (0.30 × General), Seed 60)."
+          answer: "V1.0–V1.3 isolates launch telemetry around General Mode (#05 Mixed Olympiad, TRK-05 Seed 200), 2–10p Arena Duels, 15-min URL Direct Rivals, 12 Shadow Bots, and Public Standings (#07). On Dec 20 (V2.0), Expert Mode (TRK-10 Seed 0) and Portal #10 Arithmo Forge unlock simultaneously, activating full Weighted (70/30) Arena ELO (Math.round(0.70 × Expert + 0.30 × General), Seed 60)."
         },
         {
           tag: "December Scope",
@@ -1783,8 +1783,8 @@
         },
         {
           tag: "ELO Calibration",
-          question: "How do Track #16 (300) and Track #17 (500) behave across these rollout waves?",
-          answer: "When Expert Mode unlocks on Dec 20, each 70/30 Core Arena starts at (0.70 × 0) + (0.30 × 200) = 60, establishing Track #16 Overall All-Rounder ELO at a Day-1 baseline of 300 (5 × 60). Track #17 Championship ELO launches Dec 21–22 for the BdMO Warm-Up with a visible 0 start against its 500 invisible backend calibration seed, feeding 35% into Track #16."
+          question: "How do Track #16 (240.00 RMS Seed) and Track #17 (Seed 0, 500 Provisional) align with the rollout?",
+          answer: "When Expert Mode unlocks on Dec 20, each Weighted (70/30) Core Arena starts at (0.70 × 0) + (0.30 × 200) = 60, establishing Track #16 Overall All-Rounder ELO at its canonical RMS Seed of 240.00. Track #17 Championship ELO launches Dec 21–22 for the BdMO Warm-Up with actual Seed 0 and a Codeforces-style 500-baseline provisional calibration for the first 6 contests, contributing 0.075× weight into Track #16."
         },
         {
           tag: "Forge & Feb 2027",

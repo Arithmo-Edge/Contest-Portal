@@ -39,8 +39,8 @@
     var eloPenaltyNote =
       simState.invalidDropped > 0
         ? "Setter " +
-          (simState.isHqAuthor ? "HQ ELO" : "Contribution ELO") +
-          " slightly reduced for " +
+          (simState.isHqAuthor ? "HQ Merit ELO (TRK-19)" : "Contribution ELO (TRK-18)") +
+          " slashed for " +
           simState.invalidDropped +
           " fundamentally invalid draft" +
           (simState.invalidDropped > 1 ? "s" : "")
@@ -289,7 +289,7 @@
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Interactive Rulebook Sandbox</div>' +
       '<h2 class="ae-h2">Forge Setter Eligibility &amp; Total + 1 Audit Simulator</h2>' +
-      '<p class="ae-prose">Test merit-based Portal #10 Setter eligibility against the 1500+ All-Rounder ELO &amp; 6 clean match gates, inspect Contribution ELO wallet milestones, and simulate the 4-Stage Sunday Mega Total + 1 Gemini Auto-Fix pipeline.</p>' +
+      '<p class="ae-prose">Test merit-based Portal #10 Setter eligibility against the 1500+ RMS All-Rounder ELO &amp; 6 clean match gates, inspect non-monotonic TRK-18 Contribution ELO milestones (mutually exclusive with HQ staff TRK-19 HQ Merit ELO), and simulate the 4-Stage Sunday Mega Total + 1 Gemini Auto-Fix pipeline.</p>' +
       "</div>" +
       '<div class="ae-finder-grid">' +
       '<div class="ae-panel ae-finder-form ae-finder-form--sticky">' +
@@ -552,12 +552,12 @@
           iconKey: "coin",
           kicker: "Wallet Progression",
           tag: "+50 to +500 ELO",
-          title: "Contribution ELO & Dual-Track Setter Rewards",
-          detail: "High-quality sets earn Contribution ELO (Track 18) for community authors or HQ ELO (Track 19) for inducted officers, unlocking Arithmo Wallet credits at +50, +100, +250, and +500.",
+          title: "Contribution ELO (TRK-18) vs HQ Merit ELO (TRK-19) Dual-Track Rules",
+          detail: "Both tracks are non-monotonic and mutually exclusive: regular members hold TRK-18 Contribution ELO (Seed 0; rises on quality problem sets and valid post-contest 'Find the Flaw' hacks, falls on failed hacks without triggering Blackhole flags), while HQ staff hold TRK-19 HQ Merit ELO (Seed 100).",
           bullets: [
-            "+200 Contribution ELO + 6 clean matches qualifies for HQ Tier 1",
-            "Clean Gemini auto-fixes preserve 100% setter credit",
-            "Stacking credits fund Ranked Duels and Host Tokens"
+            "Wallet credits unlock at +50, +100, +250, and +500 Contribution ELO",
+            "HQ Tier 1 eligibility at +200 Contrib + 6 clean matches (Prime Sovereign approves)",
+            "System can slash TRK-19 on invalid sets; only Prime Sovereign promotes/expels HQ"
           ],
           diagram: "elo-bars",
           accent: "green"

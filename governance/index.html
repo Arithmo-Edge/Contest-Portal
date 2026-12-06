@@ -33,7 +33,7 @@
     <meta name="twitter:title" content="Governance, 20-ELO Telemetry &amp; Integrity Charter | Arithmo-Edge" />
     <meta
       name="twitter:description"
-      content="Simulate the full 20-ELO mathematical ecosystem (5 Arena ELOs via 70% Expert + 30% General starting at 60, Track 16 Overall All-Rounder starting at 300, Championship 35%, Academy 50%) and check HQ Merit Ladder tiers."
+      content="Simulate the non-monotonic 20-ELO mathematical ecosystem (5 Arena Weighted 70/30 ELOs starting at 60, RMS TRK-16 Overall All-Rounder starting at 240.00, Championship 0.075×, Active Academy 0.075×, 100 Canonical Ranks) and check HQ Merit Ladder tiers."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -116,14 +116,14 @@
             "@id": "https://arithmo-edge.github.io/Contest-Portal/governance/#twenty-elo-tracks",
             "name": "Complete 20-ELO Rating Architecture (Tracks 1–20)",
             "hasDefinedTerm": [
-              { "@type": "DefinedTerm", "termCode": "Tracks 1–5", "name": "5 Core General ELOs", "description": "Starts at 200 across NT, Algebra, Geometry, Combinatorics, Mixed." },
-              { "@type": "DefinedTerm", "termCode": "Tracks 6–10", "name": "5 Core Expert ELOs", "description": "Starts at 0 across NT, Algebra, Geometry, Combinatorics, Mixed." },
-              { "@type": "DefinedTerm", "termCode": "Tracks 11–15", "name": "5 Arena ELOs", "description": "Starts at 60 · Computed as (0.70 × Expert) + (0.30 × General) per domain." },
-              { "@type": "DefinedTerm", "termCode": "Track 16", "name": "Overall All-Rounder ELO", "description": "Starts at 300 (5 × 60 Arena sum) · Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO." },
-              { "@type": "DefinedTerm", "termCode": "Track 17", "name": "Championship ELO", "description": "Starts at 0 against 500 backend seed; calibrates Contests #1–#6; 35% feeds Overall All-Rounder ELO." },
-              { "@type": "DefinedTerm", "termCode": "Track 18", "name": "Contribution ELO", "description": "Starts at 0 (Non-HQ only) from authoring + audits + 10% Member Academy spillover; freezes at HQ induction." },
-              { "@type": "DefinedTerm", "termCode": "Track 19", "name": "HQ ELO", "description": "Starts at 100 (Inducted HQ only) under Strict Positional Chronology." },
-              { "@type": "DefinedTerm", "termCode": "Track 20", "name": "Dual-Layer Academy ELO", "description": "Group Academy ELO for Portal #09 divisions + Member Academy ELO feeding 50% Overall & 10% Contribution." }
+              { "@type": "DefinedTerm", "termCode": "Tracks 1–5", "name": "5 Arena General ELOs", "description": "Seed 200 (Non-Monotonic) across NT, Algebra, Geometry, Combinatorics, Mixed." },
+              { "@type": "DefinedTerm", "termCode": "Tracks 6–10", "name": "5 Arena Expert ELOs", "description": "Seed 0 (Non-Monotonic) across NT, Algebra, Geometry, Combinatorics, Mixed." },
+              { "@type": "DefinedTerm", "termCode": "Tracks 11–15", "name": "5 Arena Weighted (70/30) ELOs", "description": "Seed 60 (Non-Monotonic) · Math.round((0.70 × Expert) + (0.30 × General)); 12 tiers per arena (60 Arena Tiers) with Provisional Boost first 3–4 contests." },
+              { "@type": "DefinedTerm", "termCode": "Track 16", "name": "Overall All-Rounder ELO", "description": "Seed 240.00 (RMS, Non-Monotonic, 10 Tiers) · round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 × (Championship + Active Member Academy), 2)." },
+              { "@type": "DefinedTerm", "termCode": "Track 17", "name": "Championship ELO", "description": "Seed 0 (Non-Monotonic) with 500-baseline provisional calibration for first 6 contests; contributes 0.075× into Overall All-Rounder ELO." },
+              { "@type": "DefinedTerm", "termCode": "Track 18", "name": "Contribution ELO", "description": "Seed 0 (General Members only, Non-Monotonic, mutually exclusive with TRK-19) from authoring, audits, and post-contest 'Find the Flaw' outcomes (no Blackhole flags)." },
+              { "@type": "DefinedTerm", "termCode": "Track 19", "name": "HQ Merit ELO", "description": "Seed 100 (HQ Staff only, Non-Monotonic, mutually exclusive with TRK-18); system can slash for poor setting/abuse while ONLY Prime Sovereign promotes, demotes, or expels." },
+              { "@type": "DefinedTerm", "termCode": "Track 20", "name": "Dual-Layer Academy ELO", "description": "Non-Monotonic Group Academy ELO for Portal #09 divisions + Member Academy ELO contributing 0.075× to TRK-16 ONLY while membership is active (freezes immediately on leave/removal)." }
             ]
           },
           {
@@ -133,11 +133,11 @@
             "numberOfItems": 5,
             "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Tier 01 · Core Sentinel (100+ HQ ELO)", "description": "Reward: Free Plus | Drafts Forge problems, blind test-solves, and reviews Tier-1 appeals." },
-              { "@type": "ListItem", "position": 2, "name": "Tier 02 · Problem Architect (300+ HQ ELO)", "description": "Reward: Free Pro | Calibrates 10–50 pt scales, writes editorials, audits Dual-Mode MCQ options." },
-              { "@type": "ListItem", "position": 3, "name": "Tier 03 · Round Coordinator (500+ HQ ELO)", "description": "Reward: Free Pro+ | Manages live clarifications, upload grace queues, and All Papers Passed gate." },
-              { "@type": "ListItem", "position": 4, "name": "Tier 04 · Chief Arbiter (750+ HQ ELO)", "description": "Reward: Singularity + HQ AI | Invites guest setters, accesses Portal #12 HQ War-Room, Stage-4 Sunday Mega ratification." },
-              { "@type": "ListItem", "position": 5, "name": "Tier 05 · Prime Sovereign (1000+ HQ ELO · Top 3)", "description": "Reward: All Unlimited | Final cryptographic ratification, QPRT-4 enforcement, HQ inductions, Supreme Final Appeal authority." }
+              { "@type": "ListItem", "position": 1, "name": "Tier 01 · Core Sentinel (100+ HQ Merit ELO)", "description": "Reward: Free Plus | Drafts Forge problems, blind test-solves, and reviews Tier-1 appeals." },
+              { "@type": "ListItem", "position": 2, "name": "Tier 02 · Problem Architect (300+ HQ Merit ELO)", "description": "Reward: Free Pro | Calibrates 10–50 pt scales, writes editorials, audits Dual-Mode MCQ options." },
+              { "@type": "ListItem", "position": 3, "name": "Tier 03 · Round Coordinator (500+ HQ Merit ELO)", "description": "Reward: Free Pro+ | Manages live clarifications, upload grace queues, and All Papers Passed gate." },
+              { "@type": "ListItem", "position": 4, "name": "Tier 04 · Chief Arbiter (750+ HQ Merit ELO)", "description": "Reward: Singularity + HQ AI | Invites guest setters, accesses Portal #12 HQ War-Room, Stage-4 Sunday Mega ratification." },
+              { "@type": "ListItem", "position": 5, "name": "Tier 05 · Prime Sovereign (1000+ HQ Merit ELO · Top 3)", "description": "Reward: All Unlimited | Final cryptographic ratification, QPRT-4 enforcement, HQ inductions, Supreme Final Appeal & exclusive promote/demote/expel authority." }
             ]
           },
           {
@@ -158,7 +158,7 @@
                 "name": "How does the 20-ELO system calculate Overall All-Rounder ELO?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Tracks 1–5 are the 5 Core General ELOs (starting at 200), Tracks 6–10 are the 5 Core Expert ELOs (starting at 0), and Tracks 11–15 are the 5 Arena ELOs computed as (0.70 × Expert) + (0.30 × General) per domain (starting at (0.70 × 0) + (0.30 × 200) = 60). Track 16 Overall All-Rounder ELO starts at 300 (5 × 60) and equals Sum(5 Arena ELOs) + 35% of Championship ELO (Track 17) + 50% of Member Academy ELO (Track 20), alongside Contribution ELO (Track 18) and HQ ELO (Track 19)."
+                  "text": "Every track from TRK-01 to TRK-20 is non-monotonic (100 Canonical Ranks = 60 Arena Tiers + 40 Non-Arena Tiers). Tracks 1–5 are Arena General ELOs (Seed 200), Tracks 6–10 are Arena Expert ELOs (Seed 0), and Tracks 11–15 are Arena Weighted (70/30) ELOs equal to Math.round((0.70 × Expert) + (0.30 × General)) (Seed 60, Provisional Boost first 3–4 contests). Track 16 Overall All-Rounder ELO uses the RMS formula starting at 240.00: round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 × (Championship + Active Member Academy), 2)."
                 }
               },
               {
@@ -166,7 +166,7 @@
                 "name": "What are the 3 gates for HQ Induction and the 5 HQ Merit Tiers?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Joining HQ requires +200 Contribution ELO, 6 consecutive clean rated matches, and Prime Sovereign endorsement. Once inducted at 100 HQ ELO, Contribution ELO stops and officers progress strictly via HQ ELO: Tier 01 Core Sentinel (100+, Free Plus), Tier 02 Problem Architect (300+, Free Pro), Tier 03 Round Coordinator (500+, Free Pro+), Tier 04 Chief Arbiter (750+, Singularity + HQ AI), and Tier 05 Prime Sovereign (1000+, Top 3, All Unlimited)."
+                  "text": "Joining HQ requires +200 Contribution ELO, 6 consecutive clean rated matches, and Prime Sovereign endorsement. TRK-18 Contribution ELO (General members) and non-monotonic TRK-19 HQ Merit ELO (Seed 100, HQ staff) are mutually exclusive; the system can slash TRK-19 for poor setting or abuse of power, while ONLY the Prime Sovereign promotes, demotes, or expels HQ members across Tier 01 Core Sentinel (100+), Tier 02 Problem Architect (300+), Tier 03 Round Coordinator (500+), Tier 04 Chief Arbiter (750+), and Tier 05 Prime Sovereign (1000+, Top 3)."
                 }
               },
               {
@@ -198,23 +198,23 @@
         </p>
         <h2>3-Gate HQ Induction &amp; 5-Tier HQ Merit Ladder</h2>
         <ul>
-          <li>3 Gates: +200 Contribution ELO, 6 consecutive clean rated matches, and Prime Sovereign endorsement. Contribution ELO stops upon HQ induction at 100 HQ ELO.</li>
-          <li>Tier 01 Core Sentinel (100+ HQ ELO) &rarr; Free Plus</li>
-          <li>Tier 02 Problem Architect (300+ HQ ELO) &rarr; Free Pro</li>
-          <li>Tier 03 Round Coordinator (500+ HQ ELO) &rarr; Free Pro+</li>
-          <li>Tier 04 Chief Arbiter (750+ HQ ELO) &rarr; Singularity + HQ AI &amp; Portal #12</li>
-          <li>Tier 05 Prime Sovereign (1000+ HQ ELO · Top 3) &rarr; All Unlimited &amp; Supreme Final Appeal authority</li>
+          <li>3 Gates: +200 Contribution ELO, 6 consecutive clean rated matches, and Prime Sovereign endorsement. TRK-18 (General members) and non-monotonic TRK-19 (HQ Merit ELO, Seed 100) are mutually exclusive.</li>
+          <li>Tier 01 Core Sentinel (100+ HQ Merit ELO) &rarr; Free Plus</li>
+          <li>Tier 02 Problem Architect (300+ HQ Merit ELO) &rarr; Free Pro</li>
+          <li>Tier 03 Round Coordinator (500+ HQ Merit ELO) &rarr; Free Pro+</li>
+          <li>Tier 04 Chief Arbiter (750+ HQ Merit ELO) &rarr; Singularity + HQ AI &amp; Portal #12</li>
+          <li>Tier 05 Prime Sovereign (1000+ HQ Merit ELO · Top 3) &rarr; All Unlimited &amp; exclusive promote/demote/expel authority</li>
         </ul>
-        <h2>Complete 20-ELO Architecture</h2>
+        <h2>Complete Non-Monotonic 20-ELO Architecture (100 Canonical Ranks)</h2>
         <ul>
-          <li>Tracks 1–5: 5 Core General ELOs (starts at 200)</li>
-          <li>Tracks 6–10: 5 Core Expert ELOs (starts at 0)</li>
-          <li>Tracks 11–15: 5 Arena ELOs = (0.70 &times; Expert) + (0.30 &times; General) (starts at 60)</li>
-          <li>Track 16: Overall All-Rounder ELO (starts at 300) = Sum(5 Arena ELOs) + 35% Championship ELO + 50% Member Academy ELO</li>
-          <li>Track 17: Championship ELO (starts at 0 vs 500 seed; 35% -&gt; Overall)</li>
-          <li>Track 18: Contribution ELO (starts at 0, non-HQ only; +10% Member Academy spillover)</li>
-          <li>Track 19: HQ ELO (starts at 100, inducted HQ only; Strict Positional Chronology)</li>
-          <li>Track 20: Dual-Layer Academy ELO (Group Academy ELO &amp; Member Academy ELO)</li>
+          <li>Tracks 1–5: 5 Arena General ELOs (Seed 200, Non-Monotonic)</li>
+          <li>Tracks 6–10: 5 Arena Expert ELOs (Seed 0, Non-Monotonic)</li>
+          <li>Tracks 11–15: 5 Arena Weighted (70/30) ELOs = Math.round((0.70 &times; Expert) + (0.30 &times; General)) (Seed 60, 60 Arena Tiers)</li>
+          <li>Track 16: Overall All-Rounder ELO (Seed 240.00 RMS, 10 Tiers) = round(240 + sqrt(sum(max(0, Arena_ELO_i - 60)^2)/5) + 0.075 &times; (Championship + Active Member Academy), 2)</li>
+          <li>Track 17: Championship ELO (Seed 0, 500-baseline provisional first 6 contests; 0.075&times; -&gt; TRK-16)</li>
+          <li>Track 18: Contribution ELO (Seed 0, General members only, Non-Monotonic; Find the Flaw valid/failed outcomes, no Blackhole flags)</li>
+          <li>Track 19: HQ Merit ELO (Seed 100, HQ staff only, Non-Monotonic; system slashes for poor setting/abuse; Prime Sovereign alone promotes/demotes/expels)</li>
+          <li>Track 20: Dual-Layer Academy ELO (Group + Member; Member adds 0.075&times; to TRK-16 ONLY while active, freezes immediately on leave/removal)</li>
         </ul>
         <h2>QPRT-4 Security, Early-Bird Badges &amp; Stacking Medals</h2>
         <p>

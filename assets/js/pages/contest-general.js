@@ -352,7 +352,7 @@
           { label: "Navigation Rule", value: "Strict Hindsight Lock" },
           { label: "Proofs & Hacking", value: "No Proof Uploads · No Peer Hacking" },
           { label: "Submission Clock Bonus", value: "+30s Chess-Style Increment", accent: "amber" },
-          { label: "General ELO Baseline", value: "Isolated · Starts at 200", accent: "violet" },
+          { label: "General ELO Baseline", value: "Non-monotonic · Starts at 200 (Provisional 3–4)", accent: "violet" },
           { label: "Release Rollout", value: "Dec 16 V1.0 (#05) · #01–#04 Mid-Jan 2027" }
         ]
       }) +
@@ -622,7 +622,7 @@
     var expectFormula =
       simState.arenaCode === "#05"
         ? "Overall All-Rounder ELO + Championship ELO + Last 6 Form"
-        : simState.arenaCode + " Arena ELO (0.70×Exp + 0.30×Gen) + Overall All-Rounder ELO + Last 6 Form";
+        : simState.arenaCode + " Weighted (70/30) Arena ELO + Overall All-Rounder ELO + Last 6 Form";
 
     var strikeLabel =
       simState.strikes === 0
@@ -855,7 +855,7 @@
           bullets: [
             "No peer hacking during General rounds (auto-graded precision)",
             "Arena #05 uses Overall All-Rounder + Championship + Last 6",
-            "Arenas #01–#04 use specific Arena ELO (0.70×Exp + 0.30×Gen) + All-Rounder + Last 6"
+            "Arenas #01–#04 use Weighted (70/30) Arena ELO + All-Rounder + Last 6 (3–4 contest Provisional Boost)"
           ],
           diagram: "pipeline-steps",
           accent: "amber"

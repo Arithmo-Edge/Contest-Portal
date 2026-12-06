@@ -98,7 +98,7 @@
       '<span class="ae-meta-sep" aria-hidden="true">·</span>' +
       "<span>Feb 2027: The Infinite Gauntlet</span>" +
       '<span class="ae-meta-sep" aria-hidden="true">·</span>' +
-      "<span>Championship ELO + 35% All-Rounder Bonus</span>" +
+      "<span>TRK-17 Championship ELO + 0.075&times; TRK-16 Weight</span>" +
       "</div>" +
       '<div class="ae-hero-actions">' +
       '<a class="ae-btn ae-btn--primary" href="#sunday-mega-simulator">Launch Gauntlet &amp; Audit Simulator</a>' +
@@ -116,7 +116,7 @@
         stats: [
           { label: "Stream Clock", value: "60:00 Speed-Run", accent: "amber" },
           { label: "Attempts", value: "Max 3 · No Return", accent: "cyan" },
-          { label: "All-Rounder", value: "+35% Champ Bonus", accent: "green" }
+          { label: "All-Rounder", value: "0.075× TRK-16 Weight", accent: "green" }
         ]
       }) +
       "</div>" +
@@ -137,9 +137,9 @@
       '<span class="ae-kpi-sub">Gemini Auto-Fix + HQ + Tier 4/5 sign-off</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
-      '<span class="ae-kpi-num tabular-nums">+35%</span>' +
-      '<span class="ae-kpi-label">All-Rounder ELO Bonus</span>' +
-      '<span class="ae-kpi-sub">Fed from Championship ELO + ×N Medals</span>' +
+      '<span class="ae-kpi-num tabular-nums">0.075×</span>' +
+      '<span class="ae-kpi-label">TRK-16 All-Rounder Weight</span>' +
+      '<span class="ae-kpi-sub">From non-monotonic TRK-17 + ×N Medals</span>' +
       "</div>" +
       "</div>" +
       global.AE_RENDER.renderHeroSpecPanel({
@@ -412,9 +412,9 @@
       liveCount = a.plannedTotal;
       droppedCount = 1;
       backupStatus = "Activated to replace dropped problem";
-      setterEloImpact = "Slight reduction to Contribution ELO / HQ ELO";
+      setterEloImpact = "System slash to non-monotonic TRK-18 Contribution / TRK-19 HQ Merit ELO";
       stage2Summary =
-        "Gemini dropped 1 fundamentally invalid problem (slight Contribution/HQ ELO deduction). The +1 Backup problem replaces it so " +
+        "Gemini dropped 1 fundamentally invalid problem (TRK-18/TRK-19 ELO slash). The +1 Backup problem replaces it so " +
         a.plannedTotal +
         " problems advance to HQ Human Audit.";
     }
@@ -495,7 +495,7 @@
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Backup Problem Resolution</span><span class="ae-blueprint-val ae-accent-amber">' +
       global.AE_RENDER.esc(backupStatus) +
       "</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Setter Contribution / HQ ELO</span><span class="ae-blueprint-val">' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Setter TRK-18 / TRK-19 ELO</span><span class="ae-blueprint-val">' +
       global.AE_RENDER.esc(setterEloImpact) +
       "</span></li>" +
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Stage 3 · Independent HQ Audit</span><span class="ae-blueprint-val">Human test-solve of ' +

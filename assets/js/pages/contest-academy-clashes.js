@@ -12,6 +12,7 @@
     top2Elo: 1980,
     top3Elo: 1840,
     memberAcademyElo: 960,
+    isMembershipActive: true,
     b2bTier: "general",
     customHostSetting: false
   };
@@ -54,8 +55,9 @@
       nextCapNote = "Unrestricted top division (Unlimited Academy ELO)";
     }
 
-    var overallSpillover = Math.round(calcState.memberAcademyElo * 0.5 * 10) / 10;
-    var contributionSpillover = Math.round(calcState.memberAcademyElo * 0.1 * 10) / 10;
+    var overallSpillover = calcState.isMembershipActive
+      ? Math.round(calcState.memberAcademyElo * 0.075 * 100) / 100
+      : 0;
 
     var ticketLabel = "";
     if (calcState.b2bTier === "supreme" || calcState.b2bTier === "enterprise") {
@@ -76,7 +78,6 @@
       division: division,
       nextCapNote: nextCapNote,
       overallSpillover: overallSpillover,
-      contributionSpillover: contributionSpillover,
       ticketLabel: ticketLabel,
       hostSettingLabel: hostSettingLabel
     };
@@ -119,7 +120,7 @@
         tag: "20TH ACADEMY ELO",
         stats: [
           { label: "Divisions", value: "3 Upper-Capped", accent: "violet" },
-          { label: "Spillover", value: "50% / 10% ELO", accent: "amber" },
+          { label: "TRK-16 Bonus", value: "0.075× Active Only", accent: "amber" },
           { label: "Host Fee", value: "$2.00 Custom", accent: "green" }
         ]
       }) +
@@ -136,9 +137,9 @@
       '<span class="ae-kpi-sub">5,499 / 8,999 / Unlimited (No Floor)</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
-      '<span class="ae-kpi-num tabular-nums ae-accent-amber">50% / 10%</span>' +
-      '<span class="ae-kpi-label">20th ELO Spillover</span>' +
-      '<span class="ae-kpi-sub">All-Rounder ELO / Contribution ELO</span>' +
+      '<span class="ae-kpi-num tabular-nums ae-accent-amber">0.075×</span>' +
+      '<span class="ae-kpi-label">Active Member Weight</span>' +
+      '<span class="ae-kpi-sub">TRK-16 only (freezes immediately on leave)</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums">$4.99 / Free</span>' +
@@ -155,7 +156,7 @@
           { label: "Verification Gate", value: "Pop-Up KYB Verification", accent: "cyan" },
           { label: "Dual-Handle Routing", value: "@username / @username-academyname" },
           { label: "Lockout Engine", value: "Fastest 1st-Attempt Claims & Locks", accent: "violet" },
-          { label: "Member ELO Spillover", value: "50% All-Rounder · 10% Contribution", accent: "amber" },
+          { label: "Member ELO Bonus", value: "0.075× TRK-16 (Active Only; Freezes on Leave)", accent: "amber" },
           { label: "Custom Host Setting", value: "$2.00 Fee (Saturdays · COI Lock)" },
           { label: "Internal Contest Archive", value: "Auto-Feed -> Portal #13 Database" }
         ]
@@ -361,8 +362,8 @@
       '<div class="ae-container">' +
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">The 20th ELO System · Dual-Layer Rating</div>' +
-      '<h2 class="ae-h2">Dual-Layer Academy ELO (Group + Member)</h2>' +
-      '<p class="ae-prose">Institutional strength combines squad consistency, top-3 star power, and clash performance, while individual Member Academy ELO feeds both Overall All-Rounder and Contribution ratings.</p>' +
+      '<h2 class="ae-h2">Dual-Layer Academy ELO (Group + Member · Non-Monotonic)</h2>' +
+      '<p class="ae-prose">Institutional strength combines squad consistency, top-3 star power, and clash performance, while individual Member Academy ELO contributes 0.075&times; into TRK-16 Overall All-Rounder ELO ONLY while membership is active (zero TRK-18 spillover).</p>' +
       "</div>" +
       '<div class="ae-grid-2x2" style="margin-bottom: 44px;">' +
       eloCards +
@@ -412,7 +413,7 @@
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Interactive Rulebook Sandbox</div>' +
       '<h2 class="ae-h2">20th Academy ELO &amp; Division Router Calculator</h2>' +
-      '<p class="ae-prose">Configure your squad’s Top 50% Roster Avg All-Rounder ELO, Academy Group Clash ELO, Top 3 Members’ All-Rounder ELOs, and individual Member Academy ELO to compute exact division placement and 50% / 10% rating spillover.</p>' +
+      '<p class="ae-prose">Configure your squad’s Top 50% Roster Avg All-Rounder ELO, Academy Group Clash ELO, Top 3 Members’ All-Rounder ELOs, and individual Member Academy ELO to compute exact division placement and active-only 0.075&times; TRK-16 bonus.</p>' +
       "</div>" +
       '<div class="ae-finder-grid">' +
       '<div class="ae-panel ae-finder-form ae-finder-form--sticky">' +
@@ -455,12 +456,17 @@
       "</div>" +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">4. Individual Member Academy ELO (50% / 10% Spillover): <span class="mono ae-accent-cyan" id="ae-ac-mem-val">' +
+      '<div class="ae-filter-label">4. Member Academy ELO (0.075&times; Active Only): <span class="mono ae-accent-cyan" id="ae-ac-mem-val">' +
       calcState.memberAcademyElo +
       "</span></div>" +
       '<input type="range" id="ae-ac-mem" min="0" max="2400" step="20" value="' +
       calcState.memberAcademyElo +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Individual Member Academy ELO" />' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
+      (calcState.isMembershipActive ? " is-active" : "") +
+      '" id="ae-ac-active-btn" style="margin-top: 8px; width: 100%;">' +
+      (calcState.isMembershipActive ? "Membership Active (+0.075× to TRK-16)" : "Left / Removed (TRK-16 Bonus Frozen)") +
+      "</button>" +
       "</div>" +
       '<div class="ae-filter-group">' +
       '<label class="ae-filter-label" for="ae-ac-tier-select">5. Academy Subscription &amp; Problem Setting Mode</label>' +
@@ -523,18 +529,16 @@
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Division Headroom</span><span class="ae-blueprint-val" style="font-size: 0.8rem;">' +
       global.AE_RENDER.esc(m.nextCapNote) +
       "</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">50% Overall All-Rounder Spillover</span><span class="ae-blueprint-val ae-accent-cyan"><span data-count-key="ac-overall-spill" data-count-to="' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">0.075× TRK-16 All-Rounder Bonus</span><span class="ae-blueprint-val ae-accent-cyan"><span data-count-key="ac-overall-spill" data-count-to="' +
       m.overallSpillover +
-      '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
+      '" data-count-decimals="2" data-count-prefix="+" data-count-suffix=" pts">+' +
       m.overallSpillover +
-      " pts</span> (from " +
-      calcState.memberAcademyElo +
-      " Member ELO)</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">10% Contribution ELO Spillover</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="ac-contrib-spill" data-count-to="' +
-      m.contributionSpillover +
-      '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
-      m.contributionSpillover +
-      " pts</span></li>" +
+      " pts</span> (" +
+      (calcState.isMembershipActive
+        ? "Active · from " + calcState.memberAcademyElo + " Member ELO"
+        : "Frozen immediately upon leaving/removal") +
+      ")</span></li>" +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">TRK-18 Contribution ELO</span><span class="ae-blueprint-val ae-accent-violet">None (Zero Academy spillover into TRK-18)</span></li>' +
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">B2B Entry Ticket Cost</span><span class="ae-blueprint-val" style="font-size: 0.8rem;">' +
       global.AE_RENDER.esc(m.ticketLabel) +
       "</span></li>" +
@@ -581,6 +585,14 @@
     var tierSel = doc.getElementById("ae-ac-tier-select");
     if (tierSel) tierSel.value = calcState.b2bTier;
 
+    var activeBtn = doc.getElementById("ae-ac-active-btn");
+    if (activeBtn) {
+      activeBtn.classList.toggle("is-active", calcState.isMembershipActive);
+      activeBtn.textContent = calcState.isMembershipActive
+        ? "Membership Active (+0.075× to TRK-16)"
+        : "Left / Removed (TRK-16 Bonus Frozen)";
+    }
+
     var hostBtn = doc.getElementById("ae-ac-host-btn");
     if (hostBtn) hostBtn.classList.toggle("is-active", calcState.customHostSetting);
   }
@@ -611,6 +623,14 @@
     if (tierSel) {
       tierSel.addEventListener("change", function () {
         calcState.b2bTier = this.value || "general";
+        updateRouterInPlace();
+      });
+    }
+
+    var activeBtn = doc.getElementById("ae-ac-active-btn");
+    if (activeBtn) {
+      activeBtn.addEventListener("click", function () {
+        calcState.isMembershipActive = !calcState.isMembershipActive;
         updateRouterInPlace();
       });
     }
@@ -665,10 +685,10 @@
         },
         {
           step: "04",
-          phase: "Spillover & Internal",
-          badge: "50% / 10%",
+          phase: "Active Bonus & Internal",
+          badge: "0.075× Active",
           title: "Update 20th Academy ELO & Portal #13 Drills",
-          detail: "Member Academy ELO flows 50% into Track 16 All-Rounder ELO and 10% into Track 18 Contribution ELO; weekdays unlock free internal Portal #13 scrims.",
+          detail: "Non-monotonic Member Academy ELO contributes 0.075× into Track 16 Overall All-Rounder ELO ONLY while active (freezes immediately on leaving/removal); weekdays unlock free internal Portal #13 scrims.",
           iconKey: "elo",
           accent: "amber"
         }
@@ -707,7 +727,7 @@
           bullets: [
             "Custom problem setting ($2.00) unlocks bespoke Saturday sets",
             "Dual-handles prevent any accidental main-account leaks",
-            "50% + 10% spillover rewards active team contributors"
+            "0.075× TRK-16 bonus applies ONLY while membership is active"
           ],
           diagram: "payg-pass",
           accent: "green"
@@ -728,9 +748,9 @@
           answer: "Yes. Divisions enforce upper caps only (<=5499 Rising Guild, <=8999 Premier League, Unlimited Sovereign Citadel) with zero lower floor, allowing ambitious lower-rated squads to compete upward."
         },
         {
-          tag: "Dual-Handle",
-          question: "What happens if an academy member switches academies mid-season?",
-          answer: "Because competition runs through isolated @username-academyname handles, institutional clash logs remain cleanly tied to the academy while individual Member Academy ELO rules stay verifiable."
+          tag: "Active-Only Freeze",
+          question: "What happens to my Member Academy ELO bonus if I leave or am removed from an academy?",
+          answer: "Member Academy ELO (TRK-20) contributes its 0.075× bonus to TRK-16 Overall All-Rounder ELO ONLY while academy membership is active, and freezes immediately upon leaving or removal."
         },
         {
           tag: "Internal Free",

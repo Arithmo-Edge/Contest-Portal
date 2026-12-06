@@ -14,24 +14,28 @@
     mixElo: 1760,
     champElo: 564,
     academyElo: 920,
-    cutoffThreshold: 9200
+    cutoffThreshold: 1980
   };
 
   function computeQualificationStats() {
-    var arenaSum =
-      uiState.ntElo +
-      uiState.algElo +
-      uiState.geoElo +
-      uiState.combElo +
-      uiState.mixElo;
-    var champWeighted = Math.round(uiState.champElo * 0.35 * 10) / 10;
-    var academyWeighted = Math.round(uiState.academyElo * 0.5 * 10) / 10;
-    var overallAllRounder = Math.round((arenaSum + champWeighted + academyWeighted) * 10) / 10;
-    var delta = Math.round((overallAllRounder - uiState.cutoffThreshold) * 10) / 10;
+    var sqSum =
+      Math.pow(Math.max(0, uiState.ntElo - 60), 2) +
+      Math.pow(Math.max(0, uiState.algElo - 60), 2) +
+      Math.pow(Math.max(0, uiState.geoElo - 60), 2) +
+      Math.pow(Math.max(0, uiState.combElo - 60), 2) +
+      Math.pow(Math.max(0, uiState.mixElo - 60), 2);
+    var rmsPart = Math.round(Math.sqrt(sqSum / 5) * 100) / 100;
+    var arenaBasePlusRms = Math.round((240 + rmsPart) * 100) / 100;
+    var champWeighted = Math.round(uiState.champElo * 0.075 * 100) / 100;
+    var academyWeighted = Math.round(uiState.academyElo * 0.075 * 100) / 100;
+    var overallAllRounder =
+      Math.round((240 + Math.sqrt(sqSum / 5) + 0.075 * (uiState.champElo + uiState.academyElo)) * 100) / 100;
+    var delta = Math.round((overallAllRounder - uiState.cutoffThreshold) * 100) / 100;
     var qualified = overallAllRounder >= uiState.cutoffThreshold;
 
     return {
-      arenaSum: arenaSum,
+      rmsPart: rmsPart,
+      arenaBasePlusRms: arenaBasePlusRms,
       champWeighted: champWeighted,
       academyWeighted: academyWeighted,
       overallAllRounder: overallAllRounder,
@@ -49,8 +53,8 @@
       '<div class="ae-kicker">Contest Specification 09 · Premier Annual Global Elimination</div>' +
       '<h1 class="ae-h1">09. Annual World Cup — Top 128 Global Elimination Championship</h1>' +
       '<p class="ae-lead">' +
-      "At the end of the competitive year, the Top 128 solvers on the Overall All-Rounder ELO leaderboard " +
-      "(Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO) enter a single open zero-segment " +
+      "At the end of the competitive year, the Top 128 solvers on the TRK-16 Overall All-Rounder ELO leaderboard " +
+      "(Seed 240.00 + RMS of 5 Weighted (70/30) Arena ELOs + 0.075 &times; (Championship + Active Member Academy)) enter a single open zero-segment " +
       "halving bracket (128 &rarr; 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; Final 4) with 100% Free entry." +
       "</p>" +
       '<div class="ae-meta-line">' +
@@ -346,7 +350,7 @@
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Interactive Rulebook Sandbox</div>' +
       '<h2 class="ae-h2">Annual World Cup 128 &rarr; 4 Progression Explorer &amp; Qualification Simulator</h2>' +
-      '<p class="ae-prose">Inspect any of the 6 halving elimination rounds and dial your 5 Core Arena ELOs (each (0.70 &times; Expert) + (0.30 &times; General), 60 seed), Championship ELO (35%), and Member Academy ELO (50%) to check your Overall All-Rounder standing against Top 128 qualification.</p>' +
+      '<p class="ae-prose">Inspect any of the 6 halving elimination rounds and dial your 5 Weighted (70/30) Arena ELOs (Math.round(0.70 &times; Expert + 0.30 &times; General), Seed 60), Championship ELO (0.075&times;), and Active Member Academy ELO (0.075&times;) to check your RMS TRK-16 standing against Top 128 qualification.</p>' +
       "</div>" +
       '<div class="ae-finder-grid">' +
       '<div class="ae-panel ae-finder-form ae-finder-form--sticky">' +
@@ -355,8 +359,8 @@
       stageSelectHtml +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">2. 5 Core Arena ELOs (Sum: <span class="mono ae-accent-cyan" id="ae-wc-arena-sum">' +
-      qual.arenaSum +
+      '<div class="ae-filter-label">2. 5 Weighted (70/30) Arena ELOs (RMS &Delta;: <span class="mono ae-accent-cyan" id="ae-wc-arena-sum">' +
+      qual.rmsPart +
       "</span>)</div>" +
       '<div class="ae-grid-2x2" style="gap: 10px;">' +
       '<div><div class="ae-spec-key">#01 NT: <span id="ae-wc-nt-val">' +
@@ -387,9 +391,9 @@
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Mixed Mathematical Olympiad ELO" /></div>' +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">3. Championship ELO (35%): <span class="mono ae-accent-amber" id="ae-wc-champ-val">' +
+      '<div class="ae-filter-label">3. Championship ELO (0.075&times;): <span class="mono ae-accent-amber" id="ae-wc-champ-val">' +
       uiState.champElo +
-      '</span> · Member Academy ELO (50%): <span class="mono ae-accent-violet" id="ae-wc-acad-val">' +
+      '</span> · Active Member Academy (0.075&times;): <span class="mono ae-accent-violet" id="ae-wc-acad-val">' +
       uiState.academyElo +
       "</span></div>" +
       '<input type="range" id="ae-wc-champ" min="0" max="1200" step="10" value="' +
@@ -397,13 +401,13 @@
       '" style="width: 100%; accent-color: var(--accent-amber);" aria-label="Championship ELO" />' +
       '<input type="range" id="ae-wc-acad" min="0" max="2000" step="20" value="' +
       uiState.academyElo +
-      '" style="width: 100%; accent-color: var(--accent-violet); margin-top: 6px;" aria-label="Member Academy ELO" />' +
+      '" style="width: 100%; accent-color: var(--accent-violet); margin-top: 6px;" aria-label="Active Member Academy ELO" />' +
       "</div>" +
       '<div class="ae-filter-group">' +
       '<div class="ae-filter-label">4. Benchmark Top-128 Cutoff Simulation: <span class="mono" id="ae-wc-cut-val">' +
       uiState.cutoffThreshold +
       " Overall ELO</span></div>" +
-      '<input type="range" id="ae-wc-cut" min="6000" max="14000" step="100" value="' +
+      '<input type="range" id="ae-wc-cut" min="240" max="3600" step="20" value="' +
       uiState.cutoffThreshold +
       '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Benchmark Top 128 Qualification Cutoff" />' +
       "</div>" +
@@ -465,7 +469,7 @@
       (qual.qualified ? "ae-accent-cyan" : "ae-accent-amber") +
       '" style="font-size: 1.45rem; font-weight: 700;" data-count-key="wc-overall" data-count-to="' +
       qual.overallAllRounder +
-      '" data-count-decimals="1" data-count-suffix=" ELO">' +
+      '" data-count-decimals="2" data-count-suffix=" ELO">' +
       qual.overallAllRounder +
       " ELO</div>" +
       "</div>" +
@@ -478,19 +482,21 @@
       global.AE_RENDER.statusBadge("Peer Hacking Active", "unrated") +
       "</div>" +
       '<ul class="ae-blueprint-list" style="margin-top: 10px;">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">5 Core Arena Sum (100%)</span><span class="ae-blueprint-val" data-count-key="wc-arena" data-count-to="' +
-      qual.arenaSum +
-      '" data-count-suffix=" pts">' +
-      qual.arenaSum +
-      " pts</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">35% Championship Weight</span><span class="ae-blueprint-val ae-accent-amber" data-count-key="wc-champ" data-count-to="' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">240 Base + 5-Arena RMS (Weighted 70/30)</span><span class="ae-blueprint-val" data-count-key="wc-arena" data-count-to="' +
+      qual.arenaBasePlusRms +
+      '" data-count-decimals="2" data-count-suffix=" pts">' +
+      qual.arenaBasePlusRms +
+      " pts (240 + " +
+      qual.rmsPart +
+      ")</span></li>" +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">0.075× Championship Weight</span><span class="ae-blueprint-val ae-accent-amber" data-count-key="wc-champ" data-count-to="' +
       qual.champWeighted +
-      '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
+      '" data-count-decimals="2" data-count-prefix="+" data-count-suffix=" pts">+' +
       qual.champWeighted +
       " pts</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">50% Member Academy Weight</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="wc-acad" data-count-to="' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">0.075× Active Member Academy Weight</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="wc-acad" data-count-to="' +
       qual.academyWeighted +
-      '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
+      '" data-count-decimals="2" data-count-prefix="+" data-count-suffix=" pts">+' +
       qual.academyWeighted +
       " pts</span></li>" +
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">vs Top-128 Benchmark (' +
@@ -528,7 +534,7 @@
     }
 
     var textMap = [
-      ["ae-wc-arena-sum", String(qual.arenaSum)],
+      ["ae-wc-arena-sum", String(qual.rmsPart)],
       ["ae-wc-nt-val", String(uiState.ntElo)],
       ["ae-wc-alg-val", String(uiState.algElo)],
       ["ae-wc-geo-val", String(uiState.geoElo)],
@@ -596,7 +602,7 @@
           phase: "Track 16 Snapshot",
           badge: "Top 128 Free",
           title: "Composite Overall All-Rounder Cut",
-          detail: "Qualification combines 5 Core Arena ELOs (100%, 300 Day-1 baseline from 5 × 60) + 35% Championship ELO + 50% Member Academy ELO; Top 128 enter 100% free.",
+          detail: "Qualification uses the RMS TRK-16 formula (Seed 240.00 + RMS of 5 Weighted (70/30) Arena ELOs above 60 + 0.075 × (Championship + Active Member Academy)); Top 128 enter 100% free.",
           iconKey: "elo",
           accent: "cyan"
         },
@@ -655,13 +661,13 @@
         {
           imageKey: "world-cup.deep.1",
           iconKey: "elo",
-          kicker: "Seeding Formula",
-          tag: "100% + 35% + 50%",
-          title: "Balanced Qualification Across Solo, Seasonal & Team Play",
-          detail: "By weighting all 5 Core Arenas alongside 35% Championship ELO and 50% Academy ELO, qualification rewards versatile mastery over single-mode grinding.",
+          kicker: "RMS Seeding Formula",
+          tag: "RMS + 0.075× Weights",
+          title: "Balanced Qualification Across Solo, Seasonal & Active Academy Play",
+          detail: "By uniting all 5 Weighted (70/30) Arenas via RMS from Seed 240.00 alongside 0.075× Championship ELO and 0.075× Active Member Academy ELO, qualification rewards versatile mastery.",
           bullets: [
             "Rewards both speed (General) and proof depth (Expert)",
-            "Seasonal Champions gain decisive +35% qualification boost",
+            "Championship & Active Academy add 0.075× weight",
             "100% free entry—zero tickets or paywalls"
           ],
           diagram: "elo-bars",
