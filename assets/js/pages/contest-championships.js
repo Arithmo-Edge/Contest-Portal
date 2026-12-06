@@ -1,13 +1,13 @@
 /**
  * Arithmo-Edge: 07. National & Seasonal Championships — BdMO Warm-Up & Championship ELO
- * Dynamic specification renderer, Animated SVG 500-Seed Calibration Curve & Hybrid Score Calculator
+ * Dynamic specification renderer, Animated SVG 500-Baseline Calibration Curve & Hybrid Score Calculator
  */
 (function (global, doc) {
   "use strict";
 
   var uiState = {
     selectedMilestoneIdx: 5,
-    arenaFiveSum: 7200,
+    arenaFiveSum: 1500,
     championshipElo: 564,
     memberAcademyElo: 820,
     calcCategoryId: "secondary",
@@ -46,7 +46,7 @@
       "<span>Top 10 Medals &amp; Certificates</span>" +
       "</div>" +
       '<div class="ae-hero-actions">' +
-      '<a class="ae-btn ae-btn--primary" href="#championship-elo-curve">Inspect 500-Seed ELO Curve</a>' +
+      '<a class="ae-btn ae-btn--primary" href="#championship-elo-curve">Inspect 500-Baseline Curve</a>' +
       '<a class="ae-btn ae-btn--secondary" href="#championship-score-calculator">Open Hybrid Score Calculator</a>' +
       "</div>" +
       "</div>" +
@@ -54,13 +54,13 @@
         imageKey: "championships.hero",
         svgType: "matrix",
         accent: "amber",
-        ariaLabel: "National Championships 500-Seed Calibration Preview",
+        ariaLabel: "National Championships 500-Baseline Provisional Calibration Preview",
         alt: "Golden and neon emerald championship trophy geometry",
         liveLabel: "BDMO WARM-UP · DEC 21–22",
-        tag: "500 SEED · 35% WEIGHT",
+        tag: "SEED 0 · 0.075× WEIGHT",
         stats: [
           { label: "Divisions", value: "4 Standalone", accent: "amber" },
-          { label: "Seed Curve", value: "0 -> 564 ELO", accent: "green" },
+          { label: "Provisional", value: "0 -> 500+ (6 Rounds)", accent: "green" },
           { label: "Awards", value: "Top 10 Medals", accent: "cyan" }
         ]
       }) +
@@ -72,14 +72,14 @@
       '<span class="ae-kpi-sub">Primary through Higher Secondary (Grades 3–12)</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
-      '<span class="ae-kpi-num tabular-nums ae-accent-cyan">500</span>' +
-      '<span class="ae-kpi-label">System Expectation Seed</span>' +
-      '<span class="ae-kpi-sub">Calibrates 0 &rarr; 564 across Contests #1–#6</span>' +
+      '<span class="ae-kpi-num tabular-nums ae-accent-cyan">Seed 0</span>' +
+      '<span class="ae-kpi-label">500 Provisional First 6 Contests</span>' +
+      '<span class="ae-kpi-sub">Reverts to standard deltas at 500+ or 6 contests</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
-      '<span class="ae-kpi-num tabular-nums ae-accent-violet">35%</span>' +
-      '<span class="ae-kpi-label">All-Rounder ELO Integration</span>' +
-      '<span class="ae-kpi-sub">Directly weights Top 128 World Cup seeding</span>' +
+      '<span class="ae-kpi-num tabular-nums ae-accent-violet">0.075×</span>' +
+      '<span class="ae-kpi-label">TRK-16 All-Rounder Weight</span>' +
+      '<span class="ae-kpi-sub">Feeds RMS TRK-16 Top 128 World Cup seeding</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums">Top 10</span>' +
@@ -356,7 +356,7 @@
       width +
       " " +
       height +
-      '" role="img" aria-label="Championship ELO 500-Seed Calibration Curve from 0 to 564 across Pre-Round through Contest 6">' +
+      '" role="img" aria-label="Championship ELO 500-Baseline Provisional Calibration Curve from Seed 0 to 564 across Pre-Round through Contest 6">' +
       "<defs>" +
       '<linearGradient id="aeChampAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0%" stop-color="#00ff88" stop-opacity="0.32" />' +
@@ -377,7 +377,7 @@
       (width - padRight) +
       '" y="' +
       (seedY - 7).toFixed(1) +
-      '" text-anchor="end" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="11">Hidden Backend 500 System Expectation Seed</text>' +
+      '" text-anchor="end" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="11">500-Baseline Provisional Calibration Target (First 6 Contests)</text>' +
       '<path d="' +
       areaPath +
       '" fill="url(#aeChampAreaGrad)" />' +
@@ -393,12 +393,13 @@
   }
 
   function computeOverallAllRounder() {
-    var arenaSum = uiState.arenaFiveSum;
-    var champPart = Math.round(uiState.championshipElo * 0.35 * 10) / 10;
-    var academyPart = Math.round(uiState.memberAcademyElo * 0.5 * 10) / 10;
-    var overall = Math.round((arenaSum + champPart + academyPart) * 10) / 10;
+    var rmsPart = Math.max(0, uiState.arenaFiveSum - 60);
+    var champPart = Math.round(uiState.championshipElo * 0.075 * 100) / 100;
+    var academyPart = Math.round(uiState.memberAcademyElo * 0.075 * 100) / 100;
+    var overall = Math.round((240 + rmsPart + 0.075 * (uiState.championshipElo + uiState.memberAcademyElo)) * 100) / 100;
     return {
-      arenaSum: arenaSum,
+      rmsBaseTotal: Math.round((240 + rmsPart) * 100) / 100,
+      rmsPart: rmsPart,
       champPart: champPart,
       academyPart: academyPart,
       overall: overall
@@ -430,9 +431,9 @@
       '<section class="ae-section" id="championship-elo-curve">' +
       '<div class="ae-container">' +
       '<div class="ae-section-header">' +
-      '<div class="ae-kicker">500 System Expectation Seed &amp; 35% World Cup Bonus</div>' +
-      '<h2 class="ae-h2">Championship ELO Calibration Curve &amp; All-Rounder Formula</h2>' +
-      '<p class="ae-prose">Visible Championship ELO begins at 0 and calibrates over Contests #1–#6 against a hidden 500 System Expectation Seed (expectation = Overall All-Rounder ELO + Championship ELO). Exactly 35% feeds Overall All-Rounder ELO.</p>' +
+      '<div class="ae-kicker">Seed 0 · 500-Baseline Provisional Calibration (First 6 Contests) &amp; 0.075× Weight</div>' +
+      '<h2 class="ae-h2">Championship ELO Calibration Curve &amp; RMS All-Rounder Formula</h2>' +
+      '<p class="ae-prose">Actual TRK-17 Championship ELO starting seed is 0 (non-monotonic), while the backend applies a Codeforces-style 500-baseline provisional calibration for the first 6 contests (reverting to standard rating deltas at 500+ or after 6 contests). Exactly 0.075&times; integrates into TRK-16 Overall All-Rounder ELO.</p>' +
       "</div>" +
       '<div class="ae-panel" style="margin-bottom: 24px;">' +
       '<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">' +
@@ -459,25 +460,25 @@
       '<div class="ae-elo-card">' +
       global.AE_RENDER.renderCardSideHeader({
         iconKey: "elo",
-        kicker: "35% Integration & 500-Seed Delta",
+        kicker: "0.075× Integration & 500-Baseline Delta",
         title: "All-Rounder Telemetry",
         accent: "cyan"
       }) +
       '<ul class="ae-blueprint-list">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Visible Championship ELO</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="champ-curve-elo" data-count-to="' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">TRK-17 Championship ELO</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="champ-curve-elo" data-count-to="' +
       pt.elo +
       '">' +
       pt.elo +
       "</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">35% All-Rounder Contribution</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="champ-curve-part" data-count-to="' +
-      (Math.round(pt.elo * 0.35 * 10) / 10) +
-      '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
-      (Math.round(pt.elo * 0.35 * 10) / 10) +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">0.075× All-Rounder Contribution</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="champ-curve-part" data-count-to="' +
+      (Math.round(pt.elo * 0.075 * 100) / 100) +
+      '" data-count-decimals="2" data-count-prefix="+" data-count-suffix=" pts">+' +
+      (Math.round(pt.elo * 0.075 * 100) / 100) +
       " pts</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">vs 500 System Expectation Seed</span><span class="ae-blueprint-val ' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">vs 500 Provisional Threshold</span><span class="ae-blueprint-val ' +
       (seedGap >= 0 ? "ae-accent-cyan" : "ae-accent-amber") +
       '">' +
-      (seedGap >= 0 ? "+" + seedGap + " above seed" : seedGap + " below seed") +
+      (seedGap >= 0 ? "+" + seedGap + " (Reverted to standard deltas)" : seedGap + " below 500 provisional threshold") +
       "</span></li>" +
       "</ul>" +
       "</div>" +
@@ -485,18 +486,18 @@
       "</div>" +
       '<div class="ae-panel" id="ae-allrounder-preview">' +
       '<div class="ae-kicker" style="margin-bottom: 8px;">Top 128 Annual World Cup Seeding Formula Preview</div>' +
-      '<h3 class="ae-h3" style="margin-bottom: 14px;">Overall = Sum of 5 Arena ELOs + 35% Championship ELO + 50% Member Academy ELO</h3>' +
+      '<h3 class="ae-h3" style="margin-bottom: 14px;">TRK-16 = round(240 + sqrt(sum(max(0, Arena_i - 60)^2)/5) + 0.075 × (Championship + Active Academy), 2)</h3>' +
       '<div class="ae-bento-3" style="margin-bottom: 18px;">' +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">Sum of 5 Arena ELOs: <span class="mono ae-accent-cyan" id="ae-ar-sum-val">' +
+      '<div class="ae-filter-label">Weighted (70/30) Arena RMS ELO: <span class="mono ae-accent-cyan" id="ae-ar-sum-val">' +
       uiState.arenaFiveSum +
       "</span></div>" +
-      '<input type="range" id="ae-ar-sum" min="300" max="15000" step="100" value="' +
+      '<input type="range" id="ae-ar-sum" min="60" max="3200" step="20" value="' +
       uiState.arenaFiveSum +
-      '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Sum of 5 Arena ELOs" />' +
+      '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="Weighted Arena RMS ELO" />' +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">Championship ELO (35%): <span class="mono ae-accent-amber" id="ae-ar-champ-val">' +
+      '<div class="ae-filter-label">Championship ELO (0.075&times;): <span class="mono ae-accent-amber" id="ae-ar-champ-val">' +
       uiState.championshipElo +
       "</span></div>" +
       '<input type="range" id="ae-ar-champ" min="0" max="1200" step="10" value="' +
@@ -504,49 +505,51 @@
       '" style="width: 100%; accent-color: var(--accent-amber);" aria-label="Championship ELO" />' +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">Member Academy ELO (50%): <span class="mono ae-accent-violet" id="ae-ar-acad-val">' +
+      '<div class="ae-filter-label">Active Member Academy (0.075&times;): <span class="mono ae-accent-violet" id="ae-ar-acad-val">' +
       uiState.memberAcademyElo +
       "</span></div>" +
       '<input type="range" id="ae-ar-acad" min="0" max="2000" step="20" value="' +
       uiState.memberAcademyElo +
-      '" style="width: 100%; accent-color: var(--accent-violet);" aria-label="Member Academy ELO" />' +
+      '" style="width: 100%; accent-color: var(--accent-violet);" aria-label="Active Member Academy ELO" />' +
       "</div>" +
       "</div>" +
       '<div class="ae-kpi-strip" style="margin-top: 0;" id="ae-allrounder-output">' +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums" data-count-key="champ-ar-sum" data-count-to="' +
-      overallInfo.arenaSum +
+      overallInfo.rmsBaseTotal +
       '">' +
-      overallInfo.arenaSum +
+      overallInfo.rmsBaseTotal +
       "</span>" +
-      '<span class="ae-kpi-label">5 Core Arena Sum</span>' +
-      '<span class="ae-kpi-sub">100% weight · 300 Day-1 floor (5 &times; 60)</span>' +
+      '<span class="ae-kpi-label">240 Base + Arena RMS</span>' +
+      '<span class="ae-kpi-sub">240.00 seed + RMS above 60 (' +
+      overallInfo.rmsPart +
+      ")</span>" +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-amber" data-count-key="champ-ar-champ" data-count-to="' +
       overallInfo.champPart +
-      '" data-count-decimals="1" data-count-prefix="+">+' +
+      '" data-count-decimals="2" data-count-prefix="+">+' +
       overallInfo.champPart +
       "</span>" +
-      '<span class="ae-kpi-label">35% Championship Weight</span>' +
-      '<span class="ae-kpi-sub">From isolated Championship ELO</span>' +
+      '<span class="ae-kpi-label">0.075× Championship</span>' +
+      '<span class="ae-kpi-sub">From TRK-17 Championship ELO</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-violet" data-count-key="champ-ar-acad" data-count-to="' +
       overallInfo.academyPart +
-      '" data-count-decimals="1" data-count-prefix="+">+' +
+      '" data-count-decimals="2" data-count-prefix="+">+' +
       overallInfo.academyPart +
       "</span>" +
-      '<span class="ae-kpi-label">50% Academy Weight</span>' +
-      '<span class="ae-kpi-sub">From Member Academy ELO</span>' +
+      '<span class="ae-kpi-label">0.075× Active Academy</span>' +
+      '<span class="ae-kpi-sub">Freezes immediately on leave/removal</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-cyan" data-count-key="champ-ar-overall" data-count-to="' +
       overallInfo.overall +
-      '" data-count-decimals="1">' +
+      '" data-count-decimals="2">' +
       overallInfo.overall +
       "</span>" +
-      '<span class="ae-kpi-label">Overall All-Rounder ELO</span>' +
+      '<span class="ae-kpi-label">TRK-16 All-Rounder ELO</span>' +
       '<span class="ae-kpi-sub">World Cup Top 128 Seeding Input</span>' +
       "</div>" +
       "</div>" +
@@ -796,7 +799,7 @@
       "</div>" +
       "</div>" +
       '<div class="ae-status-row">' +
-      global.AE_RENDER.statusBadge("Rated · 35% Weight", "rated") +
+      global.AE_RENDER.statusBadge("Rated · 0.075× TRK-16 Weight", "rated") +
       global.AE_RENDER.statusBadge(
         calc.requiresProof
           ? calc.proofValid
@@ -868,25 +871,25 @@
         '<div class="ae-elo-card">' +
         global.AE_RENDER.renderCardSideHeader({
           iconKey: "elo",
-          kicker: "35% Integration & 500-Seed Delta",
+          kicker: "0.075× Integration & 500-Baseline Delta",
           title: "All-Rounder Telemetry",
           accent: "cyan"
         }) +
         '<ul class="ae-blueprint-list">' +
-        '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Visible Championship ELO</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="champ-curve-elo" data-count-to="' +
+        '<li class="ae-blueprint-row"><span class="ae-blueprint-label">TRK-17 Championship ELO</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="champ-curve-elo" data-count-to="' +
         pt.elo +
         '">' +
         pt.elo +
         "</span></li>" +
-        '<li class="ae-blueprint-row"><span class="ae-blueprint-label">35% All-Rounder Contribution</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="champ-curve-part" data-count-to="' +
-        (Math.round(pt.elo * 0.35 * 10) / 10) +
-        '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
-        Math.round(pt.elo * 0.35 * 10) / 10 +
+        '<li class="ae-blueprint-row"><span class="ae-blueprint-label">0.075× All-Rounder Contribution</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="champ-curve-part" data-count-to="' +
+        (Math.round(pt.elo * 0.075 * 100) / 100) +
+        '" data-count-decimals="2" data-count-prefix="+" data-count-suffix=" pts">+' +
+        Math.round(pt.elo * 0.075 * 100) / 100 +
         " pts</span></li>" +
-        '<li class="ae-blueprint-row"><span class="ae-blueprint-label">vs 500 System Expectation Seed</span><span class="ae-blueprint-val ' +
+        '<li class="ae-blueprint-row"><span class="ae-blueprint-label">vs 500 Provisional Threshold</span><span class="ae-blueprint-val ' +
         (seedGap >= 0 ? "ae-accent-cyan" : "ae-accent-amber") +
         '">' +
-        (seedGap >= 0 ? "+" + seedGap + " above seed" : seedGap + " below seed") +
+        (seedGap >= 0 ? "+" + seedGap + " (Reverted to standard deltas)" : seedGap + " below 500 provisional threshold") +
         "</span></li>" +
         "</ul>" +
         "</div>";
@@ -908,38 +911,40 @@
       strip.innerHTML =
         '<div class="ae-kpi-cell">' +
         '<span class="ae-kpi-num tabular-nums" data-count-key="champ-ar-sum" data-count-to="' +
-        out.arenaSum +
+        out.rmsBaseTotal +
         '">' +
-        out.arenaSum +
+        out.rmsBaseTotal +
         "</span>" +
-        '<span class="ae-kpi-label">5 Core Arena Sum</span>' +
-        '<span class="ae-kpi-sub">100% weight</span>' +
+        '<span class="ae-kpi-label">240 Base + Arena RMS</span>' +
+        '<span class="ae-kpi-sub">240.00 seed + RMS above 60 (' +
+        out.rmsPart +
+        ")</span>" +
         "</div>" +
         '<div class="ae-kpi-cell">' +
         '<span class="ae-kpi-num tabular-nums ae-accent-amber" data-count-key="champ-ar-champ" data-count-to="' +
         out.champPart +
-        '" data-count-decimals="1" data-count-prefix="+">+' +
+        '" data-count-decimals="2" data-count-prefix="+">+' +
         out.champPart +
         "</span>" +
-        '<span class="ae-kpi-label">35% Championship Weight</span>' +
-        '<span class="ae-kpi-sub">From isolated Championship ELO</span>' +
+        '<span class="ae-kpi-label">0.075× Championship</span>' +
+        '<span class="ae-kpi-sub">From TRK-17 Championship ELO</span>' +
         "</div>" +
         '<div class="ae-kpi-cell">' +
         '<span class="ae-kpi-num tabular-nums ae-accent-violet" data-count-key="champ-ar-acad" data-count-to="' +
         out.academyPart +
-        '" data-count-decimals="1" data-count-prefix="+">+' +
+        '" data-count-decimals="2" data-count-prefix="+">+' +
         out.academyPart +
         "</span>" +
-        '<span class="ae-kpi-label">50% Academy Weight</span>' +
-        '<span class="ae-kpi-sub">From Member Academy ELO</span>' +
+        '<span class="ae-kpi-label">0.075× Active Academy</span>' +
+        '<span class="ae-kpi-sub">Freezes immediately on leave/removal</span>' +
         "</div>" +
         '<div class="ae-kpi-cell">' +
         '<span class="ae-kpi-num tabular-nums ae-accent-cyan" data-count-key="champ-ar-overall" data-count-to="' +
         out.overall +
-        '" data-count-decimals="1">' +
+        '" data-count-decimals="2">' +
         out.overall +
         "</span>" +
-        '<span class="ae-kpi-label">Overall All-Rounder ELO</span>' +
+        '<span class="ae-kpi-label">TRK-16 All-Rounder ELO</span>' +
         '<span class="ae-kpi-sub">World Cup Top 128 Seeding Input</span>' +
         "</div>";
       global.AE_RENDER.animateNumbers(strip);
@@ -1099,7 +1104,7 @@
     var sumSlider = doc.getElementById("ae-ar-sum");
     if (sumSlider) {
       sumSlider.addEventListener("input", function () {
-        uiState.arenaFiveSum = parseInt(this.value, 10) || 300;
+        uiState.arenaFiveSum = parseInt(this.value, 10) || 60;
         updateAllRounderInPlace();
       });
     }
@@ -1166,7 +1171,7 @@
         {
           step: "04",
           phase: "All-Papers Lock",
-          badge: "35% Track 17",
+          badge: "0.075× Track 17",
           title: "Settle Track 17 ELO & Stacking Medals",
           detail: "Rating updates trigger strictly after All Papers Passed; Top-10 finishers collect stacking Medal (×N) badges and printable certificates.",
           iconKey: "trophy",
@@ -1180,17 +1185,17 @@
     return global.AE_RENDER.renderDeepDiveSection({
       id: "championships-deep-dive",
       kicker: "Scoring & Calibration Design",
-      heading: "Deep-Dive: 500-Seed ELO Calibration & Dual-Mode Risk-Reward",
+      heading: "Deep-Dive: 500-Baseline Provisional Calibration & Dual-Mode Risk-Reward",
       cards: [
         {
           imageKey: "championships.deep.0",
           iconKey: "curve",
-          kicker: "Expectation Seed",
-          tag: "Starts at 0",
-          title: "Why Championship ELO Seeds at 0 Against a 500 System Expectation",
-          detail: "Track 17 begins at 0 rather than 1000 so newcomers who dominate National or Seasonal championships climb cleanly along the expectation curve toward 35% World Cup weighting.",
+          kicker: "Provisional Calibration",
+          tag: "Seed 0 (500 Provisional)",
+          title: "Why Championship ELO Starts at 0 With 500-Baseline Provisional Calibration",
+          detail: "Track 17 actual starting seed is 0 (non-monotonic), while the backend applies a Codeforces-style 500-baseline provisional calibration for the first 6 contests—reverting to standard deltas once a solver crosses 500+ or completes 6 contests.",
           bullets: [
-            "35% of Track 17 feeds directly into Overall All-Rounder ELO",
+            "0.075× of Track 17 feeds directly into RMS TRK-16 Overall All-Rounder ELO",
             "Updates wait until every paper across all rooms is audited",
             "100% Free Entry with zero ticket barriers"
           ],

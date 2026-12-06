@@ -10,6 +10,7 @@
     exp: [1400, 1360, 1280, 1420, 1340],
     champElo: 564,
     memberAcademyElo: 880,
+    isAcademyActive: true,
     isHqInducted: true,
     contributionElo: 240,
     hqElo: 520,
@@ -26,18 +27,19 @@
 
   function computeCompositeAndLadder(spec) {
     var arenaElos = [];
-    var arenaSum = 0;
+    var sumSq = 0;
     for (var i = 0; i < 5; i++) {
-      var weighted = Math.round((0.7 * simState.exp[i] + 0.3 * simState.gen[i]) * 10) / 10;
+      var weighted = Math.round(0.7 * simState.exp[i] + 0.3 * simState.gen[i]);
       arenaElos.push(weighted);
-      arenaSum += weighted;
+      sumSq += Math.pow(Math.max(0, weighted - 60), 2);
     }
-    arenaSum = Math.round(arenaSum * 10) / 10;
+    var rmsPart = Math.round(Math.sqrt(sumSq / 5) * 100) / 100;
 
-    var champPart = Math.round(simState.champElo * 0.35 * 10) / 10;
-    var academyAllRounderPart = Math.round(simState.memberAcademyElo * 0.5 * 10) / 10;
-    var academyContribPart = Math.round(simState.memberAcademyElo * 0.1 * 10) / 10;
-    var overallAllRounder = Math.round((arenaSum + champPart + academyAllRounderPart) * 10) / 10;
+    var activeAcademy = simState.isAcademyActive ? simState.memberAcademyElo : 0;
+    var champPart = Math.round(simState.champElo * 0.075 * 100) / 100;
+    var academyAllRounderPart = Math.round(activeAcademy * 0.075 * 100) / 100;
+    var overallAllRounder =
+      Math.round((240 + Math.sqrt(sumSq / 5) + 0.075 * (simState.champElo + activeAcademy)) * 100) / 100;
 
     var hqTier = null;
     if (simState.isHqInducted) {
@@ -57,10 +59,9 @@
 
     return {
       arenaElos: arenaElos,
-      arenaSum: arenaSum,
+      rmsPart: rmsPart,
       champPart: champPart,
       academyAllRounderPart: academyAllRounderPart,
-      academyContribPart: academyContribPart,
       overallAllRounder: overallAllRounder,
       forgeEligible: overallAllRounder >= 1500,
       hqTier: hqTier,
@@ -104,22 +105,22 @@
         liveLabel: "ZERO PAY-TO-WIN CHARTER",
         tag: "20 ELO TRACKS · 5 HQ TIERS",
         stats: [
-          { label: "Track 16 Formula", value: "5A + 35%C + 50%Ac", accent: "cyan" },
+          { label: "Track 16 Formula", value: "240 + RMS + 0.075(C+Ac)", accent: "cyan" },
           { label: "HQ Entry Gate", value: "+200 Contrib + 6", accent: "green" },
-          { label: "Integrity", value: "QPRT-4 + Last-6", accent: "amber" }
+          { label: "Integrity", value: "100 Canonical Ranks", accent: "amber" }
         ]
       }) +
       "</div>" +
       '<div class="ae-kpi-strip" aria-label="Governance Key Figures">' +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-cyan">20 ELOs</span>' +
-      '<span class="ae-kpi-label">Rating Telemetry Tracks</span>' +
-      '<span class="ae-kpi-sub">5 Gen · 5 Exp · 5 Arena (70/30) · Overall · Champ · Contrib · HQ · Academy</span>' +
+      '<span class="ae-kpi-label">Non-Monotonic Tracks</span>' +
+      '<span class="ae-kpi-sub">100 Canonical Ranks (60 Arena + 40 Non-Arena)</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-violet">5 Tiers</span>' +
-      '<span class="ae-kpi-label">HQ Merit Ladder</span>' +
-      '<span class="ae-kpi-sub">Organic Plus &rarr; All Unlimited Rewards</span>' +
+      '<span class="ae-kpi-label">Dynamic HQ Merit Ladder</span>' +
+      '<span class="ae-kpi-sub">TRK-19 (Seed 100) · Exclusive Sovereign Control</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-amber">3 Gates</span>' +
@@ -138,10 +139,10 @@
         ariaLabel: "Governance Charter Blueprint",
         badge: "CHARTER",
         rows: [
-          { label: "3-Gate HQ Induction", value: "+200 Contrib · 6 Clean · Sovereign", accent: "cyan" },
-          { label: "HQ Entry Rating", value: "Starts at 100 HQ ELO (Contrib Stops)" },
-          { label: "Tier 05 Apex", value: "Prime Sovereign (1000+ · Top 3)", accent: "amber" },
-          { label: "Track 16 Formula", value: "5 Arenas + 35% Champ + 50% Academy", accent: "violet" },
+          { label: "Zero Monotonic Policy", value: "All TRK-01..20 Dynamic (Rise & Fall)", accent: "cyan" },
+          { label: "Mutual Exclusion", value: "TRK-18 (General) vs TRK-19 (HQ Staff)" },
+          { label: "Tier 05 Apex", value: "Prime Sovereign (Exclusive Promote/Demote/Expel)", accent: "amber" },
+          { label: "Track 16 Formula", value: "240 + RMS + 0.075 × (Champ + Active Academy)", accent: "violet" },
           { label: "Tab-Switch Locks", value: "3-Strike General · 5-Strike Expert" },
           { label: "Watermark Window", value: "Rolling Last 6 Submissions" }
         ]
@@ -220,8 +221,8 @@
       '<div class="ae-container">' +
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Constitution, Induction &amp; Officer Progression</div>' +
-      '<h2 class="ae-h2">Zero Pay-to-Win Constitution &amp; 5-Tier HQ Merit Ladder</h2>' +
-      '<p class="ae-prose">Every HQ officer rises strictly by authored rigor and verified judging chronology—unlocking platform subscriptions organically while remaining accountable to Tier 05 Prime Sovereigns.</p>' +
+      '<h2 class="ae-h2">Zero Pay-to-Win Constitution &amp; Dynamic 5-Tier HQ Merit Ladder</h2>' +
+      '<p class="ae-prose">Every HQ officer holds non-monotonic TRK-19 HQ Merit ELO (Seed 100, mutually exclusive with TRK-18)—system audits can slash Merit ELO for poor setting or abuse, while ONLY the Prime Sovereign holds authority to promote, demote, or expel HQ members.</p>' +
       "</div>" +
       '<div class="ae-grid-2x2" style="margin-bottom: 36px;">' +
       charterCards +
@@ -236,7 +237,7 @@
       "<thead>" +
       "<tr>" +
       '<th scope="col">HQ Tier</th>' +
-      '<th scope="col">HQ ELO Gate</th>' +
+      '<th scope="col">HQ Merit ELO Gate</th>' +
       '<th scope="col">Organic Subscription Reward</th>' +
       '<th scope="col">Operational Authority</th>' +
       "</tr>" +
@@ -303,9 +304,9 @@
       '<section class="ae-section" id="governance-twenty-elo">' +
       '<div class="ae-container">' +
       '<div class="ae-section-header">' +
-      '<div class="ae-kicker">Complete Mathematical Rating Map</div>' +
-      '<h2 class="ae-h2">The Complete 20-ELO System Architecture</h2>' +
-      '<p class="ae-prose">Every competitor, problem setter, academy, and HQ adjudicator operates inside an isolated, non-polluting 20-track telemetry ecosystem.</p>' +
+      '<div class="ae-kicker">100 Canonical Ranks · Zero Monotonic Ratings</div>' +
+      '<h2 class="ae-h2">The Complete Non-Monotonic 20-ELO System Architecture</h2>' +
+      '<p class="ae-prose">Every rating from TRK-01 to TRK-20 is non-monotonic across 100 Canonical ELO Ranks &amp; Divisions (60 Arena Tiers + 40 Non-Arena Tiers), rising and falling by performance, accuracy, or system audits.</p>' +
       "</div>" +
       '<div class="ae-grid-2x2" style="margin-bottom: 44px;">' +
       eloCards +
@@ -378,7 +379,7 @@
       '<div class="ae-section-header">' +
       '<div class="ae-kicker">Interactive Rulebook Sandbox</div>' +
       '<h2 class="ae-h2">20-ELO Composite &amp; HQ Ladder Simulator</h2>' +
-      '<p class="ae-prose">Adjust your 5 General ELOs (30% weight, 200 start), 5 Expert ELOs (70% weight, 0 start), Championship ELO (35%), Member Academy ELO (50% Overall / 10% Contribution), and HQ status to compute Tracks 11–15 Arena ELOs ((0.70 &times; Expert) + (0.30 &times; General), 60 seed), Track 16 Overall All-Rounder ELO (300 Day-1 seed from 5 &times; 60), Forge eligibility, and HQ Merit Tier rewards.</p>' +
+      '<p class="ae-prose">Adjust your 5 Arena General ELOs (Seed 200), 5 Arena Expert ELOs (Seed 0), Championship ELO (Seed 0 with 500-baseline provisional calibration for first 6 contests, 0.075&times;), Active Member Academy ELO (0.075&times;), and HQ status to compute Weighted (70/30) Arena ELOs (Seed 60), RMS Track 16 Overall All-Rounder ELO (Seed 240.00), Forge eligibility, and HQ Merit Tier status.</p>' +
       "</div>" +
       '<div class="ae-finder-grid">' +
       '<div class="ae-panel ae-finder-form ae-finder-form--sticky">' +
@@ -389,7 +390,7 @@
       "</div>" +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">2. Track 17 Championship ELO (35%): <span class="mono ae-accent-amber" id="ae-gov-champ-val">' +
+      '<div class="ae-filter-label">2. Track 17 Championship ELO (0.075&times;): <span class="mono ae-accent-amber" id="ae-gov-champ-val">' +
       simState.champElo +
       "</span></div>" +
       '<input type="range" id="ae-gov-champ" min="0" max="1200" step="10" value="' +
@@ -397,29 +398,34 @@
       '" style="width: 100%; accent-color: var(--accent-amber);" aria-label="Championship ELO" />' +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">3. Track 20 Member Academy ELO (50% / 10%): <span class="mono ae-accent-violet" id="ae-gov-acad-val">' +
+      '<div class="ae-filter-label">3. Track 20 Member Academy ELO (0.075&times; Active Only): <span class="mono ae-accent-violet" id="ae-gov-acad-val">' +
       simState.memberAcademyElo +
       "</span></div>" +
       '<input type="range" id="ae-gov-acad" min="0" max="2000" step="20" value="' +
       simState.memberAcademyElo +
       '" style="width: 100%; accent-color: var(--accent-violet);" aria-label="Member Academy ELO" />' +
+      '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
+      (simState.isAcademyActive ? " is-active" : "") +
+      '" id="ae-gov-acad-active-btn" style="margin-top: 8px; width: 100%;">' +
+      (simState.isAcademyActive ? "Academy Membership: Active (+0.075× to TRK-16)" : "Left / Removed from Academy (0.00 Bonus Frozen)") +
+      "</button>" +
       "</div>" +
       '<div class="ae-filter-group">' +
-      '<div class="ae-filter-label">4. HQ Ladder &amp; Induction Track</div>' +
+      '<div class="ae-filter-label">4. Role Exclusivity (TRK-18 vs TRK-19)</div>' +
       '<div class="ae-sim-btn-grid">' +
       '<button type="button" class="ae-choice-btn ae-sim-btn--glass' +
       (!simState.isHqInducted ? " is-active" : "") +
-      '" id="ae-gov-nonhq-btn">Non-HQ Contributor (Track 18)</button>' +
+      '" id="ae-gov-nonhq-btn">General Member (TRK-18 Only)</button>' +
       '<button type="button" class="ae-choice-btn ae-sim-btn--green' +
       (simState.isHqInducted ? " is-active" : "") +
-      '" id="ae-gov-hq-btn">Inducted HQ Officer (Track 19)</button>' +
+      '" id="ae-gov-hq-btn">HQ Staff (TRK-19 Merit Only)</button>' +
       "</div>" +
-      '<div style="margin-top: 8px;"><div class="ae-spec-key">HQ ELO (Inducted): <span id="ae-gov-hqelo-val">' +
+      '<div style="margin-top: 8px;"><div class="ae-spec-key">HQ Merit ELO (TRK-19, Seed 100): <span id="ae-gov-hqelo-val">' +
       simState.hqElo +
-      '</span></div><input type="range" id="ae-gov-hqelo" min="100" max="1200" step="25" value="' +
+      '</span></div><input type="range" id="ae-gov-hqelo" min="0" max="1200" step="25" value="' +
       simState.hqElo +
-      '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="HQ ELO" /></div>' +
-      '<div style="margin-top: 6px;"><div class="ae-spec-key">Contribution ELO (Non-HQ): <span id="ae-gov-contrib-val">' +
+      '" style="width: 100%; accent-color: var(--accent-cyan);" aria-label="HQ Merit ELO" /></div>' +
+      '<div style="margin-top: 6px;"><div class="ae-spec-key">Contribution ELO (TRK-18, General Only): <span id="ae-gov-contrib-val">' +
       simState.contributionElo +
       '</span> · Clean Streak: <span id="ae-gov-clean-val">' +
       simState.cleanMatches +
@@ -434,12 +440,12 @@
       '<div class="ae-panel" aria-live="polite" id="ae-gov-results">' +
       '<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-hairline);">' +
       "<div>" +
-      '<div class="ae-kicker" style="margin-bottom: 4px;">Track 16 Composite Calculation</div>' +
+      '<div class="ae-kicker" style="margin-bottom: 4px;">Track 16 RMS Calculation (Seed 240.00)</div>' +
       '<h3 class="ae-h2" style="font-size: 1.38rem;">Overall All-Rounder ELO</h3>' +
       "</div>" +
       '<div class="mono ae-accent-cyan" style="font-size: 1.6rem; font-weight: 700;" data-count-key="gov-overall" data-count-to="' +
       comp.overallAllRounder +
-      '" data-count-decimals="1" data-count-suffix=" ELO">' +
+      '" data-count-decimals="2" data-count-suffix=" ELO">' +
       comp.overallAllRounder +
       " ELO</div>" +
       "</div>" +
@@ -450,30 +456,33 @@
       ) +
       global.AE_RENDER.statusBadge(
         simState.isHqInducted
-          ? "Active HQ · " + comp.hqTier.tier
+          ? "TRK-19 Only · " + comp.hqTier.tier
           : comp.inductionReady
           ? "Induction Ready · Awaiting Sovereign"
-          : "Contrib Clean Streak " + simState.cleanMatches + "/6",
+          : "TRK-18 Only · Streak " + simState.cleanMatches + "/6",
         simState.isHqInducted || comp.inductionReady ? "rated" : "unrated"
       ) +
-      global.AE_RENDER.statusBadge("QPRT-4 Verified Telemetry", "eligible") +
+      global.AE_RENDER.statusBadge("All 20 Tracks Non-Monotonic", "eligible") +
       "</div>" +
       '<ul class="ae-blueprint-list" style="margin-top: 12px;">' +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Tracks 11–15 (Sum of 5 Arena ELOs · 70/30)</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="gov-arena" data-count-to="' +
-      comp.arenaSum +
-      '" data-count-decimals="1" data-count-suffix=" pts">' +
-      comp.arenaSum +
-      " pts</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Track 17 (35% Championship Weight)</span><span class="ae-blueprint-val ae-accent-amber" data-count-key="gov-champ" data-count-to="' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Base Seed + 5-Arena RMS (Weighted 70/30)</span><span class="ae-blueprint-val ae-accent-cyan" data-count-key="gov-arena" data-count-to="' +
+      Math.round((240 + comp.rmsPart) * 100) / 100 +
+      '" data-count-decimals="2" data-count-suffix=" pts">' +
+      Math.round((240 + comp.rmsPart) * 100) / 100 +
+      " pts (240 + " +
+      comp.rmsPart +
+      ")</span></li>" +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Track 17 (0.075&times; Championship Weight)</span><span class="ae-blueprint-val ae-accent-amber" data-count-key="gov-champ" data-count-to="' +
       comp.champPart +
-      '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
+      '" data-count-decimals="2" data-count-prefix="+" data-count-suffix=" pts">+' +
       comp.champPart +
       " pts</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Track 20 (50% Member Academy Weight)</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="gov-acad" data-count-to="' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Track 20 (0.075&times; Active Academy Weight)</span><span class="ae-blueprint-val ae-accent-violet" data-count-key="gov-acad" data-count-to="' +
       comp.academyAllRounderPart +
-      '" data-count-decimals="1" data-count-prefix="+" data-count-suffix=" pts">+' +
+      '" data-count-decimals="2" data-count-prefix="+" data-count-suffix=" pts">+' +
       comp.academyAllRounderPart +
-      " pts</span></li>" +
+      (simState.isAcademyActive ? " pts" : " pts (Frozen)") +
+      "</span></li>" +
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Portal #10 Forge Eligibility (1500+)</span><span class="ae-blueprint-val ' +
       (comp.forgeEligible ? "ae-accent-cyan" : "ae-accent-amber") +
       '">' +
@@ -481,16 +490,16 @@
         ? "MEETS 1500+ ELO GATE (Needs 6 Clean Matches)"
         : "Below 1500 Overall All-Rounder ELO") +
       "</span></li>" +
-      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Annual World Cup Qualification</span><span class="ae-blueprint-val">Seeded via Top 128 Overall All-Rounder Leaderboard</span></li>' +
+      '<li class="ae-blueprint-row"><span class="ae-blueprint-label">Annual World Cup Qualification</span><span class="ae-blueprint-val">Seeded via Top 128 TRK-16 Overall All-Rounders</span></li>' +
       '<li class="ae-blueprint-row"><span class="ae-blueprint-label">' +
-      (simState.isHqInducted ? "HQ Merit Tier &amp; Reward" : "HQ 3-Gate Induction Status") +
+      (simState.isHqInducted ? "TRK-19 HQ Merit Tier (Mutually Exclusive)" : "TRK-18 &amp; HQ 3-Gate Induction Status") +
       '</span><span class="ae-blueprint-val ae-accent-amber" style="font-size: 0.8rem;">' +
       global.AE_RENDER.esc(
         simState.isHqInducted
-          ? comp.hqTier.tier + " (" + comp.hqTier.thresholdLabel + ") -> Unlocks " + comp.hqTier.reward
+          ? comp.hqTier.tier + " (" + comp.hqTier.thresholdLabel + ") -> " + comp.hqTier.reward + " · Prime Sovereign controls promote/demote/expel"
           : comp.inductionReady
-            ? "Gates 1 & 2 Ready (+200 Contrib + 6 Clean) -> Awaiting Prime Sovereign Endorsement (+" + comp.academyContribPart + " Academy Contrib)"
-            : "In Progress: " + simState.contributionElo + "/200 Contrib ELO · " + simState.cleanMatches + "/6 Clean Matches (+" + comp.academyContribPart + " Academy Contrib)"
+            ? "Gates 1 & 2 Ready (+200 Contrib + 6 Clean) -> Awaiting Prime Sovereign Endorsement (No Academy spillover)"
+            : "TRK-18 Non-Monotonic: " + simState.contributionElo + "/200 Contrib ELO · " + simState.cleanMatches + "/6 Clean Matches"
       ) +
       "</span></li>" +
       "</ul>" +
@@ -536,6 +545,14 @@
     for (var j = 0; j < textMap.length; j++) {
       var el = doc.getElementById(textMap[j][0]);
       if (el) el.textContent = textMap[j][1];
+    }
+
+    var acadActiveBtn = doc.getElementById("ae-gov-acad-active-btn");
+    if (acadActiveBtn) {
+      acadActiveBtn.classList.toggle("is-active", simState.isAcademyActive);
+      acadActiveBtn.textContent = simState.isAcademyActive
+        ? "Academy Membership: Active (+0.075× to TRK-16)"
+        : "Left / Removed from Academy (0.00 Bonus Frozen)";
     }
 
     var nonHqBtn = doc.getElementById("ae-gov-nonhq-btn");
@@ -590,6 +607,14 @@
       });
     }
 
+    var acadActiveBtn = doc.getElementById("ae-gov-acad-active-btn");
+    if (acadActiveBtn) {
+      acadActiveBtn.addEventListener("click", function () {
+        simState.isAcademyActive = !simState.isAcademyActive;
+        updateSimulatorInPlace();
+      });
+    }
+
     var hqBtn = doc.getElementById("ae-gov-hq-btn");
     if (hqBtn) {
       hqBtn.addEventListener("click", function () {
@@ -616,7 +641,7 @@
           phase: "Gate 1 · Contribution",
           badge: "+200 Contrib ELO",
           title: "Earn Track 18 Contribution Milestones",
-          detail: "Author verified problems, curate clean test cases, and receive 10% Academy spillover until clearing +200 Contribution ELO.",
+          detail: "Author verified problems, curate clean test cases, and score valid post-contest 'Find the Flaw' hacks (non-monotonic TRK-18, no Blackhole flags on failed hacks) until clearing +200 Contribution ELO.",
           iconKey: "forge",
           accent: "cyan"
         },
@@ -634,16 +659,16 @@
           phase: "Gate 3 · Ratification",
           badge: "Sovereign Sign-Off",
           title: "Prime Sovereign Induction to Track 19",
-          detail: "Inducted officers enter Tier 1 (Core Sentinel) and earn HQ ELO through appeal adjudications, blind audits, and contest oversight.",
+          detail: "Inducted HQ officers switch to non-monotonic TRK-19 HQ Merit ELO (Seed 100, mutually exclusive with TRK-18) for appeal adjudications, blind audits, and contest oversight.",
           iconKey: "crown",
           accent: "amber"
         },
         {
           step: "04",
           phase: "Tiers 1–5 Oversight",
-          badge: "Zero Negligence",
-          title: "Quorum Governance & Appeals Removal",
-          detail: "Tiers 1–4 require multi-officer quorum and remain appealable to Tier 5 Prime Sovereign; verified bias strips HQ status immediately.",
+          badge: "Sovereign Governance",
+          title: "System Audits & Prime Sovereign Authority",
+          detail: "The system can slash TRK-19 HQ Merit ELO for poor problem-setting or abuse of power, while ONLY the Prime Sovereign holds authority to promote, demote, or expel HQ members.",
           iconKey: "scale",
           accent: "violet"
         }
@@ -655,7 +680,7 @@
     return global.AE_RENDER.renderDeepDiveSection({
       id: "governance-architecture-deep-dive",
       kicker: "Constitutional Safeguards",
-      heading: "Deep-Dive: QPRT-4 Watermark Telemetry & 20-Track Isolation",
+      heading: "Deep-Dive: QPRT-4 Watermark Telemetry & Non-Monotonic 20-Track Isolation",
       cards: [
         {
           imageKey: "governance.deep.0",
@@ -675,14 +700,14 @@
         {
           imageKey: "governance.deep.1",
           iconKey: "elo",
-          kicker: "Composite Integrity",
-          tag: "20 Isolated Tracks",
-          title: "Track 16 Composite Weighting Without Cross-Contamination",
-          detail: "Expert (6–10) and General (1–5) tracks combine via Olympiad-prioritized 70/30 weighting ((0.70 × Expert) + (0.30 × General), starting at 60) into the 5 Core Arenas (11–15), giving Track 16 a Day-1 baseline of 300 (5 × 60) while Championship (35%) and Academy (50%) feed Track 16 without distorting specialist brackets.",
+          kicker: "RMS Composite Integrity",
+          tag: "100 Canonical Ranks",
+          title: "Track 16 RMS Weighting Without Cross-Contamination",
+          detail: "Weighted (70/30) Arenas (Math.round(0.70 × Expert + 0.30 × General), Seed 60, Provisional Boost first 3–4 contests) feed the RMS TRK-16 formula (Seed 240.00, 10 Tiers) plus 0.075× Championship and Active Member Academy ELO.",
           bullets: [
-            "Specialist ELOs stay pure inside each Arena",
-            "World Cup Top 128 seeds directly from Track 16",
-            "Academy contribution feeds 10% into Track 18"
+            "All 20 tracks (TRK-01..20) are non-monotonic",
+            "60 Arena Tiers + 40 Non-Arena Tiers = 100 Ranks",
+            "Active Academy 0.075× bonus freezes immediately on leave"
           ],
           diagram: "elo-bars",
           accent: "violet"
@@ -698,14 +723,14 @@
       heading: "HQ Ladder, 20-ELO & Anti-Cheat Edge-Cases",
       items: [
         {
-          tag: "50% vs 10%",
-          question: "Why does Member Academy ELO (Track 20) contribute both 50% and 10% weights?",
-          answer: "Member Academy ELO splits cleanly into two non-overlapping weights: 50% feeds your Track 16 Overall All-Rounder ELO for World Cup qualification and Prestige standing, while 10% feeds Track 18 Contribution ELO toward Forge & HQ Tier milestones."
+          tag: "Active-Only 0.075×",
+          question: "How does Member Academy ELO (TRK-20) feed TRK-16 and TRK-18?",
+          answer: "Member Academy ELO contributes 0.075× weight to Track 16 Overall All-Rounder ELO ONLY while your academy membership is active, and freezes immediately upon leaving or removal. It has zero spillover into TRK-18 Contribution ELO."
         },
         {
-          tag: "Sovereign Appeal",
-          question: "Can a Tier 4 Chief Arbiter ruling still be overturned by the Prime Sovereign?",
-          answer: "Yes. Only Tier 5 (Prime Sovereign) decisions are strictly final. Any ruling from Tiers 1 through 4 remains appealable to the Prime Sovereign during the post-contest review window."
+          tag: "TRK-18 vs TRK-19",
+          question: "Can someone earn both TRK-18 Contribution ELO and TRK-19 HQ Merit ELO simultaneously?",
+          answer: "No. Regular members hold non-monotonic TRK-18 Contribution ELO only, while HQ staff hold non-monotonic TRK-19 HQ Merit ELO (Seed 100) only. System audits can slash TRK-19 for poor problem-setting or abuse of power, and ONLY the Prime Sovereign promotes, demotes, or expels HQ members."
         },
         {
           tag: "Clean Streak",

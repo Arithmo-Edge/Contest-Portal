@@ -965,7 +965,7 @@
       return "emerald";
     }
     if (
-      /\bai\b|gemini|sympy|expert|tier\s*0?[1-5]|sovereign|arbiter|vanguard|apex|archon|overlord|sentinel|academy|championship|world\s*cup|35%|50%|0[–-]7|bot/i.test(
+      /\bai\b|gemini|sympy|expert|tier\s*0?[1-5]|sovereign|arbiter|vanguard|apex|archon|overlord|sentinel|academy|championship|world\s*cup|0\.075|rms|weighted|non-monotonic|provisional|0[–-]7|bot/i.test(
         t
       ) ||
       (el && el.classList && el.classList.contains("ae-accent-violet"))

@@ -142,8 +142,8 @@
             "name": "Portal #10 Arithmo Forge Integrity & Contribution ELO Terms",
             "hasDefinedTerm": [
               { "@type": "DefinedTerm", "name": "Hardware-Isolated COI Lock", "description": "Cloudflare Worker token isolation blocking authors, testers, and auditors from competing in rounds they touch." },
-              { "@type": "DefinedTerm", "name": "Contribution ELO Milestones", "description": "Unlocks free Arithmo Wallet credits at +50, +100, +250, +500 ELO and HQ Tier 1 Core Sentinel eligibility at +200 + 6 clean matches." },
-              { "@type": "DefinedTerm", "name": "Total + 1 Backup Audit Rule", "description": "Sunday Mega setters author Total + 1 problems; Gemini auto-fixes minor flaws, drops invalid problems with minor ELO penalty, or promotes the backup if none drop." }
+              { "@type": "DefinedTerm", "name": "Contribution ELO (TRK-18) vs HQ Merit ELO (TRK-19)", "description": "Mutually exclusive, non-monotonic tracks: general members hold TRK-18 Contribution ELO (Seed 0; wallet credits at +50/+100/+250/+500, HQ T1 eligibility at +200 + 6 clean matches, rises on valid post-contest 'Find the Flaw' hacks and falls on failed hacks without triggering Blackhole flags), while HQ staff hold TRK-19 HQ Merit ELO (Seed 100; system can slash on abuse/invalid sets, ONLY Prime Sovereign promotes/demotes/expels)." },
+              { "@type": "DefinedTerm", "name": "Total + 1 Backup Audit Rule", "description": "Sunday Mega setters author Total + 1 problems; Gemini auto-fixes minor flaws, drops invalid problems with a TRK-18/TRK-19 ELO slash, or promotes the backup if none drop." }
             ]
           },
           {
@@ -180,7 +180,7 @@
                 "name": "How does the Sunday Mega Total + 1 Backup Audit Pipeline work?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "In Stage 1, the setter drafts Total + 1 problems. In Stage 2, Gemini AI audits first—auto-fixing minor numerical or solution errors while dropping fundamentally invalid problems (slightly reducing Contribution ELO or HQ ELO); if none are dropped, the +1 backup automatically runs in the live round. Stage 3 runs independent HQ human audits, and Stage 4 grants Tier 4/5 ratification."
+                  "text": "In Stage 1, the setter drafts Total + 1 problems. In Stage 2, Gemini AI audits first—auto-fixing minor numerical or solution errors while dropping fundamentally invalid problems (slashing non-monotonic TRK-18 Contribution ELO or TRK-19 HQ Merit ELO); if none are dropped, the +1 backup automatically runs in the live round. Stage 3 runs independent HQ human audits, and Stage 4 grants Tier 4/5 ratification."
                 }
               },
               {
@@ -217,7 +217,7 @@
         <ul>
           <li>Configure 10–50 pt weights (Expert Mode), mandatory Checkpoints, MCQ unlocks, formal proof requirements, max submission attempts (2–5), and Hacking toggles (3–6h Sunday Mega, +5 to +20 hack bonus weights).</li>
           <li>Hardware-Isolated COI Lock via Cloudflare Worker token isolation prevents authors, testers, or auditors from competing in rounds they touch.</li>
-          <li>Non-HQ setters earn Contribution ELO (wallet credits at +50, +100, +250, +500; HQ Tier 1 eligibility at +200 + 6 clean matches); HQ setters earn HQ ELO.</li>
+          <li>Role-Exclusive Non-Monotonic Tracks: Regular members hold TRK-18 Contribution ELO (Seed 0; wallet credits at +50, +100, +250, +500; HQ Tier 1 eligibility at +200 + 6 clean matches; valid/failed post-contest 'Find the Flaw' hacks adjust TRK-18 without triggering Blackhole flags), while HQ staff hold TRK-19 HQ Merit ELO (Seed 100; system can slash for poor problem-setting or abuse of power, ONLY Prime Sovereign promotes/demotes/expels HQ members).</li>
         </ul>
         <h2>5-Pillar Automated Validation &amp; Audit Pipelines</h2>
         <ul>

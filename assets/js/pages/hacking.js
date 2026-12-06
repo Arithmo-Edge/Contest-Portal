@@ -71,7 +71,7 @@
       governanceNote = "Final & Unappealable — Ratified directly by Tier 5 (Prime Sovereign).";
     } else if (simState.escalateToSovereign) {
       governanceNote = simState.officerNegligenceFound
-        ? "Appealed to Prime Sovereign -> Negligence/Bias Found: Offending HQ officer loses HQ ELO, drops Tier rank, or faces permanent HQ expulsion."
+        ? "Appealed to Prime Sovereign -> Negligence/Bias Found: System can slash offending officer's TRK-19 HQ Merit ELO; ONLY Prime Sovereign promotes, demotes, or expels HQ members."
         : "Appealed to Prime Sovereign -> Ruling affirmed without officer misconduct.";
     } else {
       governanceNote = "Appealable directly to Tier 5 (Prime Sovereign) if contested.";
@@ -729,9 +729,9 @@
           title: "Asymmetric Payoff Guards Against Spam Hacks",
           detail: "Successful hacks reward +5 to +20 pts and zero out the flawed problem for the victim, while unsuccessful hacks transfer -5 pts from challenger to defender.",
           bullets: [
-            "Eliminates blind brute-force hack spam",
-            "Defenders gain +5 pts per repelled false challenge",
-            "Applies in Expert Mode, Mega, and World Cup"
+            "During contests/hack phases, hacks adjust live contest points (+5..+20 vs -5/+5)",
+            "Post-contest outcomes raise TRK-18 on valid hacks & lower it on failed hacks",
+            "Failed hacks NEVER trigger Blackhole anti-cheat flags"
           ],
           diagram: "elo-bars",
           accent: "amber"
@@ -774,7 +774,7 @@
         {
           tag: "Officer Bias",
           question: "What happens if a Prime Sovereign review uncovers HQ officer negligence or bias on an appeal?",
-          answer: "Any Tier 1–4 officer found committing negligence or bias during a hack or rubric appeal faces immediate disciplinary removal from the HQ Governance Ladder alongside immediate restoration of affected competitor scores."
+          answer: "System audits can slash the offending officer's non-monotonic TRK-19 HQ Merit ELO for poor problem-setting or abuse of power, while ONLY the Prime Sovereign holds authority to promote, demote, or permanently expel HQ members alongside restoring affected competitor scores."
         }
       ]
     });

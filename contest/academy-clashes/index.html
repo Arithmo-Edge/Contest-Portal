@@ -39,7 +39,7 @@
     />
     <meta
       name="twitter:description"
-      content="Compute Group Academy ELO, route between Rising Guild / Premier League / Sovereign Citadel, and inspect Member Academy ELO 50% All-Rounder + 10% Contribution spillover."
+      content="Compute Group Academy ELO, route between Rising Guild / Premier League / Sovereign Citadel, and inspect active-only 0.075× Member Academy ELO contribution to TRK-16."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -99,7 +99,7 @@
             "@type": "TechArticle",
             "@id": "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/#article",
             "headline": "08. Inter-Academy Clashes — Portal #09 Team Lockout & 20th Academy ELO",
-            "description": "Complete specification for Arithmo-Edge 08. Inter-Academy Clashes: Portal #09 institutional competition after Pop-Up KYB Verification, dual-handle isolation (@username vs @username-academyname), Direct Academy Duel Challenge vs Scheduled Group Clash Fastest First-Solve Lockout with mandatory Checkpoints and MCQ options, 3 upper-capped divisions (Rising Guild <=5499, Premier League <=8999, Sovereign Citadel Unlimited), Group + Member Academy ELO formulas (50% Overall All-Rounder and 10% Contribution spillover), $2.00 custom host setting vs HQ official sets, B2B Clash Tickets, and free internal academy contests feeding Portal #13.",
+            "description": "Complete specification for Arithmo-Edge 08. Inter-Academy Clashes: Portal #09 institutional competition after Pop-Up KYB Verification, dual-handle isolation (@username vs @username-academyname), Direct Academy Duel Challenge vs Scheduled Group Clash Fastest First-Solve Lockout with mandatory Checkpoints and MCQ options, 3 upper-capped divisions (Rising Guild <=5499, Premier League <=8999, Sovereign Citadel Unlimited), non-monotonic Group + Member Academy ELO (TRK-20, contributing 0.075× to TRK-16 ONLY while membership is active and freezing immediately upon leaving/removal, with zero TRK-18 spillover), $2.00 custom host setting vs HQ official sets, B2B Clash Tickets, and free internal academy contests feeding Portal #13.",
             "inLanguage": "en",
             "keywords": "Inter-Academy Clashes, Portal #09 Arithmo Academy Arena, 20th Academy ELO, Fastest First-Solve Lockout, Rising Guild 5499, Premier League 8999, Sovereign Citadel, Dual-Handle Isolation, Portal #13 Arithmo Database",
             "author": [
@@ -165,7 +165,7 @@
                 "@type": "DefinedTerm",
                 "termCode": "Member Academy ELO",
                 "name": "Member Academy ELO",
-                "description": "Individual institutional rating feeding 50% directly into Overall All-Rounder ELO and 10% into Contribution ELO."
+                "description": "Non-monotonic individual institutional rating (TRK-20) contributing 0.075× into TRK-16 Overall All-Rounder ELO ONLY while academy membership is active, freezing immediately upon leaving or removal, with zero spillover into TRK-18 Contribution ELO."
               }
             ]
           },
@@ -216,7 +216,7 @@
                 "name": "How do Member Academy ELO and internal academy contests integrate with All-Rounder ELO and Portal #13?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "50% of a member's Academy ELO feeds directly into their Overall All-Rounder ELO and 10% feeds into Contribution ELO. Free internal academy contests run under Expert Mode rules award both Member Academy ELO and Overall All-Rounder ELO, and all internal problems flow automatically into Arithmo Database (Portal #13), where they may later be adapted (never copied verbatim) into public arena rounds."
+                  "text": "Member Academy ELO (non-monotonic TRK-20) contributes its 0.075× bonus to TRK-16 Overall All-Rounder ELO ONLY while academy membership is active—freezing immediately upon leaving or removal—with zero spillover into TRK-18 Contribution ELO. Free internal academy contests run under Expert Mode rules award both Member Academy ELO and Overall All-Rounder ELO, and all internal problems flow automatically into Arithmo Database (Portal #13), where they may later be adapted (never copied verbatim) into public arena rounds."
                 }
               }
             ]
@@ -250,10 +250,10 @@
           <li>Segment 2 — Premier League: Max Cap 8,999 Academy ELO | 15 Problems | 60 Minutes.</li>
           <li>Segment 3 — Sovereign Citadel: Unlimited Academy ELO | 18 Problems | 90 Minutes.</li>
         </ul>
-        <h2>20th ELO System — Dual-Layer Academy ELO (Group + Member)</h2>
+        <h2>20th ELO System — Dual-Layer Non-Monotonic Academy ELO (Group + Member)</h2>
         <ul>
           <li>Group Academy ELO Formula: Avg(Top 50% Roster All-Rounder ELO) + Academy Group Clash ELO + Sum(Top 3 Members' All-Rounder ELO).</li>
-          <li>Member Academy ELO: 50% feeds directly into Overall All-Rounder ELO, and 10% feeds into Contribution ELO.</li>
+          <li>Member Academy ELO: Non-monotonic TRK-20 rating contributing 0.075&times; into Overall All-Rounder ELO (TRK-16) ONLY while membership is active (freezes immediately upon leaving or removal), with zero spillover into TRK-18 Contribution ELO.</li>
         </ul>
         <h2>Problem Setting Modes, B2B Tickets &amp; Internal Contests (Portal #13)</h2>
         <ul>

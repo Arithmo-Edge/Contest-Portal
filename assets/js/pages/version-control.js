@@ -85,12 +85,12 @@
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-violet">Dec 20</span>' +
       '<span class="ae-kpi-label">V2.0 Expert + Forge #10</span>' +
-      '<span class="ae-kpi-sub">TRK-10 (0) · 70/30 Seed 60 · Track #16 300</span>' +
+      '<span class="ae-kpi-sub">TRK-10 (0) · Weighted (70/30) Seed 60 · TRK-16 240.00</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums ae-accent-amber">Dec 21–31</span>' +
       '<span class="ae-kpi-label">BdMO &amp; Mixed-Only Dec</span>' +
-      '<span class="ae-kpi-sub">Dec 21–22 BdMO · TRK-17 Seed 500</span>' +
+      '<span class="ae-kpi-sub">Dec 21–22 BdMO · TRK-17 Seed 0 (500 Provisional)</span>' +
       "</div>" +
       '<div class="ae-kpi-cell">' +
       '<span class="ae-kpi-num tabular-nums">Mid-Jan–Mar</span>' +
@@ -106,10 +106,10 @@
         rows: [
           { label: "Dec 16–19 (V1.0–V1.3)", value: "Core #00 + #05 General + Duels + Bots", accent: "cyan" },
           { label: "Dec 20 (V2.0 Unlock)", value: "Expert Mode (TRK-10) + Forge #10", accent: "violet" },
-          { label: "Dec 21–22 (V2.1+)", value: "BdMO Warm-Up (TRK-17, 500 Seed)", accent: "amber" },
+          { label: "Dec 21–22 (V2.1+)", value: "BdMO Warm-Up (TRK-17 Seed 0, 500 Prov.)", accent: "amber" },
           { label: "December Policy Lock", value: "Strictly Mixed #05 & Seasonal Only" },
           { label: "Mid-Jan–Mar 2027 (V3.0)", value: "Sequential #01–#04 Domain Unlocks", accent: "green" },
-          { label: "70/30 & Track #16 Math", value: "Arena Seed 60 · Track #16 Baseline 300" }
+          { label: "Weighted & RMS Math", value: "Arena Seed 60 · RMS Track #16 Baseline 240.00" }
         ]
       }) +
       "</div>" +
@@ -174,7 +174,7 @@
       '<div style="padding-top: 10px; border-top: 1px solid var(--border-hairline);">' +
       '<div class="ae-spec-key">Canonical Seed Baseline (Post-V2.0)</div>' +
       '<div class="mono ae-accent-cyan" style="font-size: 0.8rem; margin-top: 4px;">' +
-      "Arena = (0.70 &times; Expert) + (0.30 &times; General) = 60 &middot; Track #16 = 300 &middot; Track #17 = 500 Seed" +
+      "Weighted (70/30): Math.round(0.70 &times; Expert + 0.30 &times; General) = 60 &middot; RMS TRK-16 = 240.00 &middot; TRK-17 Seed 0 (500 Provisional)" +
       "</div>" +
       "</div>" +
       "</div>" +
@@ -357,7 +357,7 @@
           "</div>" +
           "</div>" +
           '<div class="ae-split-cell">' +
-          '<span class="ae-split-micro-label">70/30 ARENA SEED</span>' +
+          '<span class="ae-split-micro-label">WEIGHTED (70/30) ARENA SEED</span>' +
           '<span class="ae-metric-pill ae-metric-pill--amber ae-split-badge">' +
           global.AE_RENDER.esc(d.arenaSeed) +
           "</span>" +
@@ -455,13 +455,13 @@
           imageKey: "version-control.deep.1",
           iconKey: "elo",
           kicker: "Rating Math Continuity",
-          tag: "70/30 · Track #16 = 300",
-          title: "Preserving 70/30 Arena Weighting & 300/500 Seeds Across Unlocks",
-          detail: "As soon as Expert Mode unlocks on Dec 20, the canonical 70/30 formula ((0.70 × Expert) + (0.30 × General), Seed 60) governs Arena ELO. Across all 5 Arenas (#01–#05), Track #16 starts at a Day-1 baseline sum of 300 (5 × 60), while Track #17 Championship ELO calibrates from 0 against its 500 invisible backend seed.",
+          tag: "Weighted 70/30 · TRK-16 = 240.00",
+          title: "Preserving Weighted (70/30) & RMS Seeds Across Unlocks",
+          detail: "As soon as Expert Mode unlocks on Dec 20, the canonical Weighted (70/30) formula (Math.round(0.70 × Expert + 0.30 × General), Seed 60) governs Arena ELO. Across all 5 Arenas (#01–#05), Track #16 starts at its canonical RMS baseline of 240.00, while non-monotonic Track #17 Championship ELO starts at actual Seed 0 with 500-baseline provisional calibration for the first 6 contests.",
           bullets: [
-            "General Seed 200 + Expert Seed 0 = 60 initial Arena ELO per track",
-            "Track #16 Overall All-Rounder baseline remains 300 (5 × 60)",
-            "Track #17 Championship ELO retains its 500 invisible backend calibration seed"
+            "General Seed 200 + Expert Seed 0 = 60 initial Weighted (70/30) Arena ELO",
+            "Track #16 RMS Overall All-Rounder baseline starts at 240.00",
+            "Track #17 Seed 0 uses 500-baseline provisional calibration for 6 contests"
           ],
           diagram: "elo-bars",
           accent: "violet"
