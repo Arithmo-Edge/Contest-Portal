@@ -32,7 +32,7 @@
       brandShort: "ARITHMO-EDGE · ARENA & FORGE",
       siteTitle: "Arithmo-Edge: Contest Mechanisms & Problem Setting Rulebook",
       poweredBy: "Olympiad Edge",
-      baseUrl: "https://release.arithmoedge.com/contest/",
+      baseUrl: "https://arithmoedge.com/",
       repositoryUrl: "https://github.com/Arithmo-Edge/Contest-Portal",
       rootPath: getRootPath(),
       resolveRoute: resolveRoute,
