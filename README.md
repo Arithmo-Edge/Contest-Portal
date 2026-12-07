@@ -2,7 +2,7 @@
 
 Official interactive rulebook, rating telemetry documentation, and simulator portal for **Arithmo-Edge** competitive arithmetic arenas, Virtual Practice, Find-the-Flaw Hacking, Portal #10 Problem Setting, and Academy Governance.
 
-- **Live Portal:** [https://arithmo-edge.github.io/Contest-Portal/](https://arithmo-edge.github.io/Contest-Portal/)
+- **Live Portal:** [https://release.arithmoedge.com/contest/](https://release.arithmoedge.com/contest/)
 - **Repository:** [https://github.com/Arithmo-Edge/Contest-Portal](https://github.com/Arithmo-Edge/Contest-Portal)
 
 ---

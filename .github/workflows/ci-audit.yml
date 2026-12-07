@@ -40,21 +40,21 @@ jobs:
           const { execFileSync } = require("child_process");
 
           const routes = [
-            { html: "index.html", rootPath: "./", assetPrefix: "", dataPage: "home", script: "assets/js/pages/home.js", loc: "https://arithmo-edge.github.io/Contest-Portal/" },
-            { html: "contest/general/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/general/", script: "assets/js/pages/contest-general.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/general/" },
-            { html: "contest/expert/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/expert/", script: "assets/js/pages/contest-expert.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/expert/" },
-            { html: "contest/sunday-mega/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/sunday-mega/", script: "assets/js/pages/contest-sunday-mega.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/sunday-mega/" },
-            { html: "contest/ranked-duel/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/ranked-duel/", script: "assets/js/pages/contest-ranked-duel.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/" },
-            { html: "contest/url-rival/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/url-rival/", script: "assets/js/pages/contest-url-rival.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/" },
-            { html: "contest/shadow-bot/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/shadow-bot/", script: "assets/js/pages/contest-shadow-bot.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/shadow-bot/" },
-            { html: "contest/championships/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/championships/", script: "assets/js/pages/contest-championships.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/championships/" },
-            { html: "contest/academy-clashes/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/academy-clashes/", script: "assets/js/pages/contest-academy-clashes.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/" },
-            { html: "contest/world-cup/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/world-cup/", script: "assets/js/pages/contest-world-cup.js", loc: "https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/" },
-            { html: "virtual-practice/index.html", rootPath: "../", assetPrefix: "../", dataPage: "virtual-practice/", script: "assets/js/pages/virtual-practice.js", loc: "https://arithmo-edge.github.io/Contest-Portal/virtual-practice/" },
-            { html: "hacking/index.html", rootPath: "../", assetPrefix: "../", dataPage: "hacking/", script: "assets/js/pages/hacking.js", loc: "https://arithmo-edge.github.io/Contest-Portal/hacking/" },
-            { html: "problem-setting/index.html", rootPath: "../", assetPrefix: "../", dataPage: "problem-setting/", script: "assets/js/pages/problem-setting.js", loc: "https://arithmo-edge.github.io/Contest-Portal/problem-setting/" },
-            { html: "governance/index.html", rootPath: "../", assetPrefix: "../", dataPage: "governance/", script: "assets/js/pages/governance.js", loc: "https://arithmo-edge.github.io/Contest-Portal/governance/" },
-            { html: "version-control/index.html", rootPath: "../", assetPrefix: "../", dataPage: "version-control/", script: "assets/js/pages/version-control.js", loc: "https://arithmo-edge.github.io/Contest-Portal/version-control/" }
+            { html: "index.html", rootPath: "./", assetPrefix: "", dataPage: "home", script: "assets/js/pages/home.js", loc: "https://release.arithmoedge.com/contest/" },
+            { html: "contest/general/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/general/", script: "assets/js/pages/contest-general.js", loc: "https://release.arithmoedge.com/contest/contest/general/" },
+            { html: "contest/expert/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/expert/", script: "assets/js/pages/contest-expert.js", loc: "https://release.arithmoedge.com/contest/contest/expert/" },
+            { html: "contest/sunday-mega/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/sunday-mega/", script: "assets/js/pages/contest-sunday-mega.js", loc: "https://release.arithmoedge.com/contest/contest/sunday-mega/" },
+            { html: "contest/ranked-duel/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/ranked-duel/", script: "assets/js/pages/contest-ranked-duel.js", loc: "https://release.arithmoedge.com/contest/contest/ranked-duel/" },
+            { html: "contest/url-rival/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/url-rival/", script: "assets/js/pages/contest-url-rival.js", loc: "https://release.arithmoedge.com/contest/contest/url-rival/" },
+            { html: "contest/shadow-bot/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/shadow-bot/", script: "assets/js/pages/contest-shadow-bot.js", loc: "https://release.arithmoedge.com/contest/contest/shadow-bot/" },
+            { html: "contest/championships/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/championships/", script: "assets/js/pages/contest-championships.js", loc: "https://release.arithmoedge.com/contest/contest/championships/" },
+            { html: "contest/academy-clashes/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/academy-clashes/", script: "assets/js/pages/contest-academy-clashes.js", loc: "https://release.arithmoedge.com/contest/contest/academy-clashes/" },
+            { html: "contest/world-cup/index.html", rootPath: "../../", assetPrefix: "../../", dataPage: "contest/world-cup/", script: "assets/js/pages/contest-world-cup.js", loc: "https://release.arithmoedge.com/contest/contest/world-cup/" },
+            { html: "virtual-practice/index.html", rootPath: "../", assetPrefix: "../", dataPage: "virtual-practice/", script: "assets/js/pages/virtual-practice.js", loc: "https://release.arithmoedge.com/contest/virtual-practice/" },
+            { html: "hacking/index.html", rootPath: "../", assetPrefix: "../", dataPage: "hacking/", script: "assets/js/pages/hacking.js", loc: "https://release.arithmoedge.com/contest/hacking/" },
+            { html: "problem-setting/index.html", rootPath: "../", assetPrefix: "../", dataPage: "problem-setting/", script: "assets/js/pages/problem-setting.js", loc: "https://release.arithmoedge.com/contest/problem-setting/" },
+            { html: "governance/index.html", rootPath: "../", assetPrefix: "../", dataPage: "governance/", script: "assets/js/pages/governance.js", loc: "https://release.arithmoedge.com/contest/governance/" },
+            { html: "version-control/index.html", rootPath: "../", assetPrefix: "../", dataPage: "version-control/", script: "assets/js/pages/version-control.js", loc: "https://release.arithmoedge.com/contest/version-control/" }
           ];
 
           if (!fs.existsSync("assets/img/favicon.ico")) {

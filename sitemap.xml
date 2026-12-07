@@ -1,77 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/</loc>
+    <loc>https://release.arithmoedge.com/contest/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/general/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/general/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/expert/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/expert/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/sunday-mega/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/sunday-mega/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/ranked-duel/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/ranked-duel/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/url-rival/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/url-rival/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/shadow-bot/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/shadow-bot/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/championships/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/championships/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/academy-clashes/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/academy-clashes/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/contest/world-cup/</loc>
+    <loc>https://release.arithmoedge.com/contest/contest/world-cup/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/virtual-practice/</loc>
+    <loc>https://release.arithmoedge.com/contest/virtual-practice/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/hacking/</loc>
+    <loc>https://release.arithmoedge.com/contest/hacking/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/problem-setting/</loc>
+    <loc>https://release.arithmoedge.com/contest/problem-setting/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/governance/</loc>
+    <loc>https://release.arithmoedge.com/contest/governance/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://arithmo-edge.github.io/Contest-Portal/version-control/</loc>
+    <loc>https://release.arithmoedge.com/contest/version-control/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
